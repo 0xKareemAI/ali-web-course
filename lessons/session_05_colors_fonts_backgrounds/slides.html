@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 05: Colors, Fonts &amp; Backgrounds | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    [lang="ar"] {
+      font-family: var(--th-font-ar);
+    }
+
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: var(--th-radius-pill);
+      background: linear-gradient(135deg, #FFFFFF 0%, #E6F5FF 100%);
+      border: 2px solid var(--th-cobalt);
+      color: var(--th-cobalt-text);
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .hub-link:hover {
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .hub-link.is-primary {
+      background: linear-gradient(135deg, var(--th-cobalt) 0%, #0E4DA4 100%);
+      color: #FFFFFF;
+      border-color: var(--th-navy);
+    }
+
+    .hub-link.is-primary:hover {
+      background: linear-gradient(135deg, var(--th-orange) 0%, #D97706 100%);
+      border-color: var(--th-orange);
+    }
+
+    .ar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #FFF4E3 0%, #FFE8C2 100%);
+      border: 2px solid var(--th-orange);
+      color: var(--th-orange-text);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 16px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .code-panel {
+      background: #010C2A;
+      color: #E2E8F0;
+      border: 2px solid #1E3A8A;
+      border-radius: var(--th-radius-md);
+      padding: 12px 15px;
+      font-family: var(--th-font-mono);
+      font-size: 0.83rem;
+      line-height: 1.48;
+      direction: ltr;
+      text-align: left;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(1, 12, 42, 0.14);
+    }
+
+    .code-panel pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: inherit;
+    }
+
+    .tk-sel { color: #0EDBEF; font-weight: 700; }
+    .tk-prop { color: #8ACDF8; }
+    .tk-val { color: #FFB703; font-weight: 700; }
+    .tk-str { color: #34D399; }
+    .tk-com { color: #94A3B8; font-style: italic; }
+    .tk-err { color: #FB7185; text-decoration: wavy underline #FB7185; font-weight: 700; }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--th-radius-pill);
+      border: 2px solid var(--th-cobalt);
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      background: #15499F;
+    }
+
+    .action-btn.is-ghost {
+      background: var(--th-surface);
+      color: var(--th-cobalt-text);
+    }
+
+    .action-btn.is-ghost:hover {
+      background: var(--th-surface-sky);
+    }
+
+    .action-btn[aria-pressed="true"] {
+      background: var(--th-orange);
+      border-color: var(--th-orange);
+      color: #FFFFFF;
+    }
+
+    .reveal-box {
+      border-radius: var(--th-radius-md);
+      padding: 12px 15px;
+      border: 2px solid var(--th-mint);
+      background: var(--th-surface-mint);
+      color: var(--th-navy);
+      font-size: 0.93rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .reveal-box.is-shown {
+      display: block;
+    }
+
+    .reveal-box.is-hint {
+      border-color: var(--th-amber);
+      background: var(--th-surface-orange);
+      color: var(--th-orange-text);
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-family: var(--th-font-mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      flex: none;
+    }
+
+    /* Slide 4 Interactive Poster Styler */
+    .poster-preview {
+      border-radius: 20px;
+      padding: 18px 20px;
+      color: #FFFFFF;
+      border: 3px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 32px rgba(1, 12, 42, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-block-size: 235px;
+      transition: background 0.3s ease;
+    }
+
+    .poster-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: var(--th-radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(1, 12, 42, 0.55);
+      border: 1.5px solid #0EDBEF;
+      color: #0EDBEF;
+    }
+
+    .poster-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0;
+      color: #0EDBEF;
+      transition: color 0.25s ease;
+    }
+
+    .poster-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ctrl-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--th-muted);
+      min-inline-size: 86px;
+    }
+
+    .chip-opt {
+      padding: 5px 11px;
+      border-radius: var(--th-radius-pill);
+      border: 1.5px solid var(--th-border);
+      background: #FFFFFF;
+      color: var(--th-navy);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip-opt[aria-pressed="true"] {
+      background: var(--th-cobalt);
+      border-color: var(--th-cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Slide 5 Before/After Mockup */
+    .ba-box {
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 2px solid var(--th-border);
+      background: #FFFFFF;
+    }
+
+    .ba-after {
+      border-color: var(--th-cyan);
+      background: linear-gradient(135deg, #010C2A 0%, #1D68D4 100%);
+      color: #FFFFFF;
+    }
+
+    /* Slide 6 CSS Anatomy & RGB Diagram */
+    .anatomy-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: #010C2A;
+      color: #FFFFFF;
+      font-family: var(--th-font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .anat-token {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .anat-pill {
+      padding: 5px 12px;
+      border-radius: 10px;
+      border: 2px solid currentColor;
+    }
+
+    .anat-label {
+      font-family: var(--th-font-en);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #CBD5E1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .rgb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .rgb-chip {
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #FFFFFF;
+    }
+
+    /* Quiz tweaks to fit 3 cards cleanly */
+    .quiz-card .quiz-btn {
+      padding: 7px 11px;
+      font-size: 0.86rem;
+      min-block-size: 36px;
+    }
+
+    .quiz-card .quiz-feedback {
+      font-size: 0.83rem;
+      padding: 6px 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="deck-stage" aria-label="Session 05 Slide Deck">
+
+    <!-- SLIDE 1: HERO TITLE -->
+    <section class="slide is-active" aria-label="Hero Title">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;" dir="ltr">
+          <a href="../../index.html" class="hub-link">← Back to Hub</a>
+          <span class="lesson-pill is-orange" dir="ltr">Module 2 • Session 05</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-hero is-solo">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <span class="ar-pill"><span lang="ar" dir="rtl">أهلاً يا علي!</span> • <span lang="ar" dir="rtl">يلا نبدأ!</span></span>
+              <span class="glow-pill is-sky">🎨 CSS Design Begins!</span>
+            </div>
+            <h1 class="slide-title-hero">Colors, Fonts &amp; <span class="highlight-amber">Backgrounds</span></h1>
+            <p class="slide-subtitle">
+              In Module 1 you built a 3-page HTML skeleton. Today you become the web designer—painting gradients, picking epic fonts, and restyling your mini-wiki into a vibrant poster!
+            </p>
+            <div class="pills-row" style="justify-content:flex-start;">
+              <span class="glow-pill">🔍 10m Bug Hunt</span>
+              <span class="glow-pill is-sky">🎨 15m Mini-Lesson</span>
+              <span class="glow-pill is-orange">🛠️ 30m Poster Build</span>
+              <span class="glow-pill is-mint">🚀 5m Demo</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Ali's Web &amp; AI Coding • Module 2: CSS Design</span>
+        <span>Session 05 • <span lang="ar" dir="rtl">أهلاً يا بطل!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: WARM-UP & BUG HUNT -->
+    <section class="slide" aria-label="Warm-Up and Bug Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-orange" dir="ltr">⏱️ Warm-Up &amp; Bug Hunt</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Spot the 2 CSS Bugs! 🐞</h2>
+            <p class="slide-subtitle">Ali tried to make his page's heading bright cyan, but nothing changed! <span lang="ar" dir="rtl">فكر وجرب</span></p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">فكر وجرب يا علي!</span></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">📄</span> index.html + style.css</div>
+            <div class="code-panel">
+<pre><span class="tk-com">&lt;!-- Inside &lt;head&gt; of index.html --&gt;</span>
+<span class="tk-err">&lt;link href="style.css"&gt;</span>
+
+<span class="tk-com">/* Inside style.css */</span>
+<span class="tk-sel">h1</span> {
+  <span class="tk-err">colour #0EDBEF</span>
+}</pre>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+              <button type="button" class="action-btn is-ghost" id="s5-hint-btn">💡 Show Hint</button>
+              <button type="button" class="action-btn" id="s5-reveal-btn">🔍 Reveal Bugs &amp; Fix</button>
+            </div>
+            <div id="s5-hint-box" class="reveal-box is-hint">
+              💡 Hint: Look at how HTML knows <em>what kind</em> of file <span class="code-term">style.css</span> is, and check the spelling + punctuation inside <span class="code-term">h1 { ... }</span>!
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="icon-badge">🔧</span> Debug Station</div>
+            <p style="font-weight:700;color:var(--th-navy-2);font-size:0.95rem;">
+              Just like Python checks syntax rules, browsers are picky about HTML attributes and CSS punctuation!
+            </p>
+            <div id="s5-fix-box" class="reveal-box">
+              <div style="margin-bottom:8px;">
+                <span lang="ar" dir="rtl">ممتاز يا علي!</span> 🌟 Here are both fixes:
+              </div>
+              <div class="code-panel" style="font-size:0.8rem;padding:10px 12px;">
+<pre><span class="tk-com">&lt;!-- 1. Add rel="stylesheet"! --&gt;</span>
+<span class="tk-sel">&lt;link</span> <span class="tk-prop">rel</span>=<span class="tk-str">"stylesheet"</span> <span class="tk-prop">href</span>=<span class="tk-str">"style.css"</span><span class="tk-sel">&gt;</span>
+
+<span class="tk-com">/* 2. US spelling "color", colon (:), semicolon (;) */</span>
+<span class="tk-sel">h1</span> {
+  <span class="tk-prop">color</span>: <span class="tk-val">#0EDBEF</span>;
+}</pre>
+              </div>
+            </div>
+            <div class="card is-teal" style="padding:12px 14px;margin-top:auto;">
+              <strong style="font-size:0.9rem;">🐍 Python vs. CSS Tip:</strong>
+              <span style="font-size:0.86rem;font-weight:600;">In Python you got a <span class="code-term">SyntaxError</span>. In CSS, a typo silently skips the line—so always check <span class="code-term">:</span> and <span class="code-term">;</span>!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Warm-Up • Connecting CSS &amp; Syntax Check</span>
+        <span>Slide 2 • <span lang="ar" dir="rtl">فكر وجرب</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: MINI-LESSON PART 1 -->
+    <section class="slide" aria-label="Mini-Lesson Part 1">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill" dir="ltr">🎨 Core Concept</span>
+      </header>
+
+      <div class="slide-body">
+        <div>
+          <h2 class="slide-title">Selectors, Colors &amp; Google Fonts ✨</h2>
+          <p class="slide-subtitle">CSS works like a targeting system: pick <strong>who</strong> to style, then pick <strong>what</strong> to paint!</p>
+        </div>
+
+        <div class="grid-2">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card is-sky" style="padding:14px 16px;">
+              <div class="card-title"><span class="icon-badge">🎯</span> 3 Essential Selectors</div>
+              <ul class="compact-list">
+                <li><strong>Element:</strong> <span class="code-term">h1 { ... }</span> styles <em>every</em> <span class="code-term">&lt;h1&gt;</span> on the page.</li>
+                <li><strong>Class (most useful!):</strong> <span class="code-term">.poster-badge { ... }</span> styles anything with <span class="code-term">class="poster-badge"</span>.</li>
+                <li><strong>ID (unique!):</strong> <span class="code-term">#main-title { ... }</span> styles one special element.</li>
+              </ul>
+            </div>
+
+            <div class="card is-orange" style="padding:14px 16px;">
+              <div class="card-title"><span class="icon-badge">🌈</span> Colors, Gradients &amp; Fonts</div>
+              <ul class="compact-list">
+                <li><strong>Named or Hex:</strong> <span class="code-term">gold</span> or <span class="code-term">#0EDBEF</span> (6-digit color code!).</li>
+                <li><strong>Gradients:</strong> <span class="code-term">linear-gradient(135deg, #010C2A, #1D68D4)</span>.</li>
+                <li><strong>Google Fonts:</strong> Paste font <span class="code-term">&lt;link&gt;</span> in HTML, then set <span class="code-term">font-family</span>!</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="icon-badge">💻</span> Clean Poster CSS Example</div>
+            <div class="code-panel" style="flex:1;">
+<pre><span class="tk-com">/* 1. Paint the whole page background */</span>
+<span class="tk-sel">body</span> {
+  <span class="tk-prop">background</span>: <span class="tk-val">linear-gradient(135deg, #010C2A, #1D68D4)</span>;
+  <span class="tk-prop">color</span>: <span class="tk-val">#FFFFFF</span>;
+  <span class="tk-prop">font-family</span>: <span class="tk-str">'Plus Jakarta Sans'</span>, sans-serif;
+}
+
+<span class="tk-com">/* 2. Style every main heading */</span>
+<span class="tk-sel">h1</span> {
+  <span class="tk-prop">font-family</span>: <span class="tk-str">'Fredoka'</span>, sans-serif;
+  <span class="tk-prop">color</span>: <span class="tk-val">#0EDBEF</span>;
+}
+
+<span class="tk-com">/* 3. Reusable class for cool badges */</span>
+<span class="tk-sel">.poster-badge</span> {
+  <span class="tk-prop">background-color</span>: <span class="tk-val">#FC8700</span>;
+  <span class="tk-prop">color</span>: <span class="tk-val">#010C2A</span>;
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Lesson Part 1 • Selectors, Colors &amp; Fonts</span>
+        <span>Slide 3 • <span lang="ar" dir="rtl">يلا نبدأ!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: MINI-LESSON PART 2 (INTERACTIVE LIVE PREVIEW) -->
+    <section class="slide" aria-label="Interactive Live Poster Styler">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-purple" dir="ltr">🧪 Mini-Lesson Part 2 • Predict &amp; Test!</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Live CSS Poster Playground 🎨</h2>
+            <p class="slide-subtitle">Predict what will change <em>before</em> you click a CSS value below!</p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">فكر وجرب!</span></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="poster-controls">
+              <div class="ctrl-row">
+                <span class="ctrl-label">Background:</span>
+                <button type="button" class="chip-opt s5-bg-btn" data-bg="linear-gradient(135deg, #010C2A, #1D68D4)" data-label="linear-gradient(135deg, #010C2A, #1D68D4)" aria-pressed="true">🌌 Space Navy</button>
+                <button type="button" class="chip-opt s5-bg-btn" data-bg="linear-gradient(135deg, #5B21B6, #FC8700)" data-label="linear-gradient(135deg, #5B21B6, #FC8700)" aria-pressed="false">🌅 Cyber Sunset</button>
+                <button type="button" class="chip-opt s5-bg-btn" data-bg="linear-gradient(135deg, #065F46, #00B4C6)" data-label="linear-gradient(135deg, #065F46, #00B4C6)" aria-pressed="false">🪐 Emerald Mint</button>
+              </div>
+              <div class="ctrl-row">
+                <span class="ctrl-label">Title Font:</span>
+                <button type="button" class="chip-opt s5-font-btn" data-font="'Fredoka', sans-serif" data-label="'Fredoka', sans-serif" aria-pressed="true">Fredoka</button>
+                <button type="button" class="chip-opt s5-font-btn" data-font="'JetBrains Mono', monospace" data-label="'JetBrains Mono', monospace" aria-pressed="false">JetBrains Mono</button>
+                <button type="button" class="chip-opt s5-font-btn" data-font="'Cairo', sans-serif" data-label="'Cairo', sans-serif" aria-pressed="false">Cairo</button>
+              </div>
+              <div class="ctrl-row">
+                <span class="ctrl-label">Title Color:</span>
+                <button type="button" class="chip-opt s5-color-btn" data-color="#0EDBEF" aria-pressed="true">💎 #0EDBEF</button>
+                <button type="button" class="chip-opt s5-color-btn" data-color="#FFB703" aria-pressed="false">⚡ #FFB703</button>
+                <button type="button" class="chip-opt s5-color-btn" data-color="#FFFFFF" aria-pressed="false">☁️ #FFFFFF</button>
+              </div>
+            </div>
+
+            <div class="code-panel" style="margin-top:4px;flex:1;">
+<pre id="s5-live-code"><span class="tk-sel">.poster</span> {
+  <span class="tk-prop">background</span>: <span class="tk-val">linear-gradient(135deg, #010C2A, #1D68D4)</span>;
+}
+<span class="tk-sel">.poster h1</span> {
+  <span class="tk-prop">font-family</span>: <span class="tk-str">'Fredoka', sans-serif</span>;
+  <span class="tk-prop">color</span>: <span class="tk-val">#0EDBEF</span>;
+}</pre>
+            </div>
+          </div>
+
+          <div class="card is-sky" style="justify-content:center;">
+            <div id="s5-poster-preview" class="poster-preview" style="background: linear-gradient(135deg, #010C2A, #1D68D4);">
+              <span class="poster-badge">⭐ ALI'S MINI-WIKI POSTER</span>
+              <h3 id="s5-preview-title" class="poster-title" style="font-family:'Fredoka', sans-serif; color:#0EDBEF;">Galactic Explorers &amp; Coding!</h3>
+              <p style="font-size:0.92rem;line-height:1.45;color:#F8FAFC;font-weight:600;">
+                Welcome to Ali's page! Built with HTML in Module 1, now powered up with custom gradients, Google Fonts, and hex colors.
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span style="background:rgba(255,255,255,0.16);padding:4px 10px;border-radius:999px;font-size:0.78rem;font-weight:700;">🚀 Space</span>
+                <span style="background:rgba(255,255,255,0.16);padding:4px 10px;border-radius:999px;font-size:0.78rem;font-weight:700;">🎮 Games</span>
+                <span style="background:rgba(255,255,255,0.16);padding:4px 10px;border-radius:999px;font-size:0.78rem;font-weight:700;">⚽ Sports</span>
+              </div>
+            </div>
+            <p style="font-size:0.84rem;font-weight:700;color:var(--th-cobalt-text);text-align:center;">
+              Notice: the HTML text never changed—only the CSS rules did! <span lang="ar" dir="rtl">ممتاز!</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Lesson Part 2 • Live CSS Preview</span>
+        <span>Slide 4 • <span lang="ar" dir="rtl">فكر وجرب</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-orange" dir="ltr">🛠️ Hands-On Build</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Build: Restyle Your Mini-Wiki into a Poster! 🚀</h2>
+            <p class="slide-subtitle">Ali drives the keyboard! Turn your plain Module 1 page into a bold, colorful poster.</p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">يلا نبدأ!</span> • <span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span class="icon-badge">📋</span> Your 4 Build Steps</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">1</span>
+                <div style="font-size:0.93rem;font-weight:700;">Create <span class="code-term">style.css</span> and connect it in <span class="code-term">&lt;head&gt;</span> using <span class="code-term">&lt;link rel="stylesheet" href="style.css"&gt;</span>.</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">2</span>
+                <div style="font-size:0.93rem;font-weight:700;">Add 2 Google Fonts (<span class="code-term">Fredoka</span> + <span class="code-term">Plus Jakarta Sans</span>) in <span class="code-term">&lt;head&gt;</span> and apply them to <span class="code-term">h1</span> &amp; <span class="code-term">body</span>.</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">3</span>
+                <div style="font-size:0.93rem;font-weight:700;">Style <span class="code-term">body</span> with a cool <span class="code-term">linear-gradient(...)</span> background and readable text color.</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">4</span>
+                <div style="font-size:0.93rem;font-weight:700;">Add <span class="code-term">class="highlight"</span> to your favorite game or fact and style <span class="code-term">.highlight</span> with a bright hex color!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card is-teal" style="gap:10px;">
+            <div class="card-title"><span class="icon-badge">✨</span> Before &rarr; After Target</div>
+            <div class="ba-box">
+              <div style="font-size:0.75rem;font-weight:800;color:var(--th-muted);margin-bottom:4px;">BEFORE (HTML ONLY)</div>
+              <div style="font-family:serif;color:#000000;">
+                <strong style="font-size:1.15rem;">Ali's Top Games</strong>
+                <p style="font-size:0.85rem;">Plain black Times New Roman on white.</p>
+              </div>
+            </div>
+            <div class="ba-box ba-after">
+              <div style="font-size:0.75rem;font-weight:800;color:#8ACDF8;margin-bottom:4px;">AFTER (CSS POSTER!)</div>
+              <div style="font-family:'Fredoka', sans-serif;font-size:1.3rem;color:#0EDBEF;font-weight:700;">Ali's Top Games 🎮</div>
+              <p style="font-size:0.86rem;color:#F8FAFC;margin-top:4px;">
+                Gradient sky, crisp font, and a <span style="background:#FC8700;color:#010C2A;padding:1px 8px;border-radius:999px;font-weight:800;">.highlight</span> badge!
+              </p>
+            </div>
+            <p style="font-size:0.86rem;font-weight:700;color:var(--th-teal-text);margin-top:auto;">
+              💡 Use <strong>CodePen</strong> or <strong>VS Code + Live Server</strong> to see every color change live!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Guided Hands-On Build • Mini-Wiki Poster Restyle</span>
+        <span>Slide 5 • <span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: VISUAL DIAGRAM -->
+    <section class="slide" aria-label="CSS Rule and Color Anatomy Diagram">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill" dir="ltr">📐 Visual Diagram • CSS Anatomy &amp; Hex</span>
+      </header>
+
+      <div class="slide-body">
+        <div>
+          <h2 class="slide-title">Inside a CSS Rule &amp; Hex Color Code 🔍</h2>
+          <p class="slide-subtitle">Every CSS rule has 3 parts, and every Hex code mixes Red, Green, and Blue light!</p>
+        </div>
+
+        <div class="anatomy-box" dir="ltr">
+          <div class="anat-token">
+            <span class="anat-pill" style="color:#0EDBEF;">.hero-title</span>
+            <span class="anat-label">1. Selector (Who)</span>
+          </div>
+          <span style="color:#94A3B8;">{</span>
+          <div class="anat-token">
+            <span class="anat-pill" style="color:#8ACDF8;">color</span>
+            <span class="anat-label">2. Property (What)</span>
+          </div>
+          <span style="color:#94A3B8;">:</span>
+          <div class="anat-token">
+            <span class="anat-pill" style="color:#FFB703;">#0EDBEF</span>
+            <span class="anat-label">3. Value (How)</span>
+          </div>
+          <span style="color:#94A3B8;">; }</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">💡</span> How <span class="code-term">#0EDBEF</span> Works</div>
+            <p style="font-size:0.9rem;font-weight:700;color:var(--th-navy-2);">
+              Hex codes start with <span class="code-term">#</span> followed by 6 characters (<span class="code-term">0–9</span> and <span class="code-term">A–F</span>) for Red, Green, and Blue light:
+            </p>
+            <div class="rgb-grid" dir="ltr">
+              <div class="rgb-chip" style="background:#E11D48;">RR = 0E<br><span style="font-weight:600;font-size:0.78rem;">Tiny Red</span></div>
+              <div class="rgb-chip" style="background:#10B981;">GG = DB<br><span style="font-weight:600;font-size:0.78rem;">Lots of Green</span></div>
+              <div class="rgb-chip" style="background:#1D68D4;">BB = EF<br><span style="font-weight:600;font-size:0.78rem;">Max Blue</span></div>
+            </div>
+          </div>
+
+          <div class="card is-mint">
+            <div class="card-title"><span class="icon-badge">🔤</span> Google Fonts 2-Step Recipe</div>
+            <ul class="compact-list">
+              <li><strong>Step A (HTML <span class="code-term">&lt;head&gt;</span>):</strong> Link the font stylesheet from <span class="code-term">fonts.googleapis.com</span>.</li>
+              <li><strong>Step B (CSS):</strong> Write <span class="code-term">font-family: 'Fredoka', sans-serif;</span>.</li>
+              <li><strong>Fallback Rule:</strong> Always add <span class="code-term">sans-serif</span> at the end as a backup!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Visual Diagram • CSS Syntax &amp; Hex Decoder</span>
+        <span>Slide 6 • <span lang="ar" dir="rtl">ممتاز!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: CSS CHEAT SHEET -->
+    <section class="slide" aria-label="Session 05 CSS Cheat Sheet">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-purple" dir="ltr">📘 CSS Cheat Sheet • Session 05</span>
+      </header>
+
+      <div class="slide-body">
+        <div>
+          <h2 class="slide-title">Session 05 Quick Cheat Sheet ⚡</h2>
+          <p class="slide-subtitle">Keep these 4 superpowers handy while designing your poster!</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🔗</span> Link CSS in HTML</div>
+            <div class="code-panel">
+<pre><span class="tk-sel">&lt;link</span> <span class="tk-prop">rel</span>=<span class="tk-str">"stylesheet"</span> <span class="tk-prop">href</span>=<span class="tk-str">"style.css"</span><span class="tk-sel">&gt;</span></pre>
+            </div>
+            <p style="font-size:0.88rem;font-weight:600;">Goes inside <span class="code-term">&lt;head&gt;</span> in your HTML file.</p>
+          </div>
+
+          <div class="card is-teal">
+            <div class="card-title"><span class="icon-badge">🎯</span> Selectors</div>
+            <div class="code-panel">
+<pre><span class="tk-sel">h1</span> { ... }       <span class="tk-com">/* HTML tag */</span>
+<span class="tk-sel">.card</span> { ... }    <span class="tk-com">/* class="..." */</span>
+<span class="tk-sel">#hero</span> { ... }    <span class="tk-com">/* id="..." */</span></pre>
+            </div>
+          </div>
+
+          <div class="card is-orange">
+            <div class="card-title"><span class="icon-badge">🎨</span> Colors &amp; Gradients</div>
+            <div class="code-panel">
+<pre><span class="tk-prop">color</span>: <span class="tk-val">#0EDBEF</span>;
+<span class="tk-prop">background-color</span>: <span class="tk-val">#010C2A</span>;
+<span class="tk-prop">background</span>: <span class="tk-val">linear-gradient(135deg, #010C2A, #1D68D4)</span>;</pre>
+            </div>
+          </div>
+
+          <div class="card is-purple">
+            <div class="card-title"><span class="icon-badge">🔤</span> Fonts &amp; Text Size</div>
+            <div class="code-panel">
+<pre><span class="tk-prop">font-family</span>: <span class="tk-str">'Fredoka'</span>, sans-serif;
+<span class="tk-prop">font-size</span>: <span class="tk-val">32px</span>;
+<span class="tk-prop">text-align</span>: <span class="tk-val">center</span>;</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Cheat Sheet • Colors, Fonts &amp; Backgrounds</span>
+        <span>Slide 7 • <span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: INTERACTIVE QUICK QUIZ -->
+    <section class="slide" aria-label="Interactive Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-orange" dir="ltr">🏆 Interactive Quick Quiz</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Quick Check! Test Your CSS Brain 🧠</h2>
+            <p class="slide-subtitle">Click an answer for each questionto see instant feedback!</p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">فكر وجرب!</span></span>
+        </div>
+
+        <div class="grid-3">
+          <article class="quiz-card">
+            <h3 style="font-size:1rem;">1. Which tag links <span class="code-term">style.css</span> inside <span class="code-term">&lt;head&gt;</span>?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 &lt;css&gt; isn't a real HTML tag.">&lt;css src="style.css"&gt;</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 rel=&quot;stylesheet&quot; + href connects CSS!">&lt;link rel="stylesheet" href="style.css"&gt;</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 &lt;a&gt; creates clickable links for users.">&lt;a href="style.css"&gt;</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card">
+            <h3 style="font-size:1rem;">2. How do you target <span class="code-term">class="poster-tag"</span> in CSS?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 A dot (.) always selects a class!">.poster-tag { ... }</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 A # symbol selects an id, not a class.">#poster-tag { ... }</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Without a dot, CSS looks for an HTML tag.">&lt;poster-tag&gt; { ... }</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card">
+            <h3 style="font-size:1rem;">3. Which value creates a smooth 2-color blend?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 A single hex code paints one solid color.">#0EDBEF</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 font-family changes letters, not backgrounds.">font-family: 'Fredoka'</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 linear-gradient blends colors smoothly!">linear-gradient(135deg, #010C2A, #1D68D4)</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Interactive Quiz • Click to check your answers</span>
+        <span>Slide 8 • <span lang="ar" dir="rtl">ممتاز يا علي!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 9: DEMO, SPARK & NEXT SESSION -->
+    <section class="slide" aria-label="Demo and Optional Spark">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill" dir="ltr">🎉 Recap &amp; Bonus Spark</span>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-mascot is-solo">
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <h2 class="slide-title">Show Off Your Poster &amp; Level Up! 🌟</h2>
+
+            <div class="card is-mint" style="padding:14px 16px;">
+              <div class="card-title"><span class="icon-badge">🎤</span> Self-Check &amp; Demo Ideas</div>
+              <ul class="compact-list">
+                <li>Open your restyled mini-wiki poster in the browser.</li>
+                <li>Point out your favorite gradient, hex color, and Google Font!</li>
+              </ul>
+            </div>
+
+            <div class="card is-orange" style="padding:14px 16px;">
+              <div class="card-title"><span class="icon-badge">⚡</span> Bonus Spark Challenge (Zero Pressure)</div>
+              <p style="font-size:0.93rem;font-weight:700;">
+                Visit <strong>fonts.google.com</strong>, pick a cool gaming font like <span class="code-term">Orbitron</span> or <span class="code-term">Bungee</span>, and swap it into your <span class="code-term">h1</span>!
+              </p>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <span class="glow-pill is-sky">Next Week (Session 06): Trading Cards &amp; Box Model! 🃏</span>
+              <a href="../../index.html" class="hub-link is-primary">🏠 Back to Course Hub</a>
+            </div>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_05_colors_fonts_backgrounds">
+              <div class="student-checklist-head">
+                <span>✅ Session 05 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="css_linked"><span>Link style.css cleanly inside my HTML &lt;head&gt;</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="poster_style"><span>Style my poster with custom colors, fonts &amp; gradient</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="contrast_spark"><span>Check text readability &amp; try one Google Font swap</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 05 Complete • See you in Session 06!</span>
+        <span>Slide 9 • <span lang="ar" dir="rtl">ممتاز!</span></span>
+      </footer>
+    </section>
+
+  </main>
+
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <nav class="deck-controls" aria-label="Slide navigation controls">
+    <div class="ctrl-group">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous slide" data-tip="Previous (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter">1 / 9</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next slide" data-tip="Next (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <span class="ctrl-sep" aria-hidden="true"></span>
+    <div class="ctrl-group">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay slide animations" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All slides overview" data-tip="Overview (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle fullscreen" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Keyboard shortcuts" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-labelledby="shortcuts-title">
+    <div class="clip-dialog-head">
+      <h2 id="shortcuts-title" style="font-size:1.3rem;">Keyboard Shortcuts ⌨️</h2>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close shortcuts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next / Previous Slide</span><span><kbd>→</kbd> <kbd>←</kbd></span></div>
+      <div class="shortcut-row"><span>First / Last Slide</span><span><kbd>Home</kbd> <kbd>End</kbd></span></div>
+      <div class="shortcut-row"><span>Replay Animations</span><kbd>R</kbd></div>
+      <div class="shortcut-row"><span>All Slides Overview</span><kbd>G</kbd></div>
+      <div class="shortcut-row"><span>Fullscreen Mode</span><kbd>F</kbd></div>
+    </div>
+  </dialog>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    (() => {
+      // Slide 2 Bug Hunt reveal
+      const hintBtn = document.getElementById('s5-hint-btn');
+      const hintBox = document.getElementById('s5-hint-box');
+      const revealBtn = document.getElementById('s5-reveal-btn');
+      const fixBox = document.getElementById('s5-fix-box');
+
+      hintBtn?.addEventListener('click', () => {
+        const shown = hintBox.classList.toggle('is-shown');
+        hintBtn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+      });
+
+      revealBtn?.addEventListener('click', () => {
+        const shown = fixBox.classList.toggle('is-shown');
+        revealBtn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+        revealBtn.textContent = shown ? '✅ Fixed! Hide Answer' : '🔍 Reveal Bugs & Fix';
+      });
+
+      // Slide 4 Live CSS Poster Playground
+      const preview = document.getElementById('s5-poster-preview');
+      const titleEl = document.getElementById('s5-preview-title');
+      const codeEl = document.getElementById('s5-live-code');
+
+      let state = {
+        bg: 'linear-gradient(135deg, #010C2A, #1D68D4)',
+        font: "'Fredoka', sans-serif",
+        color: '#0EDBEF'
+      };
+
+      function renderPoster() {
+        if (!preview || !titleEl || !codeEl) return;
+        preview.style.background = state.bg;
+        titleEl.style.fontFamily = state.font;
+        titleEl.style.color = state.color;
+        codeEl.innerHTML =
+`<span class="tk-sel">.poster</span> {
+  <span class="tk-prop">background</span>: <span class="tk-val">${state.bg}</span>;
+}
+<span class="tk-sel">.poster h1</span> {
+  <span class="tk-prop">font-family</span>: <span class="tk-str">${state.font}</span>;
+  <span class="tk-prop">color</span>: <span class="tk-val">${state.color}</span>;
+}`;
+      }
+
+      document.querySelectorAll('.s5-bg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.s5-bg-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          state.bg = btn.dataset.bg;
+          renderPoster();
+        });
+      });
+
+      document.querySelectorAll('.s5-font-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.s5-font-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          state.font = btn.dataset.font;
+          renderPoster();
+        });
+      });
+
+      document.querySelectorAll('.s5-color-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.s5-color-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          state.color = btn.dataset.color;
+          renderPoster();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

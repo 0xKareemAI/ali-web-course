@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 12: Mini-Game Capstone | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    body {
+      font-family: var(--th-font-en);
+    }
+    [lang="ar"] {
+      font-family: var(--th-font-ar);
+    }
+    .slide-header > :not(.brand-chip) {
+      direction: ltr;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .back-hub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--th-surface);
+      color: var(--th-cobalt-text);
+      border: 2px solid var(--th-cobalt);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 15px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .back-hub-btn:hover {
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .ar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--th-surface-orange);
+      color: var(--th-orange-text);
+      border: 2px solid var(--th-amber);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .ar-inline {
+      color: var(--th-orange-text);
+      font-weight: 800;
+    }
+    .code-box {
+      background: #010C2A;
+      color: #E2E8F0;
+      border: 2px solid #1E3A5F;
+      border-radius: 16px;
+      padding: 12px 15px;
+      font-family: var(--th-font-mono);
+      font-size: 0.84rem;
+      line-height: 1.46;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+    }
+    .tok-kw { color: #0EDBEF; font-weight: 700; }
+    .tok-fn { color: #FFB703; font-weight: 700; }
+    .tok-str { color: #6EE7B7; }
+    .tok-num { color: #F472B6; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--th-cobalt) 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--th-radius-pill);
+      padding: 9px 18px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(29, 104, 212, 0.22);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .action-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .action-btn.is-orange {
+      background: linear-gradient(135deg, var(--th-orange) 0%, var(--th-amber) 100%);
+      color: #010C2A;
+    }
+    .action-btn.is-mint {
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      color: #FFFFFF;
+    }
+    .reveal-box {
+      display: none;
+      margin-top: 8px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--th-surface-mint);
+      border: 2px solid var(--th-mint);
+      color: var(--th-mint-text);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .reveal-box.is-shown {
+      display: block;
+      animation: th-pop-in 0.35s ease both;
+    }
+    .arcade-box {
+      background: radial-gradient(circle at 20% 20%, #1E293B 0%, #010C2A 82%);
+      border: 3px solid var(--th-cyan);
+      border-radius: 22px;
+      padding: 14px 18px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 14px 32px rgba(1, 12, 42, 0.22);
+    }
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(14, 219, 239, 0.35);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-family: var(--th-font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .arcade-arena {
+      position: relative;
+      height: 138px;
+      border-radius: 16px;
+      background: rgba(14, 219, 239, 0.08);
+      border: 2px dashed rgba(14, 219, 239, 0.45);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .target-btn {
+      position: absolute;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      background: linear-gradient(135deg, #FC8700 0%, #FFB703 100%);
+      color: #010C2A;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(255, 183, 3, 0.55);
+      display: none;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .cheat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--th-canvas);
+      border: 1.5px solid var(--th-border);
+      font-size: 0.87rem;
+    }
+    .mascot-hero-img {
+      max-block-size: 270px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 26px rgba(29, 104, 212, 0.2));
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <main class="deck-stage" aria-label="Session 12 Slides">
+
+    <!-- SLIDE 1: HERO TITLE -->
+    <section class="slide is-active" aria-label="Title Slide">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">Module 3 • Session 12 (Capstone!)</span>
+          <a href="../../index.html" class="back-hub-btn">🏠 Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-hero is-solo">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <span class="ar-badge"><span lang="ar" dir="rtl">أهلاً يا علي!</span> • <span lang="ar" dir="rtl">يلا نبدأ!</span> 🚀</span>
+              <span class="lesson-pill is-orange">Module 3 Capstone 🎮</span>
+            </div>
+            <h1 class="slide-title-hero">Mini-Game Capstone</h1>
+            <p class="slide-subtitle">Build a real <strong>Reaction-Speed or Clicker Arcade Game</strong> 100% by hand — with live countdown timers, high scores, and Win/Lose screens! 🏆</p>
+            <div class="pills-row" style="justify-content:flex-start;">
+              <span class="glow-pill">⏱️ setInterval()</span>
+              <span class="glow-pill is-sky">🏅 High Score</span>
+              <span class="glow-pill is-orange">🎉 Win / Lose Logic</span>
+            </div>
+            <div class="speech-bubble" style="padding:12px 18px; font-size:1rem;">
+              <strong>Module 3 Goal:</strong> Combine HTML + CSS + JavaScript variables, DOM, <span class="code-term">if/else</span>, and timers into one awesome game!
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Ali's Web &amp; AI Coding • Module 3 Finale</span>
+        <span>Press <strong>→</strong> or click Next to begin!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: WARM-UP & BUG HUNT -->
+    <section class="slide" aria-label="Warm-Up and Bug Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">⏱️ Warm-Up &amp; Bug Hunt</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> 🔍</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Catch the Classic <span class="code-term">if</span> Bug! 🐞</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🔀</span> Session 11 Flashback</div>
+            <p style="font-size:0.95rem;">Even when Ali types <span class="code-term">3</span>, the game ALWAYS says "Winner!". Why?! Find the 2 bugs:</p>
+            <pre class="code-box">&lt;input <span class="tok-kw">id</span>=<span class="tok-str">"pick"</span>&gt;
+&lt;script&gt;
+  <span class="tok-kw">let</span> g = document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"pick"</span>);
+  <span class="tok-kw">if</span> (g = <span class="tok-num">10</span>) {
+    <span class="tok-fn">alert</span>(<span class="tok-str">"Winner!"</span>);
+  }
+&lt;/script&gt;</pre>
+            <button type="button" class="action-btn is-orange" onclick="document.getElementById('bug12-reveal').classList.toggle('is-shown')">🔍 Reveal Bug Fixes</button>
+          </div>
+
+          <div class="card is-teal">
+            <div class="card-title"><span class="icon-badge">🕵️</span> Detective Ali's Clues</div>
+            <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:10px; font-size:0.96rem;">
+              <li>On line 3, did we grab the <span class="code-term">&lt;input&gt;</span> box itself or the text inside it (<span class="code-term">.value</span>)?</li>
+              <li>On line 4, <span class="code-term">g = 10</span> SETS <span class="code-term">g</span> to 10! What compares two numbers?</li>
+            </ul>
+            <div id="bug12-reveal" class="reveal-box">
+              ✅ <span lang="ar" dir="rtl">ممتاز!</span> Fix 1: <span class="code-term">Number(document.getElementById("pick").value)</span> • Fix 2: <span class="code-term">if (g === 10)</span>!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 12 • Warm-Up</span>
+        <span>Single = assigns a value; triple === checks equality!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: MINI-LESSON PART 1 (TIMERS & HIGH SCORES) -->
+    <section class="slide" aria-label="Timers and High Scores">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">📘 Core Concept</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">الوقت والنتيجة!</span> ⏱️</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Timers (<span class="code-term">setInterval</span>) &amp; High Score Logic ⏱️</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">⏱️</span> Countdown Timer (1000 ms = 1 sec)</div>
+            <pre class="code-box"><span class="tok-kw">let</span> timeLeft = <span class="tok-num">10</span>;
+<span class="tok-kw">let</span> timer = <span class="tok-fn">setInterval</span>(<span class="tok-kw">function</span>() {
+  timeLeft--;
+  document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"time"</span>).innerHTML = timeLeft;
+  <span class="tok-kw">if</span> (timeLeft === <span class="tok-num">0</span>) {
+    <span class="tok-fn">clearInterval</span>(timer);
+    <span class="tok-fn">endGame</span>();
+  }
+}, <span class="tok-num">1000</span>);</pre>
+            <p style="font-size:0.9rem;">Unlike Python <span class="code-term">time.sleep()</span>, <span class="code-term">setInterval</span> ticks in the background so buttons stay clickable!</p>
+          </div>
+
+          <div class="card is-orange">
+            <div class="card-title"><span class="icon-badge">🏆</span> High Score &amp; Win / Lose</div>
+            <pre class="code-box"><span class="tok-kw">let</span> highScore = <span class="tok-num">0</span>;
+
+<span class="tok-kw">function</span> <span class="tok-fn">endGame</span>() {
+  <span class="tok-kw">if</span> (score &gt; highScore) {
+    highScore = score;
+  }
+  <span class="tok-kw">if</span> (score &gt;= <span class="tok-num">12</span>) {
+    msg.innerHTML = <span class="tok-str">"🏆 YOU WIN!"</span>;
+  } <span class="tok-kw">else</span> {
+    msg.innerHTML = <span class="tok-str">"⚡ Try again!"</span>;
+  }
+}</pre>
+            <p style="font-size:0.9rem;">Only replace <span class="code-term">highScore</span> when the new <span class="code-term">score</span> beats it! <span lang="ar" dir="rtl" class="ar-inline">ممتاز!</span></p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 12 • Timers &amp; Scoreboards</span>
+        <span>Always call clearInterval(timer) when timeLeft hits 0!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: MINI-LESSON PART 2 (PLAYABLE TURBO CLICKER DEMO) -->
+    <section class="slide" aria-label="Playable Reaction Clicker Demo">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-purple">🎮 Mini-Lesson Part 2: Play It Live!</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> ⚡</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Test the 5-Second Reaction Clicker! 🎯</h2>
+        <div class="grid-2">
+          <div class="arcade-box">
+            <div class="hud-bar">
+              <span>⏱️ Time: <span id="demo-time">5</span>s</span>
+              <span>⭐ Score: <span id="demo-score">0</span></span>
+              <span>🏆 Best: <span id="demo-best">0</span></span>
+            </div>
+            <div id="demo-arena" class="arcade-arena">
+              <span id="demo-arena-msg" style="font-weight:700; color:#BAE6FD; text-align:center; padding:0 12px;">Click Start! Beat 12 taps in 5 seconds to win!</span>
+              <button id="demo-target" type="button" class="target-btn" onclick="hitDemoTarget()">🎯 TAP! +1</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <button id="demo-start-btn" type="button" class="action-btn is-mint" onclick="startDemoGame()">🚀 Start 5s Challenge</button>
+              <span id="demo-result-pill" style="font-weight:800; color:#FFB703; font-size:0.92rem;">Ready!</span>
+            </div>
+          </div>
+
+          <div class="card is-teal">
+            <div class="card-title"><span class="icon-badge">⚙️</span> How That Game Works</div>
+            <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px; font-size:0.94rem;">
+              <li><strong>Start:</strong> Resets <span class="code-term">score = 0</span>, <span class="code-term">time = 5</span>, shows the target, and starts <span class="code-term">setInterval(..., 1000)</span>.</li>
+              <li><strong>Every Tap:</strong> Runs <span class="code-term">score++</span> and moves the button to a random <span class="code-term">left</span> / <span class="code-term">top</span> spot!</li>
+              <li><strong>Time = 0:</strong> Runs <span class="code-term">clearInterval()</span>, hides the target, updates <span class="code-term">best</span>, and checks <span class="code-term">score &gt;= 12</span>!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 12 • Playable Demo</span>
+        <span>Can you beat 12 taps in 5 seconds, Ali?! ⚡</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: PREDICT BEFORE YOU RUN -->
+    <section class="slide" aria-label="Predict Before You Run">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">🔮 Predict Before You Run!</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> 🧠</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">What Happens If We Forget <span class="code-term">clearInterval</span>? 😱</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">⏱️</span> Spot the Missing Stopper</div>
+            <pre class="code-box"><span class="tok-kw">let</span> time = <span class="tok-num">3</span>;
+<span class="tok-fn">setInterval</span>(<span class="tok-kw">function</span>() {
+  time--;
+  console.<span class="tok-fn">log</span>(time);
+  <span class="tok-cmt">// Oops! Forgot clearInterval!</span>
+}, <span class="tok-num">1000</span>);</pre>
+            <button type="button" class="action-btn is-mint" onclick="document.getElementById('predict12-reveal').classList.toggle('is-shown')">▶ Reveal What Happens</button>
+          </div>
+
+          <div class="card is-purple">
+            <div class="card-title"><span class="icon-badge">🤔</span> Ali's Prediction</div>
+            <p style="font-size:1rem;">After logging <span class="code-term">2</span>, <span class="code-term">1</span>, <span class="code-term">0</span>... does JavaScript stop automatically?</p>
+            <div id="predict12-reveal" class="reveal-box">
+              ✅ Nope! Without <span class="code-term">clearInterval(timer)</span>, it keeps counting <span class="code-term">-1, -2, -3, -4...</span> forever! Always save the timer ID in <span class="code-term">let timer = setInterval(...)</span> so you can stop it! <span lang="ar" dir="rtl">عاش يا بطل!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 12 • Timer Safety</span>
+        <span>Save your interval in a variable so you can stop it cleanly!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">🛠️ Hands-On Build</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">يلا نبني!</span> 💻</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Capstone Build: Playable Clicker or Reaction Game 🎮</h2>
+        <div class="grid-2">
+          <div class="card" style="gap:9px;">
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">1</span>
+              <div><strong>HUD &amp; Arena HTML:</strong> Add Time, Score, High Score spans, a Start button, and a clickable target button!</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">2</span>
+              <div><strong>Arcade CSS:</strong> Style a neon arena box (<span class="code-term">position: relative</span>) and glowing target button.</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">3</span>
+              <div><strong>JS Game Loop:</strong> Write <span class="code-term">startGame()</span> with <span class="code-term">setInterval</span> and <span class="code-term">clearInterval</span> + <span class="code-term">tap()</span> with <span class="code-term">score++</span>.</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">4</span>
+              <div><strong>Win/Lose &amp; High Score:</strong> Show 🏆 Win or 🔄 Try Again when time runs out, and save <span class="code-term">highScore</span>!</div>
+            </div>
+          </div>
+
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">⚡</span> Starter Game Engine</div>
+            <pre class="code-box"><span class="tok-kw">let</span> score = <span class="tok-num">0</span>, best = <span class="tok-num">0</span>, time = <span class="tok-num">10</span>, timer;
+
+<span class="tok-kw">function</span> <span class="tok-fn">startGame</span>() {
+  score = <span class="tok-num">0</span>; time = <span class="tok-num">10</span>;
+  <span class="tok-fn">clearInterval</span>(timer);
+  timer = <span class="tok-fn">setInterval</span>(<span class="tok-kw">function</span>() {
+    time--;
+    timeEl.innerHTML = time;
+    <span class="tok-kw">if</span> (time === <span class="tok-num">0</span>) {
+      <span class="tok-fn">clearInterval</span>(timer);
+      <span class="tok-kw">if</span> (score &gt; best) best = score;
+      msgEl.innerHTML = score &gt;= <span class="tok-num">15</span> ? <span class="tok-str">"🏆 WIN!"</span> : <span class="tok-str">"⚡ Retry!"</span>;
+    }
+  }, <span class="tok-num">1000</span>);
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 12 • 30-Min Capstone Build</span>
+        <span>Theme idea: Alien Target Zap 👽, Penalty Kick ⚽, or Coin Rush 🪙!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: MODULE 3 CHEAT SHEET -->
+    <section class="slide" aria-label="Module 3 Cheat Sheet">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">📋 Module 3 Master Cheat Sheet</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">ملخص البطل</span> ⚡</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Everything You Unlocked in Module 3! 🔓</h2>
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <div class="cheat-row" style="background:var(--th-surface-sky); font-weight:800;">
+            <span>Session &amp; Skill</span>
+            <span>Power Code</span>
+          </div>
+          <div class="cheat-row">
+            <span><strong>09:</strong> Variables, Functions &amp; Clicks</span>
+            <span><span class="code-term">let x = 5; function go() {} onclick="go()"</span></span>
+          </div>
+          <div class="cheat-row">
+            <span><strong>10:</strong> Controlling the Page (DOM)</span>
+            <span><span class="code-term">getElementById("id").innerHTML / .src / .style</span></span>
+          </div>
+          <div class="cheat-row">
+            <span><strong>11:</strong> Logic, Inputs &amp; Arrays</span>
+            <span><span class="code-term">if (a === b) {} input.value let arr = []</span></span>
+          </div>
+          <div class="cheat-row">
+            <span><strong>12:</strong> Timers &amp; Stopping Timers</span>
+            <span><span class="code-term">let t = setInterval(fn, 1000); clearInterval(t);</span></span>
+          </div>
+          <div class="cheat-row">
+            <span><strong>12:</strong> Random Spot / High Score</span>
+            <span><span class="code-term">Math.floor(Math.random() * 80)</span> &amp; <span class="code-term">if (score &gt; best)</span></span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 12 • Module 3 Summary</span>
+        <span>You built real interactive apps &amp; games 100% by hand!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: INTERACTIVE QUICK QUIZ -->
+    <section class="slide" aria-label="Interactive Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-purple">🏆 Final Module 3 Quiz</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">اختبر نفسك يا بطل!</span> 🎯</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">2 Capstone Timer &amp; Score Checks! 🧠</h2>
+        <div class="grid-2">
+          <div class="quiz-card">
+            <p style="font-weight:800; font-size:1.02rem;">1. In <span class="code-term">setInterval(tick, 1000)</span>, what does <span class="code-term">1000</span> mean?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 1000 seconds would be over 16 minutes!">Wait 1000 seconds</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 1000 milliseconds equals exactly 1 second!">1000 milliseconds (1 second)</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 That's not the score — it's the timer speed!">Start the score at 1000</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-card">
+            <p style="font-weight:800; font-size:1.02rem;">2. Which command stops a <span class="code-term">setInterval</span> countdown when time hits 0?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 clearInterval(timer) stops the repeating timer!">clearInterval(timer)</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 stopTimer() is not a built-in JS command.">stopTimer(timer)</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 break is for loops, not setInterval.">break(timer)</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 12 • Quick Quiz</span>
+        <span>Click an option to verify your capstone knowledge!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 9: MODULE 3 GRADUATION & OPTIONAL SPARK -->
+    <section class="slide" aria-label="Module 3 Graduation and Next Module">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">🎓 Module 3 Complete!</span>
+          <a href="../../index.html" class="back-hub-btn">🏠 Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-mascot is-solo">
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <h2 class="slide-title">JavaScript Graduate! Now: AI Vibe Coding! 🚀</h2>
+            <div class="card is-mint">
+              <div class="card-title"><span class="icon-badge">✨</span> Bonus Spark Challenge</div>
+              <p style="font-size:0.98rem;">Make your target button <strong>shrink slightly</strong> when <span class="code-term">score &gt;= 10</span> for a secret Hard Mode! 🔥</p>
+            </div>
+            <div class="card is-purple">
+              <div class="card-title"><span class="icon-badge">🤖</span> Next Module: Session 13 (Vibe Coding!)</div>
+              <p style="font-size:0.98rem;">Because you now understand HTML, CSS, and JS by hand, you're ready to direct AI with the <strong>4-Part Blueprint Prompt</strong> and publish your own dream project live! 🌐</p>
+            </div>
+            <div>
+              <a href="../../index.html" class="action-btn" style="text-decoration:none;">🏠 Back to Course Hub</a>
+            </div>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_12_minigame_capstone">
+              <div class="student-checklist-head">
+                <span>✅ Session 12 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="game_loop"><span>Track score, timer or lives in my mini-game</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="playable_game"><span>Test my full clickable arcade game end-to-end</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="speed_spark"><span>Tune difficulty or beat my own high score</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Module 3 Complete! • Tech Hero Academy</span>
+        <span>Welcome to Module 4: AI Vibe Coding! 🌟</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <nav class="deck-controls" aria-label="Slide controls">
+    <div class="ctrl-group">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous slide" data-tip="Previous (Left)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter" aria-live="polite">1 / 9</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next slide" data-tip="Next (Right)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <span class="ctrl-sep" aria-hidden="true"></span>
+    <div class="ctrl-group">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay slide animations" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All slides overview" data-tip="Overview (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle fullscreen" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Keyboard shortcuts" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-label="Keyboard shortcuts">
+    <div class="clip-dialog-head">
+      <h2 style="font-size:1.25rem;">⌨️ Keyboard Shortcuts</h2>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next / Previous Slide</span><span><kbd>→</kbd> <kbd>←</kbd></span></div>
+      <div class="shortcut-row"><span>Replay Animations</span><kbd>R</kbd></div>
+      <div class="shortcut-row"><span>All Slides Overview</span><kbd>G</kbd></div>
+      <div class="shortcut-row"><span>Fullscreen</span><kbd>F</kbd></div>
+      <div class="shortcut-row"><span>Close Dialog</span><kbd>Esc</kbd></div>
+    </div>
+  </dialog>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    let demoScore = 0;
+    let demoBest = 0;
+    let demoTime = 5;
+    let demoTimer = null;
+
+    function moveDemoTarget() {
+      const target = document.getElementById('demo-target');
+      const leftPct = Math.floor(Math.random() * 64) + 5;
+      const topPct = Math.floor(Math.random() * 58) + 8;
+      target.style.left = leftPct + '%';
+      target.style.top = topPct + '%';
+    }
+
+    function startDemoGame() {
+      clearInterval(demoTimer);
+      demoScore = 0;
+      demoTime = 5;
+      document.getElementById('demo-score').textContent = '0';
+      document.getElementById('demo-time').textContent = '5';
+      document.getElementById('demo-arena-msg').style.display = 'none';
+      document.getElementById('demo-result-pill').textContent = 'GO! ⚡';
+      const target = document.getElementById('demo-target');
+      target.style.display = 'inline-flex';
+      moveDemoTarget();
+
+      demoTimer = setInterval(() => {
+        demoTime--;
+        document.getElementById('demo-time').textContent = demoTime;
+        if (demoTime <= 0) {
+          clearInterval(demoTimer);
+          target.style.display = 'none';
+          const msg = document.getElementById('demo-arena-msg');
+          msg.style.display = 'block';
+          if (demoScore > demoBest) {
+            demoBest = demoScore;
+            document.getElementById('demo-best').textContent = demoBest;
+          }
+          if (demoScore >= 12) {
+            msg.textContent = `🏆 ممتاز يا علي! YOU WIN with ${demoScore} taps!`;
+            document.getElementById('demo-result-pill').textContent = '🏆 WINNER!';
+          } else {
+            msg.textContent = `⚡ Nice! You got ${demoScore} taps. Beat 12 to win!`;
+            document.getElementById('demo-result-pill').textContent = 'Try again!';
+          }
+        }
+      }, 1000);
+    }
+
+    function hitDemoTarget() {
+      if (demoTime <= 0) return;
+      demoScore++;
+      document.getElementById('demo-score').textContent = demoScore;
+      moveDemoTarget();
+    }
+  </script>
+</body>
+</html>

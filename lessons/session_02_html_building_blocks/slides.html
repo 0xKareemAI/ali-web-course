@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 02: HTML Building Blocks | Ali's Web &amp; Vibe Coding | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    html, body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', 'Segoe UI', system-ui, sans-serif;
+    }
+    h1, h2, h3, .slide-title, .slide-title-hero {
+      font-family: 'Fredoka', 'Cairo', 'Segoe UI', sans-serif;
+    }
+    [lang="ar"] {
+      font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+      unicode-bidi: isolate;
+    }
+    .slide-header > :not(.brand-chip) {
+      direction: ltr;
+    }
+    .header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hub-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--th-surface);
+      color: var(--th-cobalt-text);
+      border: 2px solid var(--th-cobalt);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .hub-back-btn:hover {
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .hub-back-btn.is-primary {
+      background: linear-gradient(135deg, var(--th-cobalt) 0%, #0E89D8 100%);
+      color: #FFFFFF;
+      border-color: var(--th-cobalt);
+      padding: 10px 20px;
+      font-size: 1rem;
+    }
+    .hub-back-btn.is-primary:hover {
+      background: var(--th-navy);
+      border-color: var(--th-navy);
+    }
+    .code-block {
+      font-family: var(--th-font-mono);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      background: #0B1536;
+      color: #E2EEFF;
+      border: 2px solid #263B7A;
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: left;
+      direction: ltr;
+      overflow-x: auto;
+      margin: 0;
+      box-shadow: var(--th-shadow-soft);
+    }
+    .code-tag { color: #67E8F9; font-weight: 700; }
+    .code-attr { color: #FDBA74; }
+    .code-val { color: #86EFAC; }
+    .code-comment { color: #94A3B8; font-style: italic; }
+    .code-err {
+      background: rgba(225, 29, 72, 0.28);
+      color: #FDA4AF;
+      padding: 1px 5px;
+      border-radius: 6px;
+      text-decoration: wavy underline #FB7185;
+    }
+    .code-ok {
+      background: rgba(16, 185, 129, 0.25);
+      color: #6EE7B7;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--th-orange) 0%, #F59E0B 100%);
+      color: #FFFFFF;
+      border: 2px solid #D97706;
+      border-radius: var(--th-radius-pill);
+      padding: 8px 16px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(252, 135, 0, 0.24);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .action-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+    .action-btn.is-teal {
+      background: linear-gradient(135deg, var(--th-teal) 0%, var(--th-cobalt) 100%);
+      border-color: var(--th-cobalt);
+      box-shadow: 0 6px 16px rgba(29, 104, 212, 0.22);
+    }
+    .reveal-panel {
+      display: none;
+      background: var(--th-surface-mint);
+      border: 2px solid var(--th-mint);
+      border-radius: 16px;
+      padding: 12px 16px;
+      color: var(--th-navy);
+      gap: 8px;
+      flex-direction: column;
+    }
+    .reveal-panel.is-open {
+      display: flex;
+    }
+    .browser-mock {
+      background: #FFFFFF;
+      border: 2.5px solid var(--th-cobalt);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--th-shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+    .browser-bar {
+      background: #E8F1FD;
+      border-block-end: 1.5px solid var(--th-border);
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .browser-dots { display: inline-flex; gap: 5px; }
+    .browser-dots span {
+      inline-size: 10px;
+      block-size: 10px;
+      border-radius: 50%;
+    }
+    .browser-dots span:nth-child(1) { background: #F43F5E; }
+    .browser-dots span:nth-child(2) { background: #F59E0B; }
+    .browser-dots span:nth-child(3) { background: #10B981; }
+    .browser-url {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1px solid var(--th-border);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-family: var(--th-font-mono);
+      font-size: 0.78rem;
+      color: var(--th-muted);
+    }
+    .browser-view {
+      padding: 14px 18px;
+      min-block-size: 180px;
+      font-size: 0.94rem;
+      color: var(--th-navy);
+    }
+    .browser-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-block-size: 150px;
+      color: var(--th-muted);
+      font-weight: 700;
+      gap: 6px;
+    }
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.94rem;
+    }
+    .step-num {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-family: var(--th-font-mono);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .ar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--th-surface-orange);
+      border: 1.5px solid var(--th-amber);
+      color: var(--th-orange-text);
+      border-radius: var(--th-radius-pill);
+      padding: 4px 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .predict-choices {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .predict-pill {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .predict-pill.is-picked {
+      border-color: var(--th-cobalt);
+      background: var(--th-surface-sky);
+      color: var(--th-cobalt-text);
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <main class="deck-stage" aria-label="Session 02: HTML Building Blocks">
+
+    <!-- SLIDE 1: Hero Title -->
+    <section class="slide is-active" aria-label="Session 02 Title">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-right">
+          <span class="lesson-pill">Module 1 • Session 02 of 04</span>
+          <a class="hub-back-btn" href="../../index.html">← Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body split-hero is-solo">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="pills-row" style="justify-content:flex-start;">
+            <span class="ar-badge"><span lang="ar" dir="rtl">أهلاً يا علي! • يلا نبني صفحتك!</span> 🧱</span>
+            <span class="glow-pill is-sky" style="padding:5px 14px; font-size:0.9rem;">🏗️ Mini-Project: "All About Me" Page</span>
+          </div>
+
+          <h1 class="slide-title-hero anim-pop" style="--d:60ms;">
+            HTML <span class="highlight-amber">Building Blocks</span>: Headings, Lists &amp; Links
+          </h1>
+
+          <p class="slide-subtitle anim-pop" style="--d:140ms;">
+            Time to level up from 3 lines to a real structured webpage! Learn the official HTML skeleton, organize facts with lists, and build portal links to your favorite sites.
+          </p>
+
+          <div class="pills-row anim-pop" style="--d:220ms; justify-content:flex-start;">
+            <span class="glow-pill">📄 HTML Blueprint</span>
+            <span class="glow-pill is-sky">🔤 h1–h3 &amp; p</span>
+            <span class="glow-pill is-orange">📝 ul &amp; ol Lists</span>
+            <span class="glow-pill is-mint">🔗 Clickable Links</span>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="slide-footer">
+        <span>Ali's Web &amp; Vibe Coding • Module 1: Web Foundations &amp; HTML</span>
+        <span>Session 02 • Slide 1 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: Warm-Up & Bug Hunt -->
+    <section class="slide" aria-label="Warm-Up and Bug Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill is-orange">⏱️ Warm-Up &amp; Bug Hunt</span>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <h2 class="slide-title anim-pop">Bug Hunt: Fix Ali's Broken Space Page! 🐛</h2>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب يا علي!</span> 🔎</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card is-orange anim-pop" style="--d:80ms;">
+            <div class="card-title"><span class="icon-badge">🚨</span> Spot 2 Bugs in This HTML</div>
+            <pre class="code-block"><span class="code-tag">&lt;h1&gt;</span>Ali's Space Base<span class="code-err"></span>
+<span class="code-tag">&lt;p&gt;</span>My favorite planet is Mars.<span class="code-err">&lt;p&gt;</span>
+<span class="code-tag">&lt;button&gt;</span>Blast Off!<span class="code-tag">&lt;/button&gt;</span></pre>
+            <p style="font-weight:600; font-size:0.95rem;">
+              Hint: Just like Python brackets <span class="code-term">( )</span> must open and close cleanly, every container tag needs a proper ending!
+            </p>
+            <button class="action-btn" type="button" id="s2-bug-btn" aria-expanded="false">
+              🔍 Reveal the 2 Fixes (<span lang="ar" dir="rtl">اكشف الحل</span>)
+            </button>
+          </div>
+
+          <div class="card is-sky anim-pop" style="--d:160ms; justify-content:center;">
+            <div class="card-title"><span class="icon-badge">🧠</span> Check Your Answer</div>
+            <p style="font-weight:600; color:var(--th-muted);" id="s2-bug-hint">
+              Click <strong>Reveal the 2 Fixes</strong> once you spot both missing pieces!
+            </p>
+            <div class="reveal-panel" id="s2-bug-panel">
+              <strong style="color:var(--th-mint-text);">✅ <span lang="ar" dir="rtl">ممتاز يا علي!</span> Both Tags Closed Properly!</strong>
+              <pre class="code-block" style="font-size:0.86rem;"><span class="code-tag">&lt;h1&gt;</span>Ali's Space Base<span class="code-ok">&lt;/h1&gt;</span>
+<span class="code-tag">&lt;p&gt;</span>My favorite planet is Mars.<span class="code-ok">&lt;/p&gt;</span>
+<span class="code-tag">&lt;button&gt;</span>Blast Off!<span class="code-tag">&lt;/button&gt;</span></pre>
+              <span style="font-size:0.9rem; font-weight:600;">1) Added missing <span class="code-term">&lt;/h1&gt;</span><br>2) Added the slash <span class="code-term">/</span> inside <span class="code-term">&lt;/p&gt;</span>!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Always close container tags with <span class="code-term">&lt;/tagname&gt;</span></span>
+        <span>Session 02 • Slide 2 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: Mini-Lesson Part 1 (Document Structure + Headings & Paragraphs) -->
+    <section class="slide" aria-label="Mini-Lesson Part 1: Document Blueprint and Headings">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill">💡 Mini-Lesson Part 1: Page Blueprint</span>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <h2 class="slide-title anim-pop">The Official HTML House Blueprint 🏠</h2>
+
+        <div class="grid-2" style="align-items:stretch;">
+          <div class="card is-sky anim-pop" style="--d:80ms;">
+            <div class="card-title"><span class="icon-badge">📦</span> Clean HTML5 Starter Code</div>
+            <pre class="code-block"><span class="code-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="code-tag">&lt;html&gt;</span>
+  <span class="code-tag">&lt;head&gt;</span>
+    <span class="code-tag">&lt;title&gt;</span>Ali's Page<span class="code-tag">&lt;/title&gt;</span>
+  <span class="code-tag">&lt;/head&gt;</span>
+  <span class="code-tag">&lt;body&gt;</span>
+    <span class="code-tag">&lt;h1&gt;</span>All About Ali<span class="code-tag">&lt;/h1&gt;</span>
+    <span class="code-tag">&lt;h2&gt;</span>Coding Superpowers<span class="code-tag">&lt;/h2&gt;</span>
+    <span class="code-tag">&lt;h3&gt;</span>Python &amp; Web<span class="code-tag">&lt;/h3&gt;</span>
+    <span class="code-tag">&lt;p&gt;</span>I love building cool projects!<span class="code-tag">&lt;/p&gt;</span>
+  <span class="code-tag">&lt;/body&gt;</span>
+<span class="code-tag">&lt;/html&gt;</span></pre>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;" class="anim-pop">
+            <div class="card is-teal" style="padding:12px 16px; gap:6px;">
+              <strong style="font-size:1.05rem;">🧠 <span class="code-term">&lt;head&gt;</span> = Secret Brain</strong>
+              <p style="font-size:0.92rem; font-weight:600;">Holds settings and <span class="code-term">&lt;title&gt;</span> (the name shown on your browser tab!).</p>
+            </div>
+            <div class="card is-orange" style="padding:12px 16px; gap:6px;">
+              <strong style="font-size:1.05rem;">👀 <span class="code-term">&lt;body&gt;</span> = Visible Screen</strong>
+              <p style="font-size:0.92rem; font-weight:600;">Everything the visitor actually sees lives inside <span class="code-term">&lt;body&gt;...&lt;/body&gt;</span>!</p>
+            </div>
+            <div class="card is-mint" style="padding:12px 16px; gap:6px;">
+              <strong style="font-size:1.05rem;">🔤 Headings <span class="code-term">&lt;h1&gt;</span> to <span class="code-term">&lt;h3&gt;</span></strong>
+              <p style="font-size:0.92rem; font-weight:600;"><span class="code-term">&lt;h1&gt;</span> is the Giant Book Title (use once!). <span class="code-term">&lt;h2&gt;</span> &amp; <span class="code-term">&lt;h3&gt;</span> are chapter titles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Pro Tip in VS Code: Type <span class="code-term">!</span> and press <kbd>Enter</kbd> to auto-generate the HTML skeleton!</span>
+        <span>Session 02 • Slide 3 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: Mini-Lesson Part 2 (Lists & Links + Predict Challenge) -->
+    <section class="slide" aria-label="Mini-Lesson Part 2: Lists, Links, and Predict Challenge">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill is-purple">🔮 Mini-Lesson Part 2: Predict!</span>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <h2 class="slide-title anim-pop">Lists (<span class="code-term">&lt;ul&gt;</span>, <span class="code-term">&lt;ol&gt;</span>) &amp; Portal Links (<span class="code-term">&lt;a&gt;</span>) 🔗</h2>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب!</span> 🤔</span>
+        </div>
+
+        <div class="grid-2" style="align-items:stretch;">
+          <div class="card is-sky anim-pop" style="--d:80ms; gap:8px;">
+            <strong style="font-size:1rem;">Predict what the browser draws from this code:</strong>
+            <pre class="code-block" style="font-size:0.84rem;"><span class="code-tag">&lt;ol&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>Minecraft<span class="code-tag">&lt;/li&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>Rocket League<span class="code-tag">&lt;/li&gt;</span>
+<span class="code-tag">&lt;/ol&gt;</span>
+<span class="code-tag">&lt;ul&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>Pizza<span class="code-tag">&lt;/li&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>Coding<span class="code-tag">&lt;/li&gt;</span>
+<span class="code-tag">&lt;/ul&gt;</span>
+<span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-val">"https://scratch.mit.edu"</span> <span class="code-attr">target</span>=<span class="code-val">"_blank"</span><span class="code-tag">&gt;</span>Visit Scratch!<span class="code-tag">&lt;/a&gt;</span></pre>
+            <div class="predict-choices" id="s2-predict-choices">
+              <button class="predict-pill" type="button" data-msg="ممتاز يا علي! 🌟 <ol> = 1, 2 numbers; <ul> = bullet dots!">A) &lt;ol&gt; has 1, 2 numbers &amp; &lt;ul&gt; has dots</button>
+              <button class="predict-pill" type="button" data-msg="جرب تاني! Remember: O = Ordered (1,2,3), U = Unordered (dots)!">B) &lt;ol&gt; has dots &amp; &lt;ul&gt; has numbers</button>
+            </div>
+            <div id="s2-predict-note" style="font-size:0.86rem; font-weight:800; color:var(--th-cobalt-text); min-block-size:18px;"></div>
+          </div>
+
+          <div class="card anim-pop" style="--d:160ms; justify-content:space-between;">
+            <div class="browser-mock">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">http://localhost:5500/lists.html</div>
+              </div>
+              <div class="browser-view" id="s2-preview-box">
+                <div class="browser-placeholder">
+                  <span>🔮 Make your prediction first, then click Preview!</span>
+                </div>
+              </div>
+            </div>
+            <button class="action-btn is-teal" type="button" id="s2-preview-btn">
+              ▶️ Run &amp; Reveal Browser Preview!
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span><span class="code-term">&lt;ol&gt;</span> = Ordered (1, 2, 3) • <span class="code-term">&lt;ul&gt;</span> = Unordered (•) • <span class="code-term">target="_blank"</span> = New Tab</span>
+        <span>Session 02 • Slide 4 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill is-orange">🛠️ Hands-On Build</span>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <h2 class="slide-title anim-pop">Build Your "All About Me" Starter Page! 🌟</h2>
+          <span class="ar-badge"><span lang="ar" dir="rtl">يلا نبدع يا علي!</span> 💻</span>
+        </div>
+
+        <div class="grid-2" style="align-items:stretch;">
+          <div style="display:flex; flex-direction:column; gap:8px;" class="anim-pop">
+            <div class="step-row">
+              <span class="step-num">1</span>
+              <div>Start with <span class="code-term">&lt;!DOCTYPE html&gt;</span>, <span class="code-term">&lt;head&gt;&lt;title&gt;</span>, and <span class="code-term">&lt;body&gt;</span>.</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">2</span>
+              <div>Add an <span class="code-term">&lt;h1&gt;</span> hero title + a <span class="code-term">&lt;p&gt;</span> intro (Safety Rule: use first name/nickname only!).</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">3</span>
+              <div>Add <span class="code-term">&lt;h2&gt;My Top 3 Hobbies&lt;/h2&gt;</span> with an <span class="code-term">&lt;ol&gt;</span> numbered list.</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">4</span>
+              <div>Add <span class="code-term">&lt;h2&gt;Fun Facts&lt;/h2&gt;</span> with a <span class="code-term">&lt;ul&gt;</span> bullet list + 1 <span class="code-term">&lt;a href="..."&gt;</span> link!</div>
+            </div>
+          </div>
+
+          <div class="card is-sky anim-pop" style="--d:140ms;">
+            <div class="card-title"><span class="icon-badge">📄</span> Starter Template (Customize It!)</div>
+            <pre class="code-block" style="font-size:0.8rem;"><span class="code-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="code-tag">&lt;html&gt;</span>
+<span class="code-tag">&lt;head&gt;&lt;title&gt;</span>Ali's World<span class="code-tag">&lt;/title&gt;&lt;/head&gt;</span>
+<span class="code-tag">&lt;body&gt;</span>
+  <span class="code-tag">&lt;h1&gt;</span>Hi, I'm Ali — Coder &amp; Explorer!<span class="code-tag">&lt;/h1&gt;</span>
+  <span class="code-tag">&lt;p&gt;</span>I know Python and now I'm building the Web!<span class="code-tag">&lt;/p&gt;</span>
+  <span class="code-tag">&lt;h2&gt;</span>My Top 3 Interests<span class="code-tag">&lt;/h2&gt;</span>
+  <span class="code-tag">&lt;ol&gt;&lt;li&gt;</span>Coding Games<span class="code-tag">&lt;/li&gt;&lt;li&gt;</span>Space<span class="code-tag">&lt;/li&gt;&lt;li&gt;</span>Football<span class="code-tag">&lt;/li&gt;&lt;/ol&gt;</span>
+  <span class="code-tag">&lt;h2&gt;</span>Cool Link<span class="code-tag">&lt;/h2&gt;</span>
+  <span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-val">"https://spaceplace.nasa.gov"</span> <span class="code-attr">target</span>=<span class="code-val">"_blank"</span><span class="code-tag">&gt;</span>NASA Kids<span class="code-tag">&lt;/a&gt;</span>
+<span class="code-tag">&lt;/body&gt;</span>
+<span class="code-tag">&lt;/html&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Online Safety First: Never share your full name, school, phone, or address!</span>
+        <span>Session 02 • Slide 5 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: Quick Reference / Cheat Sheet -->
+    <section class="slide" aria-label="Quick Reference Cheat Sheet">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill">📋 Quick Reference / Cheat Sheet</span>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <h2 class="slide-title anim-pop">Session 02 HTML Tag Toolkit 🧰</h2>
+
+        <div class="grid-3">
+          <div class="card is-sky anim-pop" style="--d:60ms;">
+            <div class="card-title">🏗️ Page Skeleton</div>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">&lt;!DOCTYPE html&gt;</span> HTML5 badge</p>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">&lt;head&gt;</span> Tab <span class="code-term">&lt;title&gt;</span> &amp; settings</p>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">&lt;body&gt;</span> Visible page content</p>
+          </div>
+
+          <div class="card is-orange anim-pop" style="--d:120ms;">
+            <div class="card-title">📝 Text &amp; Lists</div>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">&lt;h1&gt;</span>–<span class="code-term">&lt;h3&gt;</span> Big to small titles</p>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">&lt;ul&gt;</span> Bullet list + <span class="code-term">&lt;li&gt;</span> items</p>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">&lt;ol&gt;</span> Numbered list + <span class="code-term">&lt;li&gt;</span> items</p>
+          </div>
+
+          <div class="card is-mint anim-pop" style="--d:180ms;">
+            <div class="card-title">🔗 Hyperlinks</div>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">&lt;a href="URL"&gt;</span>Text<span class="code-term">&lt;/a&gt;</span></p>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">href</span> = Destination address</p>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">target="_blank"</span> = Opens new tab</p>
+          </div>
+        </div>
+
+        <div class="pills-row anim-pop" style="--d:240ms;">
+          <span class="glow-pill">💡 Inside <span class="code-term">&lt;ul&gt;</span> or <span class="code-term">&lt;ol&gt;</span>, every item uses <span class="code-term">&lt;li&gt;</span>!</span>
+          <span class="glow-pill is-orange"><span lang="ar" dir="rtl">ممتاز يا بطل!</span> ⭐</span>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Keep building your HTML vocabulary!</span>
+        <span>Session 02 • Slide 6 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: Interactive Quick Quiz -->
+    <section class="slide" aria-label="Interactive Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill is-purple">🏆 Quick Quiz Time!</span>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <h2 class="slide-title anim-pop">Challenge Time, Ali! 🎯</h2>
+          <span class="ar-badge"><span lang="ar" dir="rtl">اختار الإجابة الصح!</span> 🏆</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="quiz-card anim-pop" style="--d:80ms;">
+            <strong>1. Which tag creates a NUMBERED list (1, 2, 3)?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 <ul> makes an Unordered (bullet) list.">A) &lt;ul&gt;</button>
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 <ol> stands for Ordered List (1, 2, 3)!">B) &lt;ol&gt;</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 <p> is for paragraphs.">C) &lt;p&gt;</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-card anim-pop" style="--d:160ms;">
+            <strong>2. Where does the <span class="code-term">&lt;title&gt;</span> tag go?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 <title> lives inside <head> to name the browser tab!">A) Inside &lt;head&gt;</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 <body> holds what appears on the page.">B) Inside &lt;body&gt;</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 <h1> is a page heading inside <body>.">C) Inside &lt;h1&gt;</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-card anim-pop" style="--d:240ms;">
+            <strong>3. Which attribute tells an <span class="code-term">&lt;a&gt;</span> link where to go?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 url= is not a valid HTML attribute.">A) url="..."</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 link= won't work in HTML.">B) link="..."</button>
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="عاش يا بطل! 🌟 href stands for Hypertext Reference!">C) href="..."</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Click an answer to check!</span>
+        <span>Session 02 • Slide 7 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: Demo & Optional Spark + Next Session -->
+    <section class="slide" aria-label="Demo and Next Session">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-right">
+          <span class="lesson-pill">🎉 Recap &amp; Bonus Spark</span>
+          <a class="hub-back-btn" href="../../index.html">← Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body split-mascot is-solo">
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <h2 class="slide-title anim-pop" style="--d:100ms;">Your "All About Me" Page is Live! 🌐</h2>
+
+          <div class="card is-mint anim-pop" style="--d:160ms;">
+            <div class="card-title">✅ Today's Win</div>
+            <p style="font-weight:700;">You built a complete HTML document with <span class="code-term">&lt;head&gt;</span>, <span class="code-term">&lt;body&gt;</span>, headings, <span class="code-term">&lt;ol&gt;</span> / <span class="code-term">&lt;ul&gt;</span> lists, and clickable <span class="code-term">&lt;a&gt;</span> links!</p>
+          </div>
+
+          <div class="card is-orange anim-pop" style="--d:220ms;">
+            <div class="card-title">✨ Bonus Spark Challenge</div>
+            <p style="font-weight:600;">Add a new <span class="code-term">&lt;h3&gt;</span> section called "3 Foods I Love" with a <span class="code-term">&lt;ul&gt;</span> list and test opening your links in a new tab!</p>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;" class="anim-pop">
+            <span class="glow-pill is-sky"><strong>Next Up (Session 03):</strong> Media &amp; Embeds — Images, Buttons &amp; YouTube! 🎮</span>
+            <a class="hub-back-btn is-primary" href="../../index.html">🏠 Back to Course Hub</a>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_02_html_building_blocks">
+              <div class="student-checklist-head">
+                <span>✅ Session 02 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="page_skeleton"><span>Add &lt;!DOCTYPE html&gt;, &lt;head&gt; &amp; &lt;body&gt;</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="all_about_me"><span>Finish my &#x27;All About Me&#x27; page with lists &amp; bold text</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="spark_extra"><span>Add one extra favorite-things list or fun fact</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Tech Hero Academy • Module 1: Web Foundations &amp; HTML</span>
+        <span>Session 02 • Slide 8 / 8</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-labelledby="shortcuts-title">
+    <div class="clip-dialog-head">
+      <strong id="shortcuts-title">Keyboard Shortcuts</strong>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close (Esc)" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next slide</span><span><kbd>→</kbd> / <kbd>N</kbd> / <kbd>PgDn</kbd></span></div>
+      <div class="shortcut-row"><span>Previous slide</span><span><kbd>←</kbd> / <kbd>P</kbd> / <kbd>PgUp</kbd></span></div>
+      <div class="shortcut-row"><span>First / Last slide</span><span><kbd>Home</kbd> / <kbd>End</kbd></span></div>
+      <div class="shortcut-row"><span>Replay animations</span><span><kbd>R</kbd></span></div>
+      <div class="shortcut-row"><span>All slides grid</span><span><kbd>G</kbd></span></div>
+      <div class="shortcut-row"><span>Fullscreen</span><span><kbd>F</kbd></span></div>
+      <div class="shortcut-row"><span>Close dialog</span><span><kbd>Esc</kbd></span></div>
+    </div>
+  </dialog>
+
+  <nav class="deck-controls" role="toolbar" aria-label="Slide Navigation Controls">
+    <div class="ctrl-group" role="group" aria-label="Navigation">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous Slide" title="Previous Slide (←)" data-tip="Previous (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter">1 / 8</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next Slide" title="Next Slide (→)" data-tip="Next (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <span class="ctrl-sep" role="separator" aria-orientation="vertical"></span>
+
+    <div class="ctrl-group" role="group" aria-label="Slide Tools">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay Slide (R)" title="Replay Slide (R)" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All Slides (G)" title="All Slides (G)" data-tip="All Slides (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Fullscreen (F)" title="Fullscreen (F)" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Shortcuts (?)" title="Shortcuts (?)" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.6 2.6 0 0 1 4.9.8c0 1.6-2.5 2-2.5 3.4"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    (() => {
+      const bugBtn = document.getElementById('s2-bug-btn');
+      const bugPanel = document.getElementById('s2-bug-panel');
+      const bugHint = document.getElementById('s2-bug-hint');
+      bugBtn?.addEventListener('click', () => {
+        const open = bugPanel.classList.toggle('is-open');
+        bugBtn.setAttribute('aria-expanded', String(open));
+        if (bugHint) bugHint.style.display = open ? 'none' : 'block';
+      });
+
+      const predictBtns = document.querySelectorAll('#s2-predict-choices .predict-pill');
+      const predictNote = document.getElementById('s2-predict-note');
+      predictBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          predictBtns.forEach((b) => b.classList.remove('is-picked'));
+          btn.classList.add('is-picked');
+          if (predictNote) predictNote.textContent = btn.dataset.msg || '';
+        });
+      });
+
+      const previewBtn = document.getElementById('s2-preview-btn');
+      const previewBox = document.getElementById('s2-preview-box');
+      let previewShown = false;
+      previewBtn?.addEventListener('click', () => {
+        previewShown = !previewShown;
+        if (previewShown) {
+          previewBox.innerHTML = `
+            <ol style="margin:0 0 8px 20px; padding:0; font-weight:700;">
+              <li>Minecraft</li>
+              <li>Rocket League</li>
+            </ol>
+            <ul style="margin:0 0 10px 20px; padding:0; font-weight:700;">
+              <li>Pizza</li>
+              <li>Coding</li>
+            </ul>
+            <a href="https://scratch.mit.edu" target="_blank" rel="noopener" style="color:#15499F; font-weight:800; text-decoration:underline;">Visit Scratch! ↗</a>
+          `;
+          previewBtn.textContent = '🔄 Reset Preview';
+        } else {
+          previewBox.innerHTML = `<div class="browser-placeholder"><span>🔮 Make your prediction first, then click Preview!</span></div>`;
+          previewBtn.textContent = '▶️ Run & Reveal Browser Preview!';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

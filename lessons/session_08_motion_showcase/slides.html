@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 08: Motion &amp; Module 2 Showcase | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    [lang="ar"] { font-family: var(--th-font-ar); }
+
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: var(--th-radius-pill);
+      background: linear-gradient(135deg, #FFFFFF 0%, #E6F5FF 100%);
+      border: 2px solid var(--th-cobalt);
+      color: var(--th-cobalt-text);
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .hub-link:hover { background: var(--th-cobalt); color: #FFFFFF; transform: translateY(-2px); }
+
+    .hub-link.is-primary {
+      background: linear-gradient(135deg, var(--th-cobalt) 0%, #0E4DA4 100%);
+      color: #FFFFFF;
+      border-color: var(--th-navy);
+    }
+
+    .hub-link.is-primary:hover {
+      background: linear-gradient(135deg, var(--th-orange) 0%, #D97706 100%);
+      border-color: var(--th-orange);
+    }
+
+    .ar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #FFF4E3 0%, #FFE8C2 100%);
+      border: 2px solid var(--th-orange);
+      color: var(--th-orange-text);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 16px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .code-panel {
+      background: #010C2A;
+      color: #E2E8F0;
+      border: 2px solid #1E3A8A;
+      border-radius: var(--th-radius-md);
+      padding: 12px 15px;
+      font-family: var(--th-font-mono);
+      font-size: 0.81rem;
+      line-height: 1.45;
+      direction: ltr;
+      text-align: left;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(1, 12, 42, 0.14);
+    }
+
+    .code-panel pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+
+    .tk-sel { color: #0EDBEF; font-weight: 700; }
+    .tk-prop { color: #8ACDF8; }
+    .tk-val { color: #FFB703; font-weight: 700; }
+    .tk-str { color: #34D399; }
+    .tk-com { color: #94A3B8; font-style: italic; }
+    .tk-err { color: #FB7185; text-decoration: wavy underline #FB7185; font-weight: 700; }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--th-radius-pill);
+      border: 2px solid var(--th-cobalt);
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .action-btn:hover { transform: translateY(-1px); background: #15499F; }
+    .action-btn.is-ghost { background: var(--th-surface); color: var(--th-cobalt-text); }
+    .action-btn.is-ghost:hover { background: var(--th-surface-sky); }
+    .action-btn[aria-pressed="true"] { background: var(--th-orange); border-color: var(--th-orange); color: #FFFFFF; }
+
+    .reveal-box {
+      border-radius: var(--th-radius-md);
+      padding: 12px 15px;
+      border: 2px solid var(--th-mint);
+      background: var(--th-surface-mint);
+      color: var(--th-navy);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+    }
+    .reveal-box.is-shown { display: block; }
+    .reveal-box.is-hint { border-color: var(--th-amber); background: var(--th-surface-orange); color: var(--th-orange-text); }
+
+    .compact-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-family: var(--th-font-mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      flex: none;
+    }
+
+    .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .ctrl-label { font-size: 0.8rem; font-weight: 800; color: var(--th-muted); min-inline-size: 98px; }
+
+    .chip-opt {
+      padding: 4px 10px;
+      border-radius: var(--th-radius-pill);
+      border: 1.5px solid var(--th-border);
+      background: #FFFFFF;
+      color: var(--th-navy);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip-opt[aria-pressed="true"] {
+      background: var(--th-cobalt);
+      border-color: var(--th-cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Slide 4 Motion Lab */
+    @keyframes lab-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes lab-pulse {
+      0%, 100% { box-shadow: 0 10px 24px rgba(14, 219, 239, 0.25); }
+      50% { box-shadow: 0 0 32px rgba(252, 135, 0, 0.75); }
+    }
+
+    .motion-stage {
+      background: #010C2A;
+      border: 3px solid var(--th-cyan);
+      border-radius: 18px;
+      min-block-size: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .motion-card {
+      background: linear-gradient(145deg, #1D68D4, #00B4C6);
+      border: 3px solid #FFB703;
+      border-radius: 20px;
+      padding: 16px 24px;
+      color: #FFFFFF;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .motion-card.is-float { animation: lab-float 2.2s ease-in-out infinite; }
+    .motion-card.is-pulse { animation: lab-pulse 1.8s ease-in-out infinite; }
+
+    /* Slide 5 Showcase Preview */
+    .showcase-card {
+      background: linear-gradient(155deg, #010C2A, #1E3A8A);
+      border: 2.5px solid #0EDBEF;
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      color: #FFFFFF;
+      flex: 1;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .showcase-card:hover {
+      transform: translateY(-8px) scale(1.04);
+      border-color: #FFB703;
+      box-shadow: 0 14px 28px rgba(14, 219, 239, 0.35);
+    }
+
+    /* Slide 6 Timeline Diagram */
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--th-surface-sky);
+      border: 2px solid var(--th-sky);
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+
+    .tl-node {
+      background: #FFFFFF;
+      border: 2.5px solid var(--th-cobalt);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      min-inline-size: 110px;
+    }
+
+    .tl-arrow {
+      font-weight: 900;
+      color: var(--th-orange-text);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .quiz-card .quiz-btn { padding: 7px 11px; font-size: 0.86rem; min-block-size: 36px; }
+    .quiz-card .quiz-feedback { font-size: 0.83rem; padding: 6px 10px; }
+  </style>
+</head>
+<body>
+  <main class="deck-stage" aria-label="Session 08 Slide Deck">
+
+    <!-- SLIDE 1: HERO TITLE -->
+    <section class="slide is-active" aria-label="Hero Title">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;" dir="ltr">
+          <a href="../../index.html" class="hub-link">← Back to Hub</a>
+          <span class="lesson-pill is-orange" dir="ltr">Module 2 • Session 08</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-hero is-solo">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <span class="ar-pill"><span lang="ar" dir="rtl">أهلاً يا علي!</span> • <span lang="ar" dir="rtl">يلا نبدأ!</span></span>
+              <span class="glow-pill is-sky">✨ Module 2 Finale!</span>
+            </div>
+            <h1 class="slide-title-hero">Motion &amp; <span class="highlight-amber">Portfolio Showcase</span></h1>
+            <p class="slide-subtitle">
+              Time to make your website <strong>feel alive!</strong> Today you'll master <span class="code-term">:hover</span> effects, smooth <span class="code-term">transition</span> glides, <span class="code-term">transform</span>, and <span class="code-term">@keyframes</span> animations!
+            </p>
+            <div class="pills-row" style="justify-content:flex-start;">
+              <span class="glow-pill">🔍 10m Bug Hunt</span>
+              <span class="glow-pill is-sky">🎬 15m CSS Motion</span>
+              <span class="glow-pill is-orange">🏆 30m Showcase</span>
+              <span class="glow-pill is-mint">🎉 5m Demo</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Ali's Web &amp; AI Coding • Module 2: CSS Design Finale</span>
+        <span>Session 08 • <span lang="ar" dir="rtl">أهلاً يا بطل!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: WARM-UP & BUG HUNT -->
+    <section class="slide" aria-label="Warm-Up and Bug Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-orange" dir="ltr">⏱️ Warm-Up &amp; Bug Hunt</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Session 07 Flexbox Bug Hunt! 🐞</h2>
+            <p class="slide-subtitle">Ali's 3 hero cards are still stacked vertically with zero gap! <span lang="ar" dir="rtl">فكر وجرب</span></p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">فكر وجرب يا علي!</span></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🐛</span> Broken Gallery CSS</div>
+            <div class="code-panel">
+<pre><span class="tk-com">/* HTML: &lt;section class="gallery"&gt; has 3 .hero-card divs */</span>
+
+<span class="tk-err">.hero-card</span> {
+  <span class="tk-prop">display</span>: <span class="tk-val">flex</span>;
+  <span class="tk-prop">gap</span>: <span class="tk-err">20</span>;
+}</pre>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="action-btn is-ghost" id="s8-hint-btn">💡 Show Hint</button>
+              <button type="button" class="action-btn" id="s8-reveal-btn">🔍 Reveal Bugs &amp; Fix</button>
+            </div>
+            <div id="s8-hint-box" class="reveal-box is-hint">
+              💡 Hint: Who is the <strong>parent</strong> wrapping all 3 cards? And what unit does <span class="code-term">gap: 20</span> need?
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="icon-badge">🔧</span> Debug Station</div>
+            <p style="font-weight:700;color:var(--th-navy-2);font-size:0.94rem;">
+              Check both the selector target and the spacing unit!
+            </p>
+            <div id="s8-fix-box" class="reveal-box">
+              <div style="margin-bottom:8px;">
+                <span lang="ar" dir="rtl">ممتاز يا علي!</span> 🌟 Both fixes:
+              </div>
+              <div class="code-panel" style="font-size:0.8rem;padding:10px 12px;">
+<pre><span class="tk-com">/* Put display: flex on the PARENT (.gallery)! */</span>
+<span class="tk-sel">.gallery</span> {
+  <span class="tk-prop">display</span>: <span class="tk-val">flex</span>;
+  <span class="tk-prop">justify-content</span>: <span class="tk-val">center</span>;
+  <span class="tk-prop">gap</span>: <span class="tk-val">20px</span>;  <span class="tk-com">/* Add px unit! */</span>
+}</pre>
+              </div>
+            </div>
+            <div class="card is-teal" style="padding:12px 14px;margin-top:auto;">
+              <strong style="font-size:0.9rem;">🧠 Flexbox Rule:</strong>
+              <span style="font-size:0.86rem;font-weight:600;">Parent holds <span class="code-term">display: flex</span> + <span class="code-term">gap: 20px</span>; children stay neat!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Warm-Up • Flexbox Selector &amp; Unit Check</span>
+        <span>Slide 2 • <span lang="ar" dir="rtl">فكر وجرب</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: MINI-LESSON PART 1 -->
+    <section class="slide" aria-label="Mini-Lesson Part 1">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill" dir="ltr">🎬 Core Concept</span>
+      </header>
+
+      <div class="slide-body">
+        <div>
+          <h2 class="slide-title">Mouse Magic: <span class="code-term">:hover</span>, <span class="code-term">transition</span> &amp; <span class="code-term">transform</span> ✨</h2>
+          <p class="slide-subtitle">Like a game sprite reacting when your cursor touches it—in just 4 lines of CSS!</p>
+        </div>
+
+        <div class="grid-2">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="card is-sky" style="padding:12px 15px;">
+              <div class="card-title"><span class="icon-badge">🖱️</span> 1. <span class="code-term">:hover</span> State</div>
+              <p style="font-size:0.89rem;font-weight:600;"><span class="code-term">.card:hover</span> activates automatically whenever Ali's mouse pointer touches the card!</p>
+            </div>
+            <div class="card is-orange" style="padding:12px 15px;">
+              <div class="card-title"><span class="icon-badge">🚀</span> 2. <span class="code-term">transform</span></div>
+              <p style="font-size:0.89rem;font-weight:600;">Lift (<span class="code-term">translateY(-8px)</span>), zoom (<span class="code-term">scale(1.06)</span>), or tilt (<span class="code-term">rotate(-2deg)</span>) without pushing neighbors!</p>
+            </div>
+            <div class="card is-mint" style="padding:12px 15px;">
+              <div class="card-title"><span class="icon-badge">🧈</span> 3. <span class="code-term">transition</span> (Smooth Glide)</div>
+              <p style="font-size:0.89rem;font-weight:600;">Put <span class="code-term">transition: transform 0.25s ease;</span> on the <strong>base</strong> <span class="code-term">.card</span> so it glides smoothly in AND out!</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="icon-badge">💻</span> Hover + Keyframe CSS</div>
+            <div class="code-panel" style="flex:1;">
+<pre><span class="tk-sel">.hero-card</span> {
+  <span class="tk-prop">transition</span>: <span class="tk-val">transform 0.25s ease, box-shadow 0.25s ease</span>;
+}
+
+<span class="tk-sel">.hero-card:hover</span> {
+  <span class="tk-prop">transform</span>: <span class="tk-val">translateY(-8px) scale(1.04)</span>;
+  <span class="tk-prop">box-shadow</span>: <span class="tk-val">0 16px 32px rgba(14, 219, 239, 0.35)</span>;
+}
+
+<span class="tk-com">/* Looping animation with @keyframes */</span>
+<span class="tk-sel">@keyframes float</span> {
+  <span class="tk-val">0%, 100%</span> { <span class="tk-prop">transform</span>: <span class="tk-val">translateY(0)</span>; }
+  <span class="tk-val">50%</span>      { <span class="tk-prop">transform</span>: <span class="tk-val">translateY(-10px)</span>; }
+}
+<span class="tk-sel">.badge</span> { <span class="tk-prop">animation</span>: <span class="tk-val">float 2.5s ease-in-out infinite</span>; }</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Lesson Part 1 • Hover, Transform &amp; Keyframes</span>
+        <span>Slide 3 • <span lang="ar" dir="rtl">يلا نبدأ!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: MINI-LESSON PART 2 (INTERACTIVE MOTION LAB) -->
+    <section class="slide" aria-label="Interactive CSS Motion Lab">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-purple" dir="ltr">🧪 Mini-Lesson Part 2 • Predict &amp; Test Motion!</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Interactive CSS Motion Lab 🎬</h2>
+            <p class="slide-subtitle">Predict the speed and motion <em>before</em> hovering or clicking the card!</p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">فكر وجرب!</span></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="gap:8px;">
+            <div class="ctrl-row">
+              <span class="ctrl-label">transition:</span>
+              <button type="button" class="chip-opt s8-tr" data-val="0s" aria-pressed="false">0s (Snap!)</button>
+              <button type="button" class="chip-opt s8-tr" data-val="0.25s ease" aria-pressed="true">0.25s (Smooth)</button>
+              <button type="button" class="chip-opt s8-tr" data-val="0.8s ease" aria-pressed="false">0.8s (Slow-Mo)</button>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-label">:hover effect:</span>
+              <button type="button" class="chip-opt s8-tf" data-val="translateY(-12px)" aria-pressed="false">Lift Up</button>
+              <button type="button" class="chip-opt s8-tf" data-val="scale(1.12)" aria-pressed="true">Zoom 1.12x</button>
+              <button type="button" class="chip-opt s8-tf" data-val="rotate(-4deg) scale(1.06)" aria-pressed="false">Tilt &amp; Pop</button>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-label">@keyframes:</span>
+              <button type="button" class="chip-opt s8-kf" data-val="none" aria-pressed="true">Off</button>
+              <button type="button" class="chip-opt s8-kf" data-val="float" aria-pressed="false">Float Loop</button>
+              <button type="button" class="chip-opt s8-kf" data-val="pulse" aria-pressed="false">Glow Pulse</button>
+            </div>
+
+            <div class="code-panel" style="margin-top:4px;flex:1;">
+<pre id="s8-live-code"><span class="tk-sel">.hero-card</span> {
+  <span class="tk-prop">transition</span>: <span class="tk-val">transform 0.25s ease</span>;
+}
+<span class="tk-sel">.hero-card:hover</span> {
+  <span class="tk-prop">transform</span>: <span class="tk-val">scale(1.12)</span>;
+}</pre>
+            </div>
+          </div>
+
+          <div class="card is-sky" style="justify-content:center;gap:10px;">
+            <div class="motion-stage">
+              <div id="s8-lab-card" class="motion-card" style="transition: transform 0.25s ease, box-shadow 0.25s ease;">
+                <div style="font-size:2rem;">🚀</div>
+                <div style="font-family:'Fredoka',sans-serif;font-size:1.2rem;font-weight:700;">HOVER OR CLICK ME!</div>
+                <div style="font-size:0.78rem;color:#E0F9FB;">Ali's Interactive Card</div>
+              </div>
+              <button type="button" id="s8-sim-hover" class="action-btn" style="font-size:0.82rem;padding:6px 14px;">🖱️ Toggle Hover Preview</button>
+            </div>
+            <p style="font-size:0.83rem;font-weight:700;color:var(--th-cobalt-text);text-align:center;">
+              Try <span class="code-term">0s</span> vs <span class="code-term">0.25s</span>—see why <span class="code-term">transition</span> makes sites feel pro! <span lang="ar" dir="rtl">ممتاز!</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Lesson Part 2 • Live Motion Lab</span>
+        <span>Slide 4 • <span lang="ar" dir="rtl">فكر وجرب</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-orange" dir="ltr">🛠️ Module 2 Capstone Build</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Build: Animated Portfolio Showcase! 🌟</h2>
+            <p class="slide-subtitle">Combine Sessions 05–08 into one awesome interactive showcase and demo it live!</p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">يلا نبدأ!</span> • <span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span class="icon-badge">📋</span> 4 Polish Steps</div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">1</span>
+                <div style="font-size:0.9rem;font-weight:700;">Start with your Flexbox Navbar + 3-Card Gallery from Session 07.</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">2</span>
+                <div style="font-size:0.9rem;font-weight:700;">Add <span class="code-term">transition: transform 0.25s ease, box-shadow 0.25s ease;</span> on <span class="code-term">.hero-card</span>.</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">3</span>
+                <div style="font-size:0.9rem;font-weight:700;">Add <span class="code-term">.hero-card:hover</span> with <span class="code-term">transform: translateY(-8px) scale(1.04);</span> and glowing shadow!</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">4</span>
+                <div style="font-size:0.9rem;font-weight:700;">Create one <span class="code-term">@keyframes float</span> animation for your hero banner badge!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card is-teal" style="justify-content:center;gap:12px;">
+            <div style="font-size:0.86rem;font-weight:800;color:var(--th-teal-text);text-align:center;">
+              👆 Hover over these 3 mini cards to test the Showcase vibe!
+            </div>
+            <div style="display:flex;gap:12px;">
+              <div class="showcase-card">
+                <div style="font-size:1.7rem;">🚀</div>
+                <div style="font-weight:800;color:#0EDBEF;font-size:0.9rem;margin-top:4px;">ASTRO</div>
+                <div style="font-size:0.74rem;color:#CBD5E1;">Hover Me!</div>
+              </div>
+              <div class="showcase-card">
+                <div style="font-size:1.7rem;">⚽</div>
+                <div style="font-weight:800;color:#FFB703;font-size:0.9rem;margin-top:4px;">STRIKER</div>
+                <div style="font-size:0.74rem;color:#CBD5E1;">Hover Me!</div>
+              </div>
+              <div class="showcase-card">
+                <div style="font-size:1.7rem;">🤖</div>
+                <div style="font-weight:800;color:#C4B5FD;font-size:0.9rem;margin-top:4px;">BOT-X</div>
+                <div style="font-size:0.74rem;color:#CBD5E1;">Hover Me!</div>
+              </div>
+            </div>
+            <p style="font-size:0.85rem;font-weight:700;color:var(--th-teal-text);text-align:center;">
+              Every Module 2 skill in one project: Gradients + Box Model + Flexbox + Motion!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Guided Hands-On Build • Animated Portfolio Showcase</span>
+        <span>Slide 5 • <span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: VISUAL DIAGRAM -->
+    <section class="slide" aria-label="Transition vs Keyframes Diagram">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill" dir="ltr">📐 Visual Diagram • Two Ways to Animate</span>
+      </header>
+
+      <div class="slide-body">
+        <div>
+          <h2 class="slide-title"><span class="code-term">transition</span> vs. <span class="code-term">@keyframes</span> 🎬</h2>
+          <p class="slide-subtitle">Use <span class="code-term">transition</span> for user hover reactions, and <span class="code-term">@keyframes</span> for automatic loops!</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="timeline-row">
+            <div class="tl-node" style="border-color:var(--th-cobalt);">State A<br><span style="font-size:0.74rem;color:var(--th-muted);">Normal Card</span></div>
+            <div class="tl-arrow">🖱️ :hover enters<br>── 0.25s ease ──▶</div>
+            <div class="tl-node" style="border-color:var(--th-orange);background:var(--th-surface-orange);">State B<br><span style="font-size:0.74rem;color:var(--th-orange-text);">Lifted + Scaled</span></div>
+            <div class="tl-arrow">🖱️ mouse leaves<br>◀── 0.25s ease ──</div>
+            <div class="tl-node" style="border-color:var(--th-cobalt);">Back to A<br><span style="font-size:0.74rem;color:var(--th-muted);">Smooth Reverse</span></div>
+          </div>
+
+          <div class="timeline-row" style="background:var(--th-surface-purple);border-color:#C4B5FD;">
+            <div class="tl-node" style="border-color:var(--th-purple);">0%<br><span style="font-size:0.74rem;">translateY(0)</span></div>
+            <div class="tl-arrow" style="color:var(--th-purple-text);">──▶</div>
+            <div class="tl-node" style="border-color:var(--th-purple);background:#FFFFFF;">50%<br><span style="font-size:0.74rem;">translateY(-10px)</span></div>
+            <div class="tl-arrow" style="color:var(--th-purple-text);">──▶</div>
+            <div class="tl-node" style="border-color:var(--th-purple);">100%<br><span style="font-size:0.74rem;">translateY(0)</span></div>
+            <div class="tl-arrow" style="color:var(--th-purple-text);">🔁 infinite<br>loop!</div>
+          </div>
+        </div>
+
+        <div class="card is-mint" style="padding:12px 16px;">
+          <strong style="font-size:0.95rem;">🐍 Python Mental Model:</strong>
+          <span style="font-size:0.88rem;font-weight:600;">A <span class="code-term">transition</span> is like an <span class="code-term">if mouse_over:</span> reaction. An <span class="code-term">infinite</span> keyframe animation is like a <span class="code-term">while True:</span> loop!</span>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Visual Diagram • Transitions &amp; Keyframes</span>
+        <span>Slide 6 • <span lang="ar" dir="rtl">ممتاز!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: CSS CHEAT SHEET -->
+    <section class="slide" aria-label="Session 08 CSS Cheat Sheet">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-purple" dir="ltr">📘 CSS Cheat Sheet • Session 08</span>
+      </header>
+
+      <div class="slide-body">
+        <div>
+          <h2 class="slide-title">Session 08 Motion Cheat Sheet ⚡</h2>
+          <p class="slide-subtitle">Your go-to toolkit for interactive buttons, cards, and floating badges!</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🧈</span> Smooth Transition</div>
+            <div class="code-panel">
+<pre><span class="tk-sel">.card</span> {
+  <span class="tk-prop">transition</span>: <span class="tk-val">transform 0.25s ease</span>;
+  <span class="tk-com">/* or transition: all 0.25s ease; */</span>
+}</pre>
+            </div>
+          </div>
+
+          <div class="card is-orange">
+            <div class="card-title"><span class="icon-badge">🚀</span> Hover + Transform</div>
+            <div class="code-panel">
+<pre><span class="tk-sel">.card:hover</span> {
+  <span class="tk-prop">transform</span>: <span class="tk-val">translateY(-8px) scale(1.05)</span>;
+  <span class="tk-prop">cursor</span>: <span class="tk-val">pointer</span>;
+}</pre>
+            </div>
+          </div>
+
+          <div class="card is-purple">
+            <div class="card-title"><span class="icon-badge">🔁</span> Define @keyframes</div>
+            <div class="code-panel">
+<pre><span class="tk-sel">@keyframes bounce</span> {
+  <span class="tk-val">0%, 100%</span> { <span class="tk-prop">transform</span>: <span class="tk-val">translateY(0)</span>; }
+  <span class="tk-val">50%</span>      { <span class="tk-prop">transform</span>: <span class="tk-val">translateY(-12px)</span>; }
+}</pre>
+            </div>
+          </div>
+
+          <div class="card is-mint">
+            <div class="card-title"><span class="icon-badge">🎬</span> Run Animation</div>
+            <div class="code-panel">
+<pre><span class="tk-sel">.mascot</span> {
+  <span class="tk-com">/* name | duration | curve | repeat */</span>
+  <span class="tk-prop">animation</span>: <span class="tk-val">bounce 2s ease-in-out infinite</span>;
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Cheat Sheet • Hover, Transition &amp; Keyframes</span>
+        <span>Slide 7 • <span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: INTERACTIVE QUICK QUIZ -->
+    <section class="slide" aria-label="Interactive Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-orange" dir="ltr">🏆 Interactive Quick Quiz</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Quick Check! Motion Master 🧠</h2>
+            <p class="slide-subtitle">Click an answer for each questionto see instant feedback!</p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">فكر وجرب!</span></span>
+        </div>
+
+        <div class="grid-3">
+          <article class="quiz-card">
+            <h3 style="font-size:1rem;">1. When do styles inside <span class="code-term">.card:hover</span> apply?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 :hover activates while the mouse pointer is over the card!">When the mouse is over the card</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 It only activates when the mouse points at it.">All the time automatically</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Hover doesn't require deleting anything.">Only when a file is deleted</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card">
+            <h3 style="font-size:1rem;">2. Which property makes a hover effect glide smoothly instead of snapping?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 border-radius rounds corners, not motion speed.">border-radius: 20px;</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 transition controls how smoothly changes animate!">transition: transform 0.25s ease;</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 justify-content aligns Flexbox items.">justify-content: center;</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card">
+            <h3 style="font-size:1rem;">3. Which rule lets you build a looping <span class="code-term">0% → 50% → 100%</span> animation?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 linear-gradient blends background colors.">linear-gradient</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 box-sizing controls padding &amp; border sizing.">box-sizing</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 @keyframes defines every step of a looping animation!">@keyframes</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Interactive Quiz • Click to check your answers</span>
+        <span>Slide 8 • <span lang="ar" dir="rtl">ممتاز يا علي!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 9: MODULE 2 CELEBRATION, DEMO & MODULE 3 TEASER -->
+    <section class="slide" aria-label="Demo and Module 2 Graduation">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill" dir="ltr">🏆 Module 2 Complete! • Demo &amp; Spark</span>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-mascot is-solo">
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <h2 class="slide-title">Module 2 Complete: CSS Designer! 🎨✨</h2>
+
+            <div class="card is-mint" style="padding:12px 16px;">
+              <div class="card-title"><span class="icon-badge">🎤</span> 5-Min Showcase Demo</div>
+              <p style="font-size:0.9rem;font-weight:700;">
+                Demo your animated portfolio showcase: hover over every card, show off your Flexbox navbar, and highlight your <span class="code-term">@keyframes</span> badge!
+              </p>
+            </div>
+
+            <div class="card is-orange" style="padding:12px 16px;">
+              <div class="card-title"><span class="icon-badge">⚡</span> Bonus Spark Challenge</div>
+              <p style="font-size:0.9rem;font-weight:700;">
+                Add a glowing <span class="code-term">:hover</span> color change to your navbar links too!
+              </p>
+            </div>
+
+            <div class="card is-purple" style="padding:12px 16px;">
+              <strong style="font-size:0.94rem;color:var(--th-purple-text);">🚀 Next Module Preview — Module 3, Session 09:</strong>
+              <span style="font-size:0.88rem;font-weight:700;">Python-to-JavaScript Bridge! Connect your Python logic (<span class="code-term">let</span>, <span class="code-term">onclick</span>) to build a Magic 8-Ball!</span>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;">
+              <a href="../../index.html" class="hub-link is-primary">🏠 Back to Course Hub</a>
+            </div>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_08_motion_showcase">
+              <div class="student-checklist-head">
+                <span>✅ Session 08 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="hover_fx"><span>Add a smooth :hover lift &amp; transition to cards</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="keyframe_anim"><span>Try a @keyframes bounce or glow animation</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="showcase_spark"><span>Show off my Module 2 Portfolio Showcase page</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Module 2 Complete • Ready for JavaScript in Session 09!</span>
+        <span>Slide 9 • <span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+      </footer>
+    </section>
+
+  </main>
+
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <nav class="deck-controls" aria-label="Slide navigation controls">
+    <div class="ctrl-group">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous slide" data-tip="Previous (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter">1 / 9</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next slide" data-tip="Next (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <span class="ctrl-sep" aria-hidden="true"></span>
+    <div class="ctrl-group">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay slide animations" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All slides overview" data-tip="Overview (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle fullscreen" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Keyboard shortcuts" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-labelledby="shortcuts-title">
+    <div class="clip-dialog-head">
+      <h2 id="shortcuts-title" style="font-size:1.3rem;">Keyboard Shortcuts ⌨️</h2>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close shortcuts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next / Previous Slide</span><span><kbd>→</kbd> <kbd>←</kbd></span></div>
+      <div class="shortcut-row"><span>First / Last Slide</span><span><kbd>Home</kbd> <kbd>End</kbd></span></div>
+      <div class="shortcut-row"><span>Replay Animations</span><kbd>R</kbd></div>
+      <div class="shortcut-row"><span>All Slides Overview</span><kbd>G</kbd></div>
+      <div class="shortcut-row"><span>Fullscreen Mode</span><kbd>F</kbd></div>
+    </div>
+  </dialog>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    (() => {
+      // Slide 2 Bug Hunt
+      const hintBtn = document.getElementById('s8-hint-btn');
+      const hintBox = document.getElementById('s8-hint-box');
+      const revealBtn = document.getElementById('s8-reveal-btn');
+      const fixBox = document.getElementById('s8-fix-box');
+
+      hintBtn?.addEventListener('click', () => {
+        const shown = hintBox.classList.toggle('is-shown');
+        hintBtn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+      });
+
+      revealBtn?.addEventListener('click', () => {
+        const shown = fixBox.classList.toggle('is-shown');
+        revealBtn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+        revealBtn.textContent = shown ? '✅ Fixed! Hide Answer' : '🔍 Reveal Bugs & Fix';
+      });
+
+      // Slide 4 Motion Lab
+      const labCard = document.getElementById('s8-lab-card');
+      const codeEl = document.getElementById('s8-live-code');
+      const simBtn = document.getElementById('s8-sim-hover');
+
+      const st = {
+        transition: '0.25s ease',
+        transform: 'scale(1.12)',
+        keyframes: 'none',
+        hovered: false
+      };
+
+      function applyHoverVisual(isHovered) {
+        if (!labCard) return;
+        labCard.style.transition = `transform ${st.transition}, box-shadow ${st.transition}`;
+        labCard.style.transform = isHovered ? st.transform : 'none';
+      }
+
+      function renderMotion() {
+        if (!labCard || !codeEl) return;
+        labCard.classList.remove('is-float', 'is-pulse');
+        if (st.keyframes === 'float') labCard.classList.add('is-float');
+        if (st.keyframes === 'pulse') labCard.classList.add('is-pulse');
+        applyHoverVisual(st.hovered);
+
+        let kfBlock = '';
+        if (st.keyframes === 'float') {
+          kfBlock = `\n<span class="tk-sel">.hero-card</span> { <span class="tk-prop">animation</span>: <span class="tk-val">float 2.2s ease-in-out infinite</span>; }`;
+        } else if (st.keyframes === 'pulse') {
+          kfBlock = `\n<span class="tk-sel">.hero-card</span> { <span class="tk-prop">animation</span>: <span class="tk-val">pulse 1.8s ease-in-out infinite</span>; }`;
+        }
+
+        codeEl.innerHTML =
+`<span class="tk-sel">.hero-card</span> {
+  <span class="tk-prop">transition</span>: <span class="tk-val">transform ${st.transition}</span>;
+}
+<span class="tk-sel">.hero-card:hover</span> {
+  <span class="tk-prop">transform</span>: <span class="tk-val">${st.transform}</span>;
+}${kfBlock}`;
+      }
+
+      labCard?.addEventListener('mouseenter', () => applyHoverVisual(true));
+      labCard?.addEventListener('mouseleave', () => applyHoverVisual(st.hovered));
+      labCard?.addEventListener('click', () => {
+        st.hovered = !st.hovered;
+        applyHoverVisual(st.hovered);
+      });
+      simBtn?.addEventListener('click', () => {
+        st.hovered = !st.hovered;
+        simBtn.setAttribute('aria-pressed', st.hovered ? 'true' : 'false');
+        simBtn.textContent = st.hovered ? '🖱️ Hover Active (Click to Reset)' : '🖱️ Toggle Hover Preview';
+        applyHoverVisual(st.hovered);
+      });
+
+      function bind(selector, key) {
+        document.querySelectorAll(selector).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll(selector).forEach((b) => b.setAttribute('aria-pressed', 'false'));
+            btn.setAttribute('aria-pressed', 'true');
+            st[key] = btn.dataset.val;
+            renderMotion();
+          });
+        });
+      }
+
+      bind('.s8-tr', 'transition');
+      bind('.s8-tf', 'transform');
+      bind('.s8-kf', 'keyframes');
+    })();
+  </script>
+</body>
+</html>

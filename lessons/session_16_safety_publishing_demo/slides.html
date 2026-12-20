@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 16: Safety Check, Publishing &amp; Demo Day | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', var(--th-font-en); }
+    h1, h2, h3, .slide-title, .slide-title-hero, .card-title { font-family: 'Fredoka', var(--th-font-en); }
+    [lang="ar"] { font-family: var(--th-font-ar); unicode-bidi: isolate; }
+    .header-actions { display: flex; align-items: center; gap: 10px; direction: ltr; }
+    .hub-back-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--th-surface); color: var(--th-cobalt-text);
+      border: 2px solid var(--th-cobalt); border-radius: var(--th-radius-pill);
+      padding: 6px 14px; font-weight: 800; font-size: 0.9rem;
+      text-decoration: none; box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .hub-back-btn:hover { background: var(--th-cobalt); color: #FFFFFF; transform: translateY(-1px); }
+    .hub-back-btn.is-hero {
+      background: linear-gradient(135deg, #1D68D4 0%, #00B4C6 100%);
+      color: #FFFFFF; border-color: transparent; padding: 10px 20px; font-size: 1rem;
+    }
+    .code-box {
+      background: #0B132B; color: #E2E8F0; border: 2px solid #1E2942;
+      border-radius: var(--th-radius-md); padding: 12px 14px;
+      font-family: var(--th-font-mono); font-size: 0.85rem; line-height: 1.5;
+      direction: ltr; text-align: left; white-space: pre-wrap;
+    }
+    .code-err { color: #FB7185; text-decoration: wavy underline #FB7185; font-weight: 700; }
+    .code-ok { color: #34D399; font-weight: 700; }
+    .action-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #FC8700 0%, #FFB703 100%);
+      color: #010C2A; border: 2px solid #D97706; border-radius: var(--th-radius-pill);
+      padding: 9px 18px; font-weight: 800; font-size: 0.94rem; cursor: pointer;
+      box-shadow: var(--th-shadow-soft); transition: transform 0.14s ease;
+    }
+    .action-btn:hover { transform: translateY(-1px); }
+    .reveal-box {
+      display: none; background: var(--th-surface-mint); border: 2px solid var(--th-mint);
+      border-radius: var(--th-radius-md); padding: 12px 16px;
+      color: var(--th-mint-text); font-weight: 700; font-size: 0.94rem;
+    }
+    .reveal-box.is-open { display: block; }
+    .inspect-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--th-surface); border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md); padding: 8px 14px;
+    }
+    .inspect-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .inspect-btn {
+      border: 2px solid var(--th-border); background: var(--th-canvas);
+      border-radius: var(--th-radius-pill); padding: 5px 12px;
+      font-weight: 800; font-size: 0.84rem; cursor: pointer;
+    }
+    .inspect-btn.is-right { background: var(--th-surface-mint); border-color: var(--th-mint); color: var(--th-mint-text); }
+    .inspect-btn.is-wrong { background: #FFF1F2; border-color: var(--th-rose); color: var(--th-rose-text); }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      inline-size: 30px; block-size: 30px; border-radius: 50%;
+      background: var(--th-cobalt); color: #FFFFFF;
+      font-family: var(--th-font-mono); font-weight: 800; font-size: 0.9rem; flex-shrink: 0;
+    }
+    .step-check {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--th-surface); border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md); padding: 11px 14px; cursor: pointer;
+    }
+    .step-check.is-done { background: var(--th-surface-mint); border-color: var(--th-mint); }
+    .step-check.is-done .step-badge { background: var(--th-mint); }
+    .trophy-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    }
+    .trophy-pill {
+      background: var(--th-surface); border: 2px solid var(--th-teal);
+      border-radius: var(--th-radius-md); padding: 9px 10px;
+      text-align: center; font-weight: 800; font-size: 0.85rem;
+      box-shadow: var(--th-shadow-soft);
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <main class="deck-stage" aria-label="Session 16: Safety Check, Publishing and Demo Day">
+
+    <!-- SLIDE 1: Hero Title -->
+    <section class="slide is-active" aria-label="Session 16 Hero">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <a class="hub-back-btn" href="../../index.html">← Back to Hub • <span lang="ar" dir="rtl">العودة للخريطة</span></a>
+          <span class="lesson-pill is-purple">Module 4 • Session 16 of 16 (Finale!)</span>
+        </div>
+      </header>
+
+      <div class="slide-body split-hero is-solo">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="pills-row anim-pop" style="justify-content:flex-start; --d:0ms;">
+            <span class="glow-pill is-orange"><span lang="ar" dir="rtl">أهلاً يا علي!</span> 👋</span>
+            <span class="glow-pill is-teal"><span lang="ar" dir="rtl">يلا نبدأ!</span> 🏆</span>
+          </div>
+          <h1 class="slide-title-hero anim-pop" style="--d:80ms;">
+            <span class="highlight-amber">Safety Check, Publishing</span> &amp; Demo Day
+          </h1>
+          <p class="slide-subtitle anim-pop" style="--d:140ms;">
+            Protect your privacy, publish your Dream Project to a real live link, and celebrate with a Family Demo Day!
+          </p>
+          <div class="pills-row anim-pop" style="justify-content:flex-start; --d:210ms;">
+            <span class="glow-pill is-sky">🛡️ Privacy Check</span>
+            <span class="glow-pill is-mint">🌍 Netlify Drop / GitHub Pages</span>
+            <span class="glow-pill is-purple">🎤 Family Demo Day</span>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="slide-footer">
+        <span>Tech Hero Academy • Ali's Web &amp; Vibe Coding Course</span>
+        <span>Session 16 • Slide 1 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: Warm-Up & Bug Hunt -->
+    <section class="slide" aria-label="Warm-Up and Privacy Leak Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">⏱️ Warm-Up &amp; Bug Hunt</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Spot the 3 Privacy Leaks Before Launching! 🚨</h2>
+          <span class="glow-pill" style="padding:5px 14px; font-size:0.9rem;"><span lang="ar" dir="rtl">فكر وجرب يا علي!</span> 🛡️</span>
+        </div>
+
+        <div class="grid-2" style="gap:18px;">
+          <div class="card is-orange">
+            <div class="card-title"><span class="icon-badge">⚠️</span> Unsafe "About Me" Footer</div>
+            <div class="code-box">&lt;footer&gt;
+  Built by <span class="code-err">Ali Al-Mansoor</span> (Age 10)
+  Student at <span class="code-err">Sunrise Elementary School</span>
+  Call me: <span class="code-err">055-123-4567</span>
+&lt;/footer&gt;</div>
+            <p style="font-size:0.92rem; font-weight:700; color:var(--th-orange-text);">Anyone on the Internet can see a public website! What 3 things must be removed?</p>
+          </div>
+
+          <div class="card is-mint">
+            <div class="card-title"><span class="icon-badge">✅</span> Safe Creator Footer</div>
+            <div class="code-box">&lt;footer&gt;
+  <span class="code-ok">Built by Ali 🚀</span>
+  <span class="code-ok">Tech Hero Academy Creator</span>
+  <span class="code-ok">Made with HTML, CSS, JS &amp; AI</span>
+&lt;/footer&gt;</div>
+            <p style="font-size:0.92rem; font-weight:700; color:var(--th-mint-text);">Proud, cool, and 100% safe to share with family and friends!</p>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:14px;">
+          <button id="s16-reveal-btn" class="action-btn" type="button">✨ Reveal 3 Privacy Leaks • <span lang="ar" dir="rtl">اكشف الخطر</span></button>
+          <div id="s16-reveal-box" class="reveal-box" style="flex:1;" aria-live="polite">
+            <span lang="ar" dir="rtl">ممتاز يا علي!</span> 🌟 Never publish your <strong>1) Full family name</strong>, <strong>2) School name</strong>, or <strong>3) Phone number</strong> (or home address / personal photos)!
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Warm-Up • Rule #4: Online Safety First</span>
+        <span>Session 16 • Slide 2 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: Mini-Lesson Part 1 — Online Safety First -->
+    <section class="slide" aria-label="Online Safety First Rules">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill">📘 Core Concept</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <h2 class="slide-title">Rule #4: Online Safety First! 🛡️</h2>
+
+        <div class="grid-2" style="gap:18px;">
+          <div class="card is-orange anim-pop" style="--d:40ms;">
+            <div class="card-title"><span class="icon-badge">🚫</span> NEVER Put in AI Chats or Public Sites</div>
+            <ul style="margin:0; padding-inline-start:20px; font-weight:700; font-size:0.96rem; display:flex; flex-direction:column; gap:8px;">
+              <li>Real full name (first + last name)</li>
+              <li>School name or class room</li>
+              <li>Home address or city street</li>
+              <li>Phone number or personal email</li>
+              <li>Personal photos or passwords</li>
+            </ul>
+          </div>
+
+          <div class="card is-mint anim-pop" style="--d:120ms;">
+            <div class="card-title"><span class="icon-badge">✅</span> SAFE Creator Alternatives</div>
+            <ul style="margin:0; padding-inline-start:20px; font-weight:700; font-size:0.96rem; display:flex; flex-direction:column; gap:8px;">
+              <li>First name or gamer nickname (<code>Ali_Dev</code>)</li>
+              <li>Cool emoji, SVG avatar, or robot mascot</li>
+              <li>Project facts, game rules, and high scores</li>
+              <li>"Built at Tech Hero Academy" credit</li>
+              <li>Always check with a parent before publishing!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Lesson Part 1 • Safe creators protect their info everywhere</span>
+        <span>Session 16 • Slide 3 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: Mini-Lesson Part 2 — Interactive Safety Inspector Game -->
+    <section class="slide" aria-label="Interactive Safety Inspector Game">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">🧪 Mini-Lesson Part 2: Safety Game</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:10px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Safety Inspector! Keep ✅ or Remove 🚨?</h2>
+          <span id="safe-score" class="glow-pill is-mint" style="padding:5px 14px; font-size:0.9rem;">Checked: 0 / 5</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="inspect-row" data-safe="yes">
+            <span style="font-weight:700; font-size:0.94rem;">1) <code>&lt;h1&gt;Welcome to Ali's Space Arcade!&lt;/h1&gt;</code></span>
+            <div class="inspect-btns">
+              <button type="button" class="inspect-btn" data-choice="yes">✅ SAFE</button>
+              <button type="button" class="inspect-btn" data-choice="no">🚨 REMOVE</button>
+            </div>
+          </div>
+
+          <div class="inspect-row" data-safe="no">
+            <span style="font-weight:700; font-size:0.94rem;">2) <code>&lt;p&gt;Text my phone 555-0199 if you beat my score!&lt;/p&gt;</code></span>
+            <div class="inspect-btns">
+              <button type="button" class="inspect-btn" data-choice="yes">✅ SAFE</button>
+              <button type="button" class="inspect-btn" data-choice="no">🚨 REMOVE</button>
+            </div>
+          </div>
+
+          <div class="inspect-row" data-safe="no">
+            <span style="font-weight:700; font-size:0.94rem;">3) <code>&lt;p&gt;Made in Grade 5 at Horizon School, Room 12&lt;/p&gt;</code></span>
+            <div class="inspect-btns">
+              <button type="button" class="inspect-btn" data-choice="yes">✅ SAFE</button>
+              <button type="button" class="inspect-btn" data-choice="no">🚨 REMOVE</button>
+            </div>
+          </div>
+
+          <div class="inspect-row" data-safe="yes">
+            <span style="font-weight:700; font-size:0.94rem;">4) <code>&lt;span&gt;High Score: 250 pts • Level 3&lt;/span&gt;</code></span>
+            <div class="inspect-btns">
+              <button type="button" class="inspect-btn" data-choice="yes">✅ SAFE</button>
+              <button type="button" class="inspect-btn" data-choice="no">🚨 REMOVE</button>
+            </div>
+          </div>
+
+          <div class="inspect-row" data-safe="no">
+            <span style="font-weight:700; font-size:0.94rem;">5) <code>&lt;img src="photo_of_my_house_street.jpg"&gt;</code></span>
+            <div class="inspect-btns">
+              <button type="button" class="inspect-btn" data-choice="yes">✅ SAFE</button>
+              <button type="button" class="inspect-btn" data-choice="no">🚨 REMOVE</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="safe-feedback" class="speech-bubble" style="padding:9px 15px; font-size:0.92rem;">
+          Inspect every line before going live! <span lang="ar" dir="rtl">فكر وجرب يا بطل!</span>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Safety Inspector • 100% Privacy Score required before launch!</span>
+        <span>Session 16 • Slide 4 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: Publishing Live for Free -->
+    <section class="slide" aria-label="Free Live Publishing Tools">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill">🌍 Free Live Publishing</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <h2 class="slide-title">Put Your Site on the Real Internet for Free! 🚀</h2>
+
+        <div class="grid-2" style="gap:18px;">
+          <div class="card is-teal anim-pop" style="--d:40ms;">
+            <div class="card-title"><span class="icon-badge">⚡</span> Option A: Netlify Drop (Fastest!)</div>
+            <ol style="margin:0; padding-inline-start:20px; font-weight:600; font-size:0.95rem; display:flex; flex-direction:column; gap:8px;">
+              <li>Put your main file named <code>index.html</code> inside one clean folder.</li>
+              <li>Open <strong>app.netlify.com/drop</strong> with a parent.</li>
+              <li>Drag &amp; drop the folder onto the page!</li>
+              <li>Get an instant live <code>https://...netlify.app</code> link!</li>
+            </ol>
+          </div>
+
+          <div class="card is-sky anim-pop" style="--d:120ms;">
+            <div class="card-title"><span class="icon-badge">🐙</span> Option B: GitHub Pages</div>
+            <ol style="margin:0; padding-inline-start:20px; font-weight:600; font-size:0.95rem; display:flex; flex-direction:column; gap:8px;">
+              <li>Create a repository with your <code>index.html</code> at the root.</li>
+              <li>Go to <strong>Settings → Pages</strong>.</li>
+              <li>Select the <code>main</code> branch and click Save.</li>
+              <li>Share your live <code>https://username.github.io/project</code> URL!</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="speech-bubble" style="padding:11px 16px; font-size:0.95rem; text-align:center;">
+          🔑 <strong>Golden Rule of Hosting:</strong> Your main homepage MUST be named <code>index.html</code> so browsers open it automatically!
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Live Hosting • Shareable URL for family &amp; friends!</span>
+        <span>Session 16 • Slide 5 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: Hands-On Build -->
+    <section class="slide" aria-label="Guided Pre-Flight and Launch">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">🛠️ Launch Mission</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Pre-Flight Check &amp; Launch Live! 🛫</h2>
+          <span class="glow-pill is-mint" style="padding:5px 14px; font-size:0.9rem;"><span lang="ar" dir="rtl">يلا نطلق الموقع!</span></span>
+        </div>
+
+        <div class="grid-2" style="gap:14px;">
+          <div class="step-check" data-step16>
+            <span class="step-badge">1</span>
+            <div>
+              <strong>Run the 5-Point Privacy Scan</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">Read your code from top to bottom. Confirm ZERO full names, schools, addresses, phone numbers, or personal photos.</p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step16>
+            <span class="step-badge">2</span>
+            <div>
+              <strong>Check Folder &amp; <code>index.html</code> Name</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">Put your Dream Project inside a clean folder (e.g., <code>ali-dream-project/</code>) with <code>index.html</code> inside.</p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step16>
+            <span class="step-badge">3</span>
+            <div>
+              <strong>Publish Live (Netlify Drop / GitHub Pages)</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">Drag &amp; drop your folder on Netlify Drop (or enable GitHub Pages) with your coach/parent.</p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step16>
+            <span class="step-badge">4</span>
+            <div>
+              <strong>Test Your Live Public URL!</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">Open your real web link and test every button, score counter, and sound effect live!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-bubble" style="padding:10px 16px; font-size:0.94rem; display:flex; align-items:center; justify-content:space-between;">
+          <span>🚀 Click each launch step as you complete it!</span>
+          <span id="s16-build-count" class="lesson-pill" style="font-size:0.85rem;">0 / 4 Done</span>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Hands-On Launch • Your code is now live on the World Wide Web!</span>
+        <span>Session 16 • Slide 6 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: Family Demo Day Checklist -->
+    <section class="slide" aria-label="Family Demo Day Checklist">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">🎤 Family Demo Day Script</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Your 4-Step Demo Day Spotlight! 🌟</h2>
+          <span class="glow-pill is-orange" style="padding:5px 14px; font-size:0.9rem;"><span lang="ar" dir="rtl">أهلاً بعائلة علي!</span> 👏</span>
+        </div>
+
+        <div class="grid-2" style="gap:16px;">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">1️⃣</span> The Hook (15 sec)</div>
+            <p style="font-size:0.95rem; font-weight:600;">"Hi everyone! I'm Ali, and this is my live website <strong>[Project Name]</strong>!"</p>
+          </div>
+          <div class="card is-mint">
+            <div class="card-title"><span class="icon-badge">2️⃣</span> Live Feature Demo (60 sec)</div>
+            <p style="font-size:0.95rem; font-weight:600;">Open your live URL and show off your 2–3 favorite features while everyone watches!</p>
+          </div>
+          <div class="card is-purple">
+            <div class="card-title"><span class="icon-badge">3️⃣</span> Under the Hood (30 sec)</div>
+            <p style="font-size:0.95rem; font-weight:600;">Show one HTML/CSS/JS line you wrote or tweaked yourself, and explain how AI helped!</p>
+          </div>
+          <div class="card is-orange">
+            <div class="card-title"><span class="icon-badge">4️⃣</span> What's Next (15 sec)</div>
+            <p style="font-size:0.95rem; font-weight:600;">Share one cool feature you want to add next — then take a bow! <span lang="ar" dir="rtl">عاش يا بطل!</span></p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Demo Day • Present like a real Tech Hero Creator!</span>
+        <span>Session 16 • Slide 7 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: Interactive Quick Quiz -->
+    <section class="slide" aria-label="Session 16 Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">🏆 Final Quiz • <span lang="ar" dir="rtl">اختبر نفسك</span></span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <h2 class="slide-title">Final Launch &amp; Safety Check! 🛡️</h2>
+
+        <div class="grid-3" style="gap:14px; align-items:stretch;">
+          <div class="quiz-card">
+            <strong>1. What MUST your main HTML file be named for Netlify Drop or GitHub Pages?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 Browsers automatically look for index.html first!">A) index.html</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Hosting platforms expect index.html as the entry page.">B) my_cool_game.html</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 .txt is plain text, not a webpage.">C) page1.txt</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">A) index.html!</div>
+          </div>
+
+          <div class="quiz-card">
+            <strong>2. Which item is SAFE to show on your public website?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Never share your home address publicly.">A) Your home street address</button>
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="عاش يا بطل! 🌟 First name/nickname + project scores are totally safe!">B) Nickname &amp; game high score</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Keep your phone number private!">C) Your parent's phone number</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">B) Nickname &amp; game high score!</div>
+          </div>
+
+          <div class="quiz-card">
+            <strong>3. What should you NEVER paste into an AI chat or public webpage?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Hex color codes like #0EDBEF are completely public and safe!">A) Hex color codes</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Game speed numbers are totally safe!">B) Game speed variables</button>
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 Always protect your school name, address, phone, and photos!">C) School, address, phone &amp; photos</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">C) School, address, phone &amp; photos!</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Final Quiz • Press Q anytime to check answers</span>
+        <span>Session 16 • Slide 8 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 9: Graduation Celebration & Demo Day -->
+    <section class="slide" aria-label="Course Graduation Celebration">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">🎓 Course Complete! 16 / 16</span>
+        </div>
+      </header>
+
+      <div class="slide-body split-mascot is-solo">
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <h2 class="slide-title">Congratulations, Web &amp; AI Creator! 🎉</h2>
+          <p style="font-size:0.98rem; font-weight:600; color:var(--th-navy-2);">
+            From your first 3-line HTML page to launching a live AI-powered Dream Project on the Web — look at everything you mastered:
+          </p>
+
+          <div class="trophy-strip">
+            <div class="trophy-pill" style="background:var(--th-surface-sky);">🌐 Module 1<br><span style="font-size:0.78rem; color:var(--th-cobalt-text);">Web &amp; HTML</span></div>
+            <div class="trophy-pill" style="background:var(--th-surface-teal);">🎨 Module 2<br><span style="font-size:0.78rem; color:var(--th-teal-text);">CSS Design</span></div>
+            <div class="trophy-pill" style="background:var(--th-surface-orange);">⚡ Module 3<br><span style="font-size:0.78rem; color:var(--th-orange-text);">JavaScript</span></div>
+            <div class="trophy-pill" style="background:var(--th-surface-mint);">🤖 Module 4<br><span style="font-size:0.78rem; color:var(--th-mint-text);">Vibe &amp; Launch</span></div>
+          </div>
+
+          <div class="card is-mint" style="padding:12px 16px;">
+            <div class="card-title" style="font-size:1.05rem;"><span class="icon-badge">✨</span> Optional Spark: Keep Creating!</div>
+            <p style="font-size:0.92rem; font-weight:600;">Bookmark your live link, show it to family tonight, and keep inventing new projects using the 4 Vibe Coding Rules!</p>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+            <span class="glow-pill is-purple" style="font-size:0.9rem;">Python ✅ + Web ✅ + AI ✅ = <strong>Tech Hero!</strong></span>
+            <a class="hub-back-btn is-hero" href="../../index.html">← Back to Course Hub • <span lang="ar" dir="rtl">العودة للخريطة</span></a>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_16_safety_publishing_demo">
+              <div class="student-checklist-head">
+                <span>✅ Session 16 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="privacy_check"><span>Check zero private info (name/school/phone) is shown</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="live_publish"><span>Publish my site safely with parent help</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="demo_spark"><span>Present my live project &amp; plan what I build next</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Tech Hero Academy • Ali's 16-Session Web &amp; Vibe Coding Course Complete!</span>
+        <span>Session 16 • Slide 9 / 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-labelledby="shortcuts-title">
+    <div class="clip-dialog-head">
+      <strong id="shortcuts-title">Keyboard Shortcuts • <span lang="ar" dir="rtl">اختصارات لوحة المفاتيح</span></strong>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close (Esc)" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next Slide</span><span><kbd>→</kbd> / <kbd>N</kbd> / <kbd>PgDn</kbd></span></div>
+      <div class="shortcut-row"><span>Previous Slide</span><span><kbd>←</kbd> / <kbd>P</kbd> / <kbd>PgUp</kbd></span></div>
+      <div class="shortcut-row"><span>First / Last Slide</span><span><kbd>Home</kbd> / <kbd>End</kbd></span></div>
+      <div class="shortcut-row"><span>Replay Animation</span><span><kbd>R</kbd></span></div>
+      <div class="shortcut-row"><span>All Slides Overview</span><span><kbd>G</kbd></span></div>
+      <div class="shortcut-row"><span>Fullscreen</span><span><kbd>F</kbd></span></div>
+      <div class="shortcut-row"><span>Close / Help</span><span><kbd>Esc</kbd> / <kbd>?</kbd></span></div>
+    </div>
+  </dialog>
+
+  <nav class="deck-controls" role="toolbar" aria-label="Presentation controls">
+    <div class="ctrl-group" role="group" aria-label="Slide navigation">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous slide (←)" title="Previous slide (←)" data-tip="Previous (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter">1 / 9</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next slide (→)" title="Next slide (→)" data-tip="Next (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <span class="ctrl-sep" role="separator" aria-orientation="vertical"></span>
+    <div class="ctrl-group" role="group" aria-label="Slide tools">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay slide animation (R)" title="Replay slide animation (R)" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All slides overview (G)" title="All slides overview (G)" data-tip="Overview (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Fullscreen (F)" title="Fullscreen (F)" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.6 2.6 0 0 1 4.9.8c0 1.6-2.5 2-2.5 3.4"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    (() => {
+      // Slide 2: Privacy Leak Reveal
+      const revBtn = document.getElementById('s16-reveal-btn');
+      const revBox = document.getElementById('s16-reveal-box');
+      revBtn?.addEventListener('click', () => {
+        const open = revBox.classList.toggle('is-open');
+        revBtn.textContent = open ? '🙈 Hide Leaks' : '✨ Reveal 3 Privacy Leaks • اكشف الخطر';
+      });
+
+      // Slide 4: Safety Inspector Game
+      const rows = document.querySelectorAll('.inspect-row[data-safe]');
+      const scoreEl = document.getElementById('safe-score');
+      const feedbackEl = document.getElementById('safe-feedback');
+
+      rows.forEach((row) => {
+        const expected = row.dataset.safe;
+        row.querySelectorAll('.inspect-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            row.querySelectorAll('.inspect-btn').forEach((b) => b.classList.remove('is-right', 'is-wrong'));
+            const ok = btn.dataset.choice === expected;
+            btn.classList.add(ok ? 'is-right' : 'is-wrong');
+            row.dataset.solved = ok ? '1' : '0';
+            const totalOk = Array.from(rows).filter((r) => r.dataset.solved === '1').length;
+            if (scoreEl) scoreEl.textContent = `Checked: ${totalOk} / ${rows.length}`;
+            if (feedbackEl) {
+              feedbackEl.innerHTML = ok
+                ? `<span lang="ar" dir="rtl">ممتاز يا علي!</span> 🌟 ${expected === 'yes' ? 'That line shares zero private info — totally safe!' : 'Great catch! Removing school, phone, and home photos keeps you safe!'}`
+                : `<span lang="ar" dir="rtl">انتبه يا بطل!</span> 💪 ${expected === 'yes' ? 'First name and game scores are safe to share!' : 'Danger! Never publish phone numbers, school names, or home photos!'}`;
+            }
+          });
+        });
+      });
+
+      // Slide 6: Launch Checklist
+      const steps16 = document.querySelectorAll('[data-step16]');
+      const count16 = document.getElementById('s16-build-count');
+      steps16.forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('is-done');
+          const done = document.querySelectorAll('[data-step16].is-done').length;
+          if (count16) count16.textContent = `${done} / ${steps16.length} Done`;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

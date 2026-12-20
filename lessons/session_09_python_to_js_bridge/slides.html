@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 09: Python-to-JavaScript Bridge | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    body {
+      font-family: var(--th-font-en);
+    }
+    [lang="ar"] {
+      font-family: var(--th-font-ar);
+    }
+    .slide-header > :not(.brand-chip) {
+      direction: ltr;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .back-hub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--th-surface);
+      color: var(--th-cobalt-text);
+      border: 2px solid var(--th-cobalt);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 15px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .back-hub-btn:hover {
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .ar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--th-surface-orange);
+      color: var(--th-orange-text);
+      border: 2px solid var(--th-amber);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .ar-inline {
+      color: var(--th-orange-text);
+      font-weight: 800;
+    }
+    .code-box {
+      background: #010C2A;
+      color: #E2E8F0;
+      border: 2px solid #1E3A5F;
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: var(--th-font-mono);
+      font-size: 0.88rem;
+      line-height: 1.52;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .tok-kw { color: #0EDBEF; font-weight: 700; }
+    .tok-fn { color: #FFB703; font-weight: 700; }
+    .tok-str { color: #6EE7B7; }
+    .tok-num { color: #F472B6; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .lang-pill.is-py {
+      background: #E0F2FE;
+      color: #0369A1;
+      border: 1.5px solid #7DD3FC;
+    }
+    .lang-pill.is-js {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1.5px solid #FCD34D;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--th-cobalt) 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--th-radius-pill);
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(29, 104, 212, 0.24);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .action-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .action-btn.is-orange {
+      background: linear-gradient(135deg, var(--th-orange) 0%, var(--th-amber) 100%);
+      color: #010C2A;
+      box-shadow: 0 6px 18px rgba(252, 135, 0, 0.24);
+    }
+    .action-btn.is-mint {
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      color: #FFFFFF;
+    }
+    .reveal-box {
+      display: none;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--th-surface-mint);
+      border: 2px solid var(--th-mint);
+      color: var(--th-mint-text);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .reveal-box.is-shown {
+      display: block;
+      animation: th-pop-in 0.35s ease both;
+    }
+    .magic-ball-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: radial-gradient(circle at 30% 25%, #1E293B 0%, #010C2A 78%);
+      border: 3px solid var(--th-cyan);
+      border-radius: 24px;
+      padding: 18px 20px;
+      color: #FFFFFF;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(1, 12, 42, 0.22);
+    }
+    .ball-orb {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #334155 0%, #020617 75%);
+      border: 3px solid rgba(14, 219, 239, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      box-shadow: 0 0 24px rgba(14, 219, 239, 0.28);
+      transition: transform 0.25s ease;
+    }
+    .ball-orb.is-shaking {
+      transform: scale(1.08) rotate(-8deg);
+    }
+    .ball-answer {
+      min-height: 44px;
+      background: rgba(14, 219, 239, 0.14);
+      border: 1.5px solid var(--th-cyan);
+      border-radius: 14px;
+      padding: 8px 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #E0F2FE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .mini-console {
+      background: #0B132B;
+      color: #6EE7B7;
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: var(--th-font-mono);
+      font-size: 0.82rem;
+      width: 100%;
+      text-align: left;
+      min-height: 36px;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .cheat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--th-canvas);
+      border: 1.5px solid var(--th-border);
+      font-size: 0.88rem;
+    }
+    .mascot-hero-img {
+      max-block-size: 270px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 26px rgba(29, 104, 212, 0.2));
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <main class="deck-stage" aria-label="Session 09 Slides">
+
+    <!-- SLIDE 1: HERO TITLE -->
+    <section class="slide is-active" aria-label="Title Slide">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">Module 3 • Session 09</span>
+          <a href="../../index.html" class="back-hub-btn">🏠 Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-hero is-solo">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <span class="ar-badge"><span lang="ar" dir="rtl">أهلاً يا علي!</span> • <span lang="ar" dir="rtl">يلا نبدأ!</span> 🚀</span>
+              <span class="lesson-pill is-orange">JavaScript Unlocked ⚡</span>
+            </div>
+            <h1 class="slide-title-hero">Python-to-JavaScript Bridge</h1>
+            <p class="slide-subtitle">You already mastered Python! Today we translate your Python superpowers to the browser and build a <strong>Magic 8-Ball</strong> 🎱</p>
+            <div class="pills-row" style="justify-content:flex-start;">
+              <span class="glow-pill">🐍 Python → ⚡ JS</span>
+              <span class="glow-pill is-sky">📦 let &amp; alert()</span>
+              <span class="glow-pill is-orange">🖱️ onclick</span>
+            </div>
+            <div class="speech-bubble" style="padding:12px 18px; font-size:1rem;">
+              <strong>Body Analogy:</strong> HTML = Skeleton 🦴 • CSS = Outfit 🎨 • <strong>JavaScript = Brain &amp; Muscles!</strong> 🧠
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Ali's Web &amp; AI Coding • Module 3: JavaScript</span>
+        <span>Press <strong>→</strong> or click Next to begin!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: WARM-UP & BUG HUNT -->
+    <section class="slide" aria-label="Warm-Up and Bug Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">⏱️ Warm-Up &amp; Bug Hunt</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> 🔍</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Spot the 2 Bugs Before We Code! 🐞</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🐍</span> Python Memory Check</div>
+            <p style="font-size:0.98rem;">Look at this CSS + HTML card from Module 2. Why won't the button look orange or round?</p>
+            <pre class="code-box"><span class="tok-cmt">&lt;!-- HTML --&gt;</span>
+&lt;button <span class="tok-kw">class</span>=<span class="tok-str">"magic-btn"</span>&gt;Ask Me!&lt;/button
+
+<span class="tok-cmt">/* CSS */</span>
+magic-btn {
+  background: <span class="tok-str">#FC8700</span>;
+  border-radius: <span class="tok-num">20px</span>
+}</pre>
+            <button type="button" class="action-btn is-orange" onclick="document.getElementById('bug9-reveal').classList.toggle('is-shown')">🔍 Reveal Bug Fixes</button>
+          </div>
+
+          <div class="card is-teal">
+            <div class="card-title"><span class="icon-badge">💡</span> Detective Checklist</div>
+            <p style="font-size:0.98rem;">Check the closing brackets and CSS class dots carefully, <span lang="ar" dir="rtl" class="ar-inline">يا بطل!</span></p>
+            <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:0.96rem;">
+              <li>Does <span class="code-term">&lt;/button</span> have its closing <span class="code-term">&gt;</span>?</li>
+              <li>In CSS, how do we select a <strong>class</strong>? Missing <span class="code-term">.</span>!</li>
+              <li>Bonus: Don't forget the semicolon <span class="code-term">;</span> after <span class="code-term">20px</span>.</li>
+            </ul>
+            <div id="bug9-reveal" class="reveal-box">
+              ✅ <span lang="ar" dir="rtl">ممتاز!</span> Fix 1: <span class="code-term">&lt;/button&gt;</span> • Fix 2: <span class="code-term">.magic-btn</span> (with a dot!) and <span class="code-term">20px;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 09 • Warm-Up</span>
+        <span>Remember: HTML &amp; CSS still work right underneath JavaScript!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: MINI-LESSON PART 1 (PYTHON VS JS SIDE BY SIDE) -->
+    <section class="slide" aria-label="Python vs JavaScript">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">📘 Core Concept</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">من بايثون لجافاسكريبت!</span> ⚡</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Good News, Ali: You Already Know the Logic! 🧠</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <span class="lang-pill is-py">🐍 Python (What You Know)</span>
+            <pre class="code-box"><span class="tok-cmt"># 1. Variable</span>
+hero = <span class="tok-str">"Ali"</span>
+score = <span class="tok-num">10</span>
+
+<span class="tok-cmt"># 2. Print to screen</span>
+<span class="tok-fn">print</span>(<span class="tok-str">"Hello Ali!"</span>)
+
+<span class="tok-cmt"># 3. Function</span>
+<span class="tok-kw">def</span> <span class="tok-fn">say_hi</span>():
+    <span class="tok-fn">print</span>(<span class="tok-str">"Ready!"</span>)</pre>
+            <p style="font-size:0.92rem; color:var(--th-cobalt-text); font-weight:700;">Python uses indentation (spaces) and no semicolons.</p>
+          </div>
+
+          <div class="card is-orange">
+            <span class="lang-pill is-js">⚡ JavaScript (Browser Language)</span>
+            <pre class="code-box"><span class="tok-cmt">// 1. Variable uses let</span>
+<span class="tok-kw">let</span> hero = <span class="tok-str">"Ali"</span>;
+<span class="tok-kw">let</span> score = <span class="tok-num">10</span>;
+
+<span class="tok-cmt">// 2. Print or Popup</span>
+console.<span class="tok-fn">log</span>(<span class="tok-str">"Hello Ali!"</span>);
+<span class="tok-fn">alert</span>(<span class="tok-str">"Hello Ali!"</span>);
+
+<span class="tok-cmt">// 3. Function uses { }</span>
+<span class="tok-kw">function</span> <span class="tok-fn">sayHi</span>() {
+  <span class="tok-fn">alert</span>(<span class="tok-str">"Ready!"</span>);
+}</pre>
+            <p style="font-size:0.92rem; color:var(--th-orange-text); font-weight:700;">JS uses <span class="code-term">let</span>, curly braces <span class="code-term">{ }</span>, and <span class="code-term">onclick="sayHi()"</span> on buttons!</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 09 • Python-to-JS Bridge</span>
+        <span>Put JS inside &lt;script&gt; ... &lt;/script&gt; at the bottom of &lt;body&gt;!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: MINI-LESSON PART 2 (LIVE INTERACTIVE MAGIC 8-BALL DEMO) -->
+    <section class="slide" aria-label="Interactive Magic 8-Ball Demo">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-purple">🎮 Mini-Lesson Part 2: Live Tester</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> 🎱</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Try the Magic 8-Ball Engine Live! ⚡</h2>
+        <div class="grid-2">
+          <div class="magic-ball-stage">
+            <div id="demo-orb" class="ball-orb">🎱</div>
+            <div id="demo-ball-answer" class="ball-answer">Ask a Yes/No question, then click Shake!</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+              <button type="button" class="action-btn is-orange" onclick="runDemo8Ball()">🎱 Shake Magic 8-Ball</button>
+              <button type="button" class="action-btn" onclick="runDemoAlert()">🔔 Test Popup</button>
+            </div>
+            <div id="demo-console-9" class="mini-console">&gt; console ready... click a button!</div>
+          </div>
+
+          <div class="card is-teal">
+            <div class="card-title"><span class="icon-badge">⚙️</span> Inside That Button's JS</div>
+            <pre class="code-box"><span class="tok-kw">let</span> answers = [
+  <span class="tok-str">"Yes, 100%! 🚀"</span>,
+  <span class="tok-str">"Ask again later 🤔"</span>,
+  <span class="tok-str">"Super lucky today! ⭐"</span>,
+  <span class="tok-str">"No way! 😅"</span>
+];
+
+<span class="tok-kw">function</span> <span class="tok-fn">shakeBall</span>() {
+  <span class="tok-kw">let</span> i = Math.<span class="tok-fn">floor</span>(Math.<span class="tok-fn">random</span>() * answers.length);
+  console.<span class="tok-fn">log</span>(answers[i]);
+}</pre>
+            <p style="font-size:0.92rem;">Notice how <span class="code-term">Math.random()</span> works just like Python's <span class="code-term">random.choice()</span>! <span lang="ar" dir="rtl" class="ar-inline">ممتاز!</span></p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 09 • Interactive Demo</span>
+        <span>&lt;button onclick="shakeBall()"&gt; connects HTML to JavaScript!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: PREDICT BEFORE YOU RUN -->
+    <section class="slide" aria-label="Predict Before You Run">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">🔮 Predict Before You Run!</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> 🧠</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">What Will Appear in the Console? 👀</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">📝</span> Trace the Code</div>
+            <pre class="code-box"><span class="tok-kw">let</span> coins = <span class="tok-num">5</span>;
+coins = coins + <span class="tok-num">10</span>;
+
+<span class="tok-kw">function</span> <span class="tok-fn">boost</span>() {
+  console.<span class="tok-fn">log</span>(<span class="tok-str">"Coins: "</span> + coins);
+}
+
+<span class="tok-fn">boost</span>();</pre>
+            <button type="button" class="action-btn is-mint" onclick="document.getElementById('predict9-reveal').classList.toggle('is-shown')">▶ Run &amp; Reveal Output</button>
+          </div>
+
+          <div class="card is-purple">
+            <div class="card-title"><span class="icon-badge">🤔</span> Ali's Prediction</div>
+            <p style="font-size:1rem;">Wait! Why didn't we write <span class="code-term">let coins = coins + 10;</span> on line 2?</p>
+            <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:0.96rem;">
+              <li>Use <span class="code-term">let</span> ONLY the first time you create a variable!</li>
+              <li>To update it later, just write <span class="code-term">coins = ...</span> (just like Python!).</li>
+            </ul>
+            <div id="predict9-reveal" class="reveal-box">
+              ✅ Output: <span class="code-term">Coins: 15</span> — First <span class="code-term">5 + 10 = 15</span>, then <span class="code-term">boost()</span> prints it! <span lang="ar" dir="rtl">عاش يا بطل!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 09 • Code Tracing</span>
+        <span>Create once with let, update anytime without let!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">🛠️ Hands-On Build</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">يلا نبني!</span> 💻</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Mini-Project: Ali's Magic 8-Ball (or Joke Machine!) 🎱</h2>
+        <div class="grid-2">
+          <div class="card" style="gap:10px;">
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">1</span>
+              <div><strong>HTML Setup:</strong> Add a title <span class="code-term">&lt;h1&gt;</span>, a <span class="code-term">&lt;button onclick="shake()"&gt;</span>, and a <span class="code-term">&lt;p id="reply"&gt;</span>.</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">2</span>
+              <div><strong>CSS Glow:</strong> Style your page dark space navy (<span class="code-term">#010C2A</span>) with a glowing cyan circle!</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">3</span>
+              <div><strong>JS Brain:</strong> Create an <span class="code-term">answers</span> list of 5+ fun replies and pick one randomly inside <span class="code-term">shake()</span>.</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">4</span>
+              <div><strong>Ali's Creative Choice:</strong> Make it a <em>Space Oracle</em> 🚀, <em>Football Predictor</em> ⚽, or <em>Random Joke Machine</em> 😂!</div>
+            </div>
+          </div>
+
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">⚡</span> Starter Code Template</div>
+            <pre class="code-box">&lt;h1&gt;🎱 Ali's Magic 8-Ball&lt;/h1&gt;
+&lt;button <span class="tok-kw">onclick</span>=<span class="tok-str">"shake()"</span>&gt;Ask the Ball!&lt;/button&gt;
+
+&lt;script&gt;
+  <span class="tok-kw">let</span> replies = [
+    <span class="tok-str">"Definitely YES! 🌟"</span>,
+    <span class="tok-str">"Ask after pizza 🍕"</span>,
+    <span class="tok-str">"100% Super Lucky! 🚀"</span>
+  ];
+  <span class="tok-kw">function</span> <span class="tok-fn">shake</span>() {
+    <span class="tok-kw">let</span> r = Math.<span class="tok-fn">floor</span>(Math.<span class="tok-fn">random</span>() * replies.length);
+    <span class="tok-fn">alert</span>(replies[r]);
+  }
+&lt;/script&gt;</pre>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 09 • Hands-On Build</span>
+        <span>Test in CodePen or Live Server after each step!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: JAVASCRIPT CHEAT SHEET -->
+    <section class="slide" aria-label="JavaScript Cheat Sheet">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">📋 Cheat Sheet</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">مرجع سريع</span> ⚡</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Python → JavaScript Translator Sheet 🗺️</h2>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="cheat-row" style="background:var(--th-surface-sky); font-weight:800;">
+            <span>🐍 Python</span>
+            <span>⚡ JavaScript</span>
+          </div>
+          <div class="cheat-row">
+            <span><span class="code-term">name = "Ali"</span></span>
+            <span><span class="code-term">let name = "Ali";</span></span>
+          </div>
+          <div class="cheat-row">
+            <span><span class="code-term">print("Hi!")</span></span>
+            <span><span class="code-term">console.log("Hi!");</span> or <span class="code-term">alert("Hi!");</span></span>
+          </div>
+          <div class="cheat-row">
+            <span><span class="code-term">def jump():</span></span>
+            <span><span class="code-term">function jump() { ... }</span></span>
+          </div>
+          <div class="cheat-row">
+            <span><span class="code-term"># comment</span></span>
+            <span><span class="code-term">// comment</span></span>
+          </div>
+          <div class="cheat-row">
+            <span><span class="code-term">random.choice(list)</span></span>
+            <span><span class="code-term">list[Math.floor(Math.random() * list.length)]</span></span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 09 • Quick Reference</span>
+        <span>Save this mental map — you'll use it in every session!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: INTERACTIVE QUICK QUIZ -->
+    <section class="slide" aria-label="Interactive Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-purple">🏆 Quick Quiz</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">اختبر نفسك يا بطل!</span> 🎯</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">2 Fast Brain Checks! 🧠</h2>
+        <div class="grid-2">
+          <div class="quiz-card">
+            <p style="font-weight:800; font-size:1.02rem;">1. In JavaScript, how do we create a new variable called <span class="code-term">points</span>?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 def is for functions in Python.">def points = 50;</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 let creates a variable in JavaScript!">let points = 50;</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 alert() shows a popup message.">alert points = 50;</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-card">
+            <p style="font-weight:800; font-size:1.02rem;">2. Which HTML attribute runs <span class="code-term">play()</span> when a button is clicked?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 href is for links, not button clicks.">href="play()"</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 print() is Python, not an HTML click event.">print="play()"</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 onclick connects your button to a JS function!">onclick="play()"</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 09 • Quick Quiz</span>
+        <span>Click an option to check your answer!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 9: DEMO & OPTIONAL SPARK -->
+    <section class="slide" aria-label="Demo and Optional Spark">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">🎉 Recap &amp; Bonus Spark</span>
+          <a href="../../index.html" class="back-hub-btn">🏠 Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-mascot is-solo">
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <h2 class="slide-title">Awesome First JS Mission, Ali! 🚀</h2>
+            <div class="card is-mint">
+              <div class="card-title"><span class="icon-badge">✨</span> Bonus Spark Challenge</div>
+              <p style="font-size:0.98rem;">Want one fun bonus tweak? Add <strong>3 hilarious jokes</strong> to your array so your Magic 8-Ball turns into a <em>Random Joke Machine</em>! 😂</p>
+            </div>
+            <div class="card is-sky">
+              <div class="card-title"><span class="icon-badge">➡️</span> Next Week: Session 10</div>
+              <p style="font-size:0.98rem;"><strong>Controlling the Page:</strong> No more popups! We'll change webpage text, colors, and pet moods right on the screen with <span class="code-term">getElementById()</span>!</p>
+            </div>
+            <div>
+              <a href="../../index.html" class="action-btn" style="text-decoration:none;">🏠 Back to Course Hub</a>
+            </div>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_09_python_to_js_bridge">
+              <div class="student-checklist-head">
+                <span>✅ Session 09 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="js_syntax"><span>Write let variables &amp; function blocks in JS</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="magic_8ball"><span>Build my working Magic 8-Ball button app</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="alert_spark"><span>Add 2 more creative replies to my Magic 8-Ball</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 09 Complete! • Tech Hero Academy</span>
+        <span>See you in Session 10! 🌟</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <nav class="deck-controls" aria-label="Slide controls">
+    <div class="ctrl-group">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous slide" data-tip="Previous (Left)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter" aria-live="polite">1 / 9</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next slide" data-tip="Next (Right)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <span class="ctrl-sep" aria-hidden="true"></span>
+    <div class="ctrl-group">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay slide animations" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All slides overview" data-tip="Overview (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle fullscreen" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Keyboard shortcuts" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-label="Keyboard shortcuts">
+    <div class="clip-dialog-head">
+      <h2 style="font-size:1.25rem;">⌨️ Keyboard Shortcuts</h2>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next / Previous Slide</span><span><kbd>→</kbd> <kbd>←</kbd></span></div>
+      <div class="shortcut-row"><span>Replay Animations</span><kbd>R</kbd></div>
+      <div class="shortcut-row"><span>All Slides Overview</span><kbd>G</kbd></div>
+      <div class="shortcut-row"><span>Fullscreen</span><kbd>F</kbd></div>
+      <div class="shortcut-row"><span>Close Dialog</span><kbd>Esc</kbd></div>
+    </div>
+  </dialog>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    const magicReplies = [
+      "Yes, 100%! 🚀",
+      "Ask again after coding! 💡",
+      "Super lucky day, Ali! ⭐",
+      "Outlook is awesome! 🌟",
+      "Definitely maybe! 😄",
+      "Try one more time! 🎯"
+    ];
+    function runDemo8Ball() {
+      const orb = document.getElementById('demo-orb');
+      const ansEl = document.getElementById('demo-ball-answer');
+      const conEl = document.getElementById('demo-console-9');
+      const i = Math.floor(Math.random() * magicReplies.length);
+      orb.classList.remove('is-shaking');
+      void orb.offsetWidth;
+      orb.classList.add('is-shaking');
+      setTimeout(() => orb.classList.remove('is-shaking'), 260);
+      ansEl.textContent = magicReplies[i];
+      conEl.textContent = '> console.log(answers[' + i + ']) -> "' + magicReplies[i] + '"';
+    }
+    function runDemoAlert() {
+      const conEl = document.getElementById('demo-console-9');
+      conEl.textContent = '> alert("أهلاً يا علي! Your JS function ran!")';
+      alert("أهلاً يا علي! Your JavaScript function works! 🚀");
+    }
+  </script>
+</body>
+</html>

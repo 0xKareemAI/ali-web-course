@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 03: Media &amp; Embeds | Ali's Web &amp; Vibe Coding | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    html, body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', 'Segoe UI', system-ui, sans-serif;
+    }
+    h1, h2, h3, .slide-title, .slide-title-hero {
+      font-family: 'Fredoka', 'Cairo', 'Segoe UI', sans-serif;
+    }
+    [lang="ar"] {
+      font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+      unicode-bidi: isolate;
+    }
+    .slide-header > :not(.brand-chip) {
+      direction: ltr;
+    }
+    .header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hub-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--th-surface);
+      color: var(--th-cobalt-text);
+      border: 2px solid var(--th-cobalt);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .hub-back-btn:hover {
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .hub-back-btn.is-primary {
+      background: linear-gradient(135deg, var(--th-cobalt) 0%, #0E89D8 100%);
+      color: #FFFFFF;
+      border-color: var(--th-cobalt);
+      padding: 10px 20px;
+      font-size: 1rem;
+    }
+    .hub-back-btn.is-primary:hover {
+      background: var(--th-navy);
+      border-color: var(--th-navy);
+    }
+    .code-block {
+      font-family: var(--th-font-mono);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      background: #0B1536;
+      color: #E2EEFF;
+      border: 2px solid #263B7A;
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: left;
+      direction: ltr;
+      overflow-x: auto;
+      margin: 0;
+      box-shadow: var(--th-shadow-soft);
+    }
+    .code-tag { color: #67E8F9; font-weight: 700; }
+    .code-attr { color: #FDBA74; }
+    .code-val { color: #86EFAC; }
+    .code-err {
+      background: rgba(225, 29, 72, 0.28);
+      color: #FDA4AF;
+      padding: 1px 5px;
+      border-radius: 6px;
+      text-decoration: wavy underline #FB7185;
+    }
+    .code-ok {
+      background: rgba(16, 185, 129, 0.25);
+      color: #6EE7B7;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--th-orange) 0%, #F59E0B 100%);
+      color: #FFFFFF;
+      border: 2px solid #D97706;
+      border-radius: var(--th-radius-pill);
+      padding: 8px 16px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(252, 135, 0, 0.24);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .action-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+    .action-btn.is-teal {
+      background: linear-gradient(135deg, var(--th-teal) 0%, var(--th-cobalt) 100%);
+      border-color: var(--th-cobalt);
+      box-shadow: 0 6px 16px rgba(29, 104, 212, 0.22);
+    }
+    .reveal-panel {
+      display: none;
+      background: var(--th-surface-mint);
+      border: 2px solid var(--th-mint);
+      border-radius: 16px;
+      padding: 12px 16px;
+      color: var(--th-navy);
+      gap: 8px;
+      flex-direction: column;
+    }
+    .reveal-panel.is-open { display: flex; }
+    .browser-mock {
+      background: #FFFFFF;
+      border: 2.5px solid var(--th-cobalt);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--th-shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+    .browser-bar {
+      background: #E8F1FD;
+      border-block-end: 1.5px solid var(--th-border);
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .browser-dots { display: inline-flex; gap: 5px; }
+    .browser-dots span {
+      inline-size: 10px;
+      block-size: 10px;
+      border-radius: 50%;
+    }
+    .browser-dots span:nth-child(1) { background: #F43F5E; }
+    .browser-dots span:nth-child(2) { background: #F59E0B; }
+    .browser-dots span:nth-child(3) { background: #10B981; }
+    .browser-url {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1px solid var(--th-border);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-family: var(--th-font-mono);
+      font-size: 0.78rem;
+      color: var(--th-muted);
+    }
+    .browser-view {
+      padding: 14px 18px;
+      min-block-size: 176px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .broken-img-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px dashed #94A3B8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #F8FAFC;
+      font-weight: 700;
+      color: var(--th-navy);
+      font-size: 0.92rem;
+    }
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.93rem;
+    }
+    .step-num {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-family: var(--th-font-mono);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .ar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--th-surface-orange);
+      border: 1.5px solid var(--th-amber);
+      color: var(--th-orange-text);
+      border-radius: var(--th-radius-pill);
+      padding: 4px 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .predict-choices {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .predict-pill {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .predict-pill.is-picked {
+      border-color: var(--th-cobalt);
+      background: var(--th-surface-sky);
+      color: var(--th-cobalt-text);
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <main class="deck-stage" aria-label="Session 03: Media and Embeds">
+
+    <!-- SLIDE 1: Hero Title -->
+    <section class="slide is-active" aria-label="Session 03 Title">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-right">
+          <span class="lesson-pill">Module 1 • Session 03 of 04</span>
+          <a class="hub-back-btn" href="../../index.html">← Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body split-hero is-solo">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="pills-row" style="justify-content:flex-start;">
+            <span class="ar-badge"><span lang="ar" dir="rtl">أهلاً يا علي! • وقت الصور والألعاب!</span> 🎮</span>
+            <span class="glow-pill is-sky" style="padding:5px 14px; font-size:0.9rem;">🏆 Mini-Project: Top 5 Favorites Page</span>
+          </div>
+
+          <h1 class="slide-title-hero anim-pop" style="--d:60ms;">
+            Media &amp; <span class="highlight-amber">Embeds</span>: Images, Buttons &amp; YouTube!
+          </h1>
+
+          <p class="slide-subtitle anim-pop" style="--d:140ms;">
+            Plain text is cool, but pictures, interactive buttons, and embedded YouTube players make websites come alive! Let's build your Top 5 Favorite Games &amp; Shows showcase.
+          </p>
+
+          <div class="pills-row anim-pop" style="--d:220ms; justify-content:flex-start;">
+            <span class="glow-pill">🖼️ Self-Closing &lt;img&gt;</span>
+            <span class="glow-pill is-sky">🏷️ src &amp; alt Attributes</span>
+            <span class="glow-pill is-orange">🔘 &lt;button&gt; Power</span>
+            <span class="glow-pill is-mint">📺 YouTube &lt;iframe&gt;</span>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="slide-footer">
+        <span>Ali's Web &amp; Vibe Coding • Module 1: Web Foundations &amp; HTML</span>
+        <span>Session 03 • Slide 1 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: Warm-Up & Bug Hunt -->
+    <section class="slide" aria-label="Warm-Up and Bug Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill is-orange">⏱️ Warm-Up &amp; Bug Hunt</span>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <h2 class="slide-title anim-pop">Bug Hunt: Fix Last Week's List &amp; Link! 🐛</h2>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب يا علي!</span> 🔎</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card is-orange anim-pop" style="--d:80ms;">
+            <div class="card-title"><span class="icon-badge">🚨</span> Spot 2 Bugs Below</div>
+            <pre class="code-block"><span class="code-tag">&lt;ol&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>Minecraft<span class="code-tag">&lt;/li&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>Rocket League<span class="code-err"></span>
+<span class="code-tag">&lt;/ol&gt;</span>
+<span class="code-tag">&lt;a</span> <span class="code-err">link</span>=<span class="code-val">"https://nasa.gov"</span><span class="code-tag">&gt;</span>NASA<span class="code-tag">&lt;/a&gt;</span></pre>
+            <p style="font-weight:600; font-size:0.95rem;">
+              Check the list item and the link attribute! Can you spot both mistakes?
+            </p>
+            <button class="action-btn" type="button" id="s3-bug-btn" aria-expanded="false">
+              🔍 Reveal the 2 Fixes (<span lang="ar" dir="rtl">اكشف الحل</span>)
+            </button>
+          </div>
+
+          <div class="card is-sky anim-pop" style="--d:160ms; justify-content:center;">
+            <div class="card-title"><span class="icon-badge">🧠</span> Solution Zone</div>
+            <p style="font-weight:600; color:var(--th-muted);" id="s3-bug-hint">
+              Tell your coach both bugs before clicking the reveal button!
+            </p>
+            <div class="reveal-panel" id="s3-bug-panel">
+              <strong style="color:var(--th-mint-text);">✅ <span lang="ar" dir="rtl">ممتاز يا علي!</span> Fixed!</strong>
+              <pre class="code-block" style="font-size:0.84rem;"><span class="code-tag">&lt;li&gt;</span>Rocket League<span class="code-ok">&lt;/li&gt;</span>
+<span class="code-tag">&lt;a</span> <span class="code-ok">href</span>=<span class="code-val">"https://nasa.gov"</span><span class="code-tag">&gt;</span>NASA<span class="code-tag">&lt;/a&gt;</span></pre>
+              <span style="font-size:0.9rem; font-weight:600;">1) Added missing <span class="code-term">&lt;/li&gt;</span><br>2) Changed <span class="code-term">link=</span> to <span class="code-term">href=</span>!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Attributes are key="value" settings inside an opening tag</span>
+        <span>Session 03 • Slide 2 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: Mini-Lesson Part 1 (Images: Self-Closing Sticker Analogy) -->
+    <section class="slide" aria-label="Mini-Lesson Part 1: Self-Closing Images">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill">💡 Mini-Lesson Part 1: Images (&lt;img&gt;)</span>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <h2 class="slide-title anim-pop">The Sticker Tag: <span class="code-term">&lt;img&gt;</span> Needs NO Closing Tag! 🖼️</h2>
+
+        <div class="grid-2" style="align-items:stretch;">
+          <div class="card is-sky anim-pop" style="--d:80ms;">
+            <div class="card-title"><span class="icon-badge">🥪</span> Sandwich Tags vs. Sticker Tags</div>
+            <p style="font-weight:600; font-size:0.95rem;">
+              Most HTML tags are <strong>sandwiches</strong> (<span class="code-term">&lt;p&gt;text&lt;/p&gt;</span>) because they wrap text inside.
+            </p>
+            <p style="font-weight:600; font-size:0.95rem;">
+              An <span class="code-term">&lt;img&gt;</span> is a <strong>one-piece sticker</strong> — nothing goes inside it, so there is NO <span class="code-term">&lt;/img&gt;</span>!
+            </p>
+            <pre class="code-block"><span class="code-tag">&lt;img</span>
+  <span class="code-attr">src</span>=<span class="code-val">"mascot.png"</span>
+  <span class="code-attr">alt</span>=<span class="code-val">"Tech Hero Robot"</span>
+  <span class="code-attr">width</span>=<span class="code-val">"240"</span>
+<span class="code-tag">&gt;</span></pre>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;" class="anim-pop">
+            <div class="card is-teal" style="padding:12px 16px; gap:5px;">
+              <strong style="font-size:1.02rem;">📍 <span class="code-term">src="..."</span> (Source)</strong>
+              <p style="font-size:0.92rem; font-weight:600;">Like a Python function argument: tells the browser WHERE the image file or web URL lives!</p>
+            </div>
+            <div class="card is-orange" style="padding:12px 16px; gap:5px;">
+              <strong style="font-size:1.02rem;">💬 <span class="code-term">alt="..."</span> (Alternative Text)</strong>
+              <p style="font-size:0.92rem; font-weight:600;">Backup description shown if the picture fails to load — and read aloud by screen readers!</p>
+            </div>
+            <div class="card is-mint" style="padding:12px 16px; gap:5px;">
+              <strong style="font-size:1.02rem;">📏 <span class="code-term">width="240"</span></strong>
+              <p style="font-size:0.92rem; font-weight:600;">Sets how wide the sticker is in pixels so giant images don't take over your screen!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Remember: <span class="code-term">&lt;img&gt;</span> is self-closing — never write <span class="code-term">&lt;/img&gt;</span>!</span>
+        <span>Session 03 • Slide 3 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: Mini-Lesson Part 2 (Buttons & YouTube Embeds + Predict Challenge) -->
+    <section class="slide" aria-label="Mini-Lesson Part 2: Buttons, YouTube Iframes, and Predict Challenge">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill is-purple">🔮 Mini-Lesson Part 2: Predict!</span>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <h2 class="slide-title anim-pop">Buttons, YouTube <span class="code-term">&lt;iframe&gt;</span> &amp; Broken-Image Magic 📺</h2>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب!</span> 🤔</span>
+        </div>
+
+        <div class="grid-2" style="align-items:stretch;">
+          <div class="card is-sky anim-pop" style="--d:80ms; gap:8px;">
+            <pre class="code-block" style="font-size:0.8rem;"><span class="code-tag">&lt;img</span> <span class="code-attr">src</span>=<span class="code-val">"wrong_file.png"</span> <span class="code-attr">alt</span>=<span class="code-val">"Tech Hero Bot"</span><span class="code-tag">&gt;</span>
+<span class="code-tag">&lt;button</span> <span class="code-attr">type</span>=<span class="code-val">"button"</span><span class="code-tag">&gt;</span>Vote #1!<span class="code-tag">&lt;/button&gt;</span>
+<span class="code-tag">&lt;iframe</span> <span class="code-attr">src</span>=<span class="code-val">"https://www.youtube.com/embed/ID"</span> <span class="code-attr">title</span>=<span class="code-val">"Clip"</span><span class="code-tag">&gt;&lt;/iframe&gt;</span></pre>
+            <p style="font-weight:700; font-size:0.9rem;">
+              Predict: If <span class="code-term">src="wrong_file.png"</span> doesn't exist, what happens?
+            </p>
+            <div class="predict-choices" id="s3-predict-choices">
+              <button class="predict-pill" type="button" data-msg="جرب تاني! It won't crash—HTML has a smart backup!">A) The browser crashes</button>
+              <button class="predict-pill" type="button" data-msg="ممتاز يا علي! 🌟 Broken icon + alt text 'Tech Hero Bot' appears!">B) Broken icon + alt text shows</button>
+            </div>
+            <div id="s3-predict-note" style="font-size:0.84rem; font-weight:800; color:var(--th-cobalt-text); min-block-size:18px;"></div>
+          </div>
+
+          <div class="card anim-pop" style="--d:160ms; justify-content:space-between; gap:8px;">
+            <div class="browser-mock">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">http://localhost:5500/favorites.html</div>
+              </div>
+              <div class="browser-view" id="s3-preview-box">
+                <div class="broken-img-box">🖼️❌ <span>Tech Hero Bot</span></div>
+                <button class="action-btn" type="button" id="s3-vote-btn" style="padding:6px 14px; font-size:0.86rem;">👍 Vote #1! (Votes: 0)</button>
+              </div>
+            </div>
+            <button class="action-btn is-teal" type="button" id="s3-fix-img-btn">
+              ✨ Fix src &amp; Show Real Image Preview!
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span><span class="code-term">&lt;iframe&gt;</span> opens a window to another site (like a YouTube player!) inside your page</span>
+        <span>Session 03 • Slide 4 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill is-orange">🛠️ Hands-On Build</span>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <h2 class="slide-title anim-pop">Build Your "Top 5 Favorite Games / Shows" Page! 🎮</h2>
+          <span class="ar-badge"><span lang="ar" dir="rtl">يلا نرتب أفضل ٥ ألعاب!</span> 🚀</span>
+        </div>
+
+        <div class="grid-2" style="align-items:stretch;">
+          <div style="display:flex; flex-direction:column; gap:8px;" class="anim-pop">
+            <div class="step-row">
+              <span class="step-num">1</span>
+              <div>Create <span class="code-term">favorites.html</span> in the same folder as <span class="code-term">index.html</span> with a full HTML skeleton.</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">2</span>
+              <div>Add <span class="code-term">&lt;h1&gt;Ali's Top 5 Games &amp; Shows&lt;/h1&gt;</span> and an <span class="code-term">&lt;ol&gt;</span> ranking your Top 5!</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">3</span>
+              <div>Add <span class="code-term">&lt;img src="..." alt="..." width="240"&gt;</span> using a safe image URL (Right-click image ➔ Copy image address) + a fun <span class="code-term">&lt;button&gt;</span>!</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">4</span>
+              <div>On YouTube, click <strong>Share ➔ Embed</strong> and paste the <span class="code-term">&lt;iframe&gt;</span> under your #1 pick!</div>
+            </div>
+          </div>
+
+          <div class="card is-sky anim-pop" style="--d:140ms;">
+            <div class="card-title"><span class="icon-badge">📄</span> favorites.html Snippet</div>
+            <pre class="code-block" style="font-size:0.78rem;"><span class="code-tag">&lt;h1&gt;</span>Ali's Top 5 Favorites<span class="code-tag">&lt;/h1&gt;</span>
+<span class="code-tag">&lt;ol&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>
+    <span class="code-tag">&lt;h2&gt;</span>Minecraft<span class="code-tag">&lt;/h2&gt;</span>
+    <span class="code-tag">&lt;img</span> <span class="code-attr">src</span>=<span class="code-val">"https://..."</span> <span class="code-attr">alt</span>=<span class="code-val">"Minecraft blocks"</span> <span class="code-attr">width</span>=<span class="code-val">"240"</span><span class="code-tag">&gt;</span>
+    <span class="code-tag">&lt;button</span> <span class="code-attr">type</span>=<span class="code-val">"button"</span><span class="code-tag">&gt;</span>My #1 Pick!<span class="code-tag">&lt;/button&gt;</span>
+    <span class="code-tag">&lt;iframe</span> <span class="code-attr">width</span>=<span class="code-val">"320"</span> <span class="code-attr">height</span>=<span class="code-val">"180"</span>
+      <span class="code-attr">src</span>=<span class="code-val">"https://www.youtube.com/embed/MmB9b5njVbA"</span>
+      <span class="code-attr">title</span>=<span class="code-val">"Minecraft Trailer"</span> <span class="code-attr">allowfullscreen</span><span class="code-tag">&gt;&lt;/iframe&gt;</span>
+  <span class="code-tag">&lt;/li&gt;</span>
+<span class="code-tag">&lt;/ol&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Project 03: Save <span class="code-term">favorites.html</span> — we will connect it in Session 04!</span>
+        <span>Session 03 • Slide 5 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: Quick Reference / Cheat Sheet -->
+    <section class="slide" aria-label="Quick Reference Cheat Sheet">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill">📋 Quick Reference / Cheat Sheet</span>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <h2 class="slide-title anim-pop">Session 03 Media Cheat Sheet 🎨</h2>
+
+        <div class="grid-3">
+          <div class="card is-sky anim-pop" style="--d:60ms;">
+            <div class="card-title">🖼️ Images</div>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">&lt;img src="..." alt="..."&gt;</span></p>
+            <p style="font-size:0.9rem; font-weight:600;">No closing tag!</p>
+            <p style="font-size:0.9rem; font-weight:600;">Always include <span class="code-term">alt</span> &amp; <span class="code-term">width</span>.</p>
+          </div>
+
+          <div class="card is-orange anim-pop" style="--d:120ms;">
+            <div class="card-title">🔘 Buttons</div>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">&lt;button type="button"&gt;</span></p>
+            <p style="font-size:0.9rem; font-weight:600;">Click Me!</p>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">&lt;/button&gt;</span> (ready for JS later!)</p>
+          </div>
+
+          <div class="card is-mint anim-pop" style="--d:180ms;">
+            <div class="card-title">📺 YouTube Embed</div>
+            <p style="font-size:0.9rem; font-weight:600;"><span class="code-term">&lt;iframe src="..."&gt;&lt;/iframe&gt;</span></p>
+            <p style="font-size:0.9rem; font-weight:600;">Needs <span class="code-term">/embed/</span> link (Share ➔ Embed).</p>
+            <p style="font-size:0.9rem; font-weight:600;">Add <span class="code-term">title="..."</span> for accessibility.</p>
+          </div>
+        </div>
+
+        <div class="pills-row anim-pop" style="--d:240ms;">
+          <span class="glow-pill">💡 Copy Image Address = direct <span class="code-term">.png</span> / <span class="code-term">.jpg</span> link!</span>
+          <span class="glow-pill is-orange"><span lang="ar" dir="rtl">عاش يا بطل!</span> ⭐</span>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Images + Buttons + Iframes = Interactive Media Pages!</span>
+        <span>Session 03 • Slide 6 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: Interactive Quick Quiz -->
+    <section class="slide" aria-label="Interactive Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <span class="lesson-pill is-purple">🏆 Quick Quiz Time!</span>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <h2 class="slide-title anim-pop">Media Master Quiz, Ali! 🎯</h2>
+          <span class="ar-badge"><span lang="ar" dir="rtl">اختار الإجابة الصح!</span> 🏆</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="quiz-card anim-pop" style="--d:80ms;">
+            <strong>1. Does <span class="code-term">&lt;img&gt;</span> need a closing <span class="code-term">&lt;/img&gt;</span> tag?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Remember our Sticker Tag analogy!">A) Yes, always</button>
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 <img> is a self-closing sticker tag!">B) No, it is self-closing</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Width never changes whether a tag closes.">C) Only when width is big</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-card anim-pop" style="--d:160ms;">
+            <strong>2. Why do we ALWAYS add <span class="code-term">alt="..."</span> to images?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 alt describes the image if it breaks and helps screen readers!">A) Backup text &amp; accessibility</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 width= changes size, not alt=.">B) To make the picture huge</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 <a> makes links, not alt=.">C) To turn it into a link</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-card anim-pop" style="--d:240ms;">
+            <strong>3. Which tag embeds a YouTube player inside your page?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 <img> is only for still pictures.">A) &lt;img&gt;</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 <button> makes clickable buttons.">B) &lt;button&gt;</button>
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="عاش يا بطل! 🌟 &lt;iframe&gt; creates a window frame for YouTube embeds!">C) &lt;iframe&gt;</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Click an answer to check!</span>
+        <span>Session 03 • Slide 7 / 8</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: Demo & Optional Spark + Next Session -->
+    <section class="slide" aria-label="Demo and Next Session">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-right">
+          <span class="lesson-pill">🎉 Recap &amp; Bonus Spark</span>
+          <a class="hub-back-btn" href="../../index.html">← Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body split-mascot is-solo">
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <h2 class="slide-title anim-pop" style="--d:100ms;">Top 5 Page Complete! 🏆</h2>
+
+          <div class="card is-mint anim-pop" style="--d:160ms;">
+            <div class="card-title">✅ Today's Win</div>
+            <p style="font-weight:700;">You added <span class="code-term">&lt;img&gt;</span> pictures with <span class="code-term">alt</span> text, interactive <span class="code-term">&lt;button&gt;</span> elements, and a live YouTube <span class="code-term">&lt;iframe&gt;</span> embed!</p>
+          </div>
+
+          <div class="card is-orange anim-pop" style="--d:220ms;">
+            <div class="card-title">✨ Bonus Spark Challenge</div>
+            <p style="font-weight:600;">Add a picture and a custom <span class="code-term">&lt;button&gt;</span> (like "Play Now!" or "Rate 10/10!") to all 5 items in your Top 5 list!</p>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;" class="anim-pop">
+            <span class="glow-pill is-sky"><strong>Next Up (Session 04):</strong> Multi-Page Mini-Wiki &amp; Inputs! 🔗</span>
+            <a class="hub-back-btn is-primary" href="../../index.html">🏠 Back to Course Hub</a>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_03_media_and_embeds">
+              <div class="student-checklist-head">
+                <span>✅ Session 03 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="img_alt"><span>Add images using &lt;img&gt; with clear alt text</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="top5_build"><span>Build my &#x27;Top 5 Favorites&#x27; page with a button</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="embed_spark"><span>Test a safe YouTube embed or broken-image alt fallback</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Tech Hero Academy • Module 1: Web Foundations &amp; HTML</span>
+        <span>Session 03 • Slide 8 / 8</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-labelledby="shortcuts-title">
+    <div class="clip-dialog-head">
+      <strong id="shortcuts-title">Keyboard Shortcuts</strong>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close (Esc)" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next slide</span><span><kbd>→</kbd> / <kbd>N</kbd> / <kbd>PgDn</kbd></span></div>
+      <div class="shortcut-row"><span>Previous slide</span><span><kbd>←</kbd> / <kbd>P</kbd> / <kbd>PgUp</kbd></span></div>
+      <div class="shortcut-row"><span>First / Last slide</span><span><kbd>Home</kbd> / <kbd>End</kbd></span></div>
+      <div class="shortcut-row"><span>Replay animations</span><span><kbd>R</kbd></span></div>
+      <div class="shortcut-row"><span>All slides grid</span><span><kbd>G</kbd></span></div>
+      <div class="shortcut-row"><span>Fullscreen</span><span><kbd>F</kbd></span></div>
+      <div class="shortcut-row"><span>Close dialog</span><span><kbd>Esc</kbd></span></div>
+    </div>
+  </dialog>
+
+  <nav class="deck-controls" role="toolbar" aria-label="Slide Navigation Controls">
+    <div class="ctrl-group" role="group" aria-label="Navigation">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous Slide" title="Previous Slide (←)" data-tip="Previous (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter">1 / 8</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next Slide" title="Next Slide (→)" data-tip="Next (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <span class="ctrl-sep" role="separator" aria-orientation="vertical"></span>
+
+    <div class="ctrl-group" role="group" aria-label="Slide Tools">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay Slide (R)" title="Replay Slide (R)" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All Slides (G)" title="All Slides (G)" data-tip="All Slides (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Fullscreen (F)" title="Fullscreen (F)" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Shortcuts (?)" title="Shortcuts (?)" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.6 2.6 0 0 1 4.9.8c0 1.6-2.5 2-2.5 3.4"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    (() => {
+      const bugBtn = document.getElementById('s3-bug-btn');
+      const bugPanel = document.getElementById('s3-bug-panel');
+      const bugHint = document.getElementById('s3-bug-hint');
+      bugBtn?.addEventListener('click', () => {
+        const open = bugPanel.classList.toggle('is-open');
+        bugBtn.setAttribute('aria-expanded', String(open));
+        if (bugHint) bugHint.style.display = open ? 'none' : 'block';
+      });
+
+      const predictBtns = document.querySelectorAll('#s3-predict-choices .predict-pill');
+      const predictNote = document.getElementById('s3-predict-note');
+      predictBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          predictBtns.forEach((b) => b.classList.remove('is-picked'));
+          btn.classList.add('is-picked');
+          if (predictNote) predictNote.textContent = btn.dataset.msg || '';
+        });
+      });
+
+      const fixImgBtn = document.getElementById('s3-fix-img-btn');
+      const previewBox = document.getElementById('s3-preview-box');
+      let votes = 0;
+      let fixed = false;
+
+      function attachVoteListener() {
+        const vBtn = document.getElementById('s3-vote-btn');
+        vBtn?.addEventListener('click', () => {
+          votes += 1;
+          vBtn.textContent = `👍 Vote #1! (Votes: ${votes})`;
+        });
+      }
+      attachVoteListener();
+
+      fixImgBtn?.addEventListener('click', () => {
+        fixed = !fixed;
+        if (fixed) {
+          previewBox.innerHTML = `
+            <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo" style="max-block-size:96px; width:96px; border-radius:20px; border:3px solid var(--th-cyan); object-fit:cover;">
+            <button class="action-btn" type="button" id="s3-vote-btn" style="padding:6px 14px; font-size:0.86rem;">👍 Vote #1! (Votes: ${votes})</button>
+          `;
+          fixImgBtn.textContent = '🔄 Break src Again (See alt Fallback)';
+        } else {
+          previewBox.innerHTML = `
+            <div class="broken-img-box">🖼️❌ <span>Tech Hero Bot</span></div>
+            <button class="action-btn" type="button" id="s3-vote-btn" style="padding:6px 14px; font-size:0.86rem;">👍 Vote #1! (Votes: ${votes})</button>
+          `;
+          fixImgBtn.textContent = '✨ Fix src & Show Real Image Preview!';
+        }
+        attachVoteListener();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 13: Intro to Vibe Coding | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', var(--th-font-en);
+    }
+    h1, h2, h3, .slide-title, .slide-title-hero, .card-title {
+      font-family: 'Fredoka', var(--th-font-en);
+    }
+    [lang="ar"] {
+      font-family: var(--th-font-ar);
+      unicode-bidi: isolate;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      direction: ltr;
+    }
+    .hub-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--th-surface);
+      color: var(--th-cobalt-text);
+      border: 2px solid var(--th-cobalt);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .hub-back-btn:hover {
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .hub-back-btn.is-hero {
+      background: linear-gradient(135deg, #1D68D4 0%, #00B4C6 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      padding: 10px 20px;
+      font-size: 1rem;
+    }
+    .hub-back-btn.is-hero:hover {
+      filter: brightness(1.06);
+    }
+    .code-box {
+      background: #0B132B;
+      color: #E2E8F0;
+      border: 2px solid #1E2942;
+      border-radius: var(--th-radius-md);
+      padding: 12px 14px;
+      font-family: var(--th-font-mono);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      overflow: hidden;
+      direction: ltr;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+    .code-kw { color: #38BDF8; font-weight: 700; }
+    .code-str { color: #FBBF24; }
+    .code-tag { color: #34D399; font-weight: 700; }
+    .code-cmt { color: #94A3B8; font-style: italic; }
+    .code-err { color: #FB7185; text-decoration: wavy underline #FB7185; }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #FC8700 0%, #FFB703 100%);
+      color: #010C2A;
+      border: 2px solid #D97706;
+      border-radius: var(--th-radius-pill);
+      padding: 9px 18px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .action-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+    .action-btn.is-teal {
+      background: linear-gradient(135deg, #00B4C6 0%, #0EDBEF 100%);
+      border-color: #008A99;
+      color: #010C2A;
+    }
+    .reveal-box {
+      display: none;
+      background: var(--th-surface-mint);
+      border: 2px solid var(--th-mint);
+      border-radius: var(--th-radius-md);
+      padding: 12px 16px;
+      color: var(--th-mint-text);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .reveal-box.is-open {
+      display: block;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .choice-chip {
+      background: var(--th-canvas);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 13px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--th-navy);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .choice-chip:hover {
+      border-color: var(--th-cobalt);
+      background: var(--th-surface-sky);
+    }
+    .choice-chip.is-selected {
+      background: var(--th-cobalt);
+      border-color: var(--th-cobalt);
+      color: #FFFFFF;
+    }
+    .blueprint-output {
+      background: #0B132B;
+      color: #F8FAFC;
+      border: 2px solid var(--th-cyan);
+      border-radius: var(--th-radius-md);
+      padding: 12px 15px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .blueprint-tag {
+      display: inline-block;
+      font-family: var(--th-font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-inline-end: 4px;
+    }
+    .map-block {
+      border: 2px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 7px 11px;
+      margin-block: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .map-block:hover {
+      border-color: var(--th-cyan);
+      background: rgba(14, 219, 239, 0.08);
+    }
+    .map-block.is-active {
+      border-color: var(--th-amber);
+      background: rgba(255, 183, 3, 0.14);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 30px;
+      block-size: 30px;
+      border-radius: 50%;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-family: var(--th-font-mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .step-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .step-check.is-done {
+      background: var(--th-surface-mint);
+      border-color: var(--th-mint);
+    }
+    .step-check.is-done .step-badge {
+      background: var(--th-mint);
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <main class="deck-stage" aria-label="Session 13: Intro to Vibe Coding">
+
+    <!-- SLIDE 1: Hero Title -->
+    <section class="slide is-active" aria-label="Session 13 Hero">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <a class="hub-back-btn" href="../../index.html">← Back to Hub • <span lang="ar" dir="rtl">العودة للخريطة</span></a>
+          <span class="lesson-pill is-purple">Module 4 • Session 13 of 16</span>
+        </div>
+      </header>
+
+      <div class="slide-body split-hero is-solo">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="pills-row anim-pop" style="justify-content:flex-start; --d:0ms;">
+            <span class="glow-pill is-orange"><span lang="ar" dir="rtl">أهلاً يا علي!</span> 👋</span>
+            <span class="glow-pill is-teal"><span lang="ar" dir="rtl">يلا نبدأ!</span> 🚀</span>
+          </div>
+          <h1 class="slide-title-hero anim-pop" style="--d:80ms;">
+            Intro to <span class="highlight-amber">Vibe Coding</span>
+          </h1>
+          <p class="slide-subtitle anim-pop" style="--d:140ms;">
+            Graduate from <strong>Coder</strong> to <strong>Creator-Director</strong>! Use your Python + Web skills to direct AI and build your first single-file arcade game.
+          </p>
+          <div class="pills-row anim-pop" style="justify-content:flex-start; --d:210ms;">
+            <span class="glow-pill is-sky">📐 4-Part Blueprint Prompt</span>
+            <span class="glow-pill is-mint">🗺️ Read AI Code Maps</span>
+            <span class="glow-pill is-purple">🕹️ Arcade Game in Gemini Canvas</span>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="slide-footer">
+        <span>Tech Hero Academy • Ali's Web &amp; Vibe Coding Course</span>
+        <span>Session 13 • Slide 1 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: Warm-Up & Bug Hunt -->
+    <section class="slide" aria-label="Warm-Up and Bug Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">⏱️ Warm-Up &amp; Bug Hunt</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <h2 class="slide-title">Spot the Weak Prompt &amp; Code Bug! 🔍</h2>
+          <span class="glow-pill" style="padding:5px 14px; font-size:0.9rem;"><span lang="ar" dir="rtl">فكر وجرب يا علي!</span> 💡</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card is-orange">
+            <div class="card-title"><span class="icon-badge">🤖</span> Challenge 1: Why Did AI Guess Wrong?</div>
+            <p style="font-size:0.95rem; font-weight:600;">Compare these two prompts for building a game:</p>
+            <div class="code-box"><strong>Prompt A:</strong> "make me a cool space game"
+
+<strong>Prompt B:</strong> "Build a Space Asteroid Dodge game in ONE simple HTML file with beginner comments. Dark neon space look, arrow keys to move, 3 lives, +10 score per second."</div>
+            <p style="font-size:0.9rem; color:var(--th-orange-text); font-weight:700;">Question: Why is Prompt B 10× better than Prompt A?</p>
+          </div>
+
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🐛</span> Challenge 2: Session 12 JS Bug Hunt</div>
+            <p style="font-size:0.95rem; font-weight:600;">Even when AI writes code, a director checks for typos! Spot the bug:</p>
+            <div class="code-box"><span class="code-kw">let</span> score = 0;
+<span class="code-kw">function</span> addPoint() {
+  score = score + 10;
+  document.getElementById(<span class="code-str">"pts"</span>).textContent = score;
+}
+setInterval(addPoint, 1000<span class="code-err">;</span></div>
+            <p style="font-size:0.9rem; color:var(--th-cobalt-text); font-weight:700;">Hint: Look closely at the end of the last line!</p>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:14px;">
+          <button id="s13-reveal-btn" class="action-btn" type="button">✨ Reveal Answers • <span lang="ar" dir="rtl">اكشف الإجابة</span></button>
+          <div id="s13-reveal-box" class="reveal-box" style="flex:1;" aria-live="polite">
+            <span lang="ar" dir="rtl">ممتاز يا علي!</span> 🌟 <strong>1)</strong> Prompt A has zero rules or look, so AI guesses randomly; Prompt B is a complete blueprint! <strong>2)</strong> Line 6 is missing the closing <code>)</code> before <code>;</code> → <code>setInterval(addPoint, 1000);</code>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Warm-Up • Think like a Director before running code</span>
+        <span>Session 13 • Slide 2 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: Mini-Lesson Part 1 — 4-Part Blueprint Prompt -->
+    <section class="slide" aria-label="4-Part Blueprint Prompt Formula">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill">📘 Core Concept</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Prompt Like a Blueprint: The 4-Part Formula 📐</h2>
+          <span class="glow-pill is-sky" style="padding:5px 14px; font-size:0.9rem;">Rule #1 • <span lang="ar" dir="rtl">أربع خطوات واضحة</span></span>
+        </div>
+
+        <div class="grid-2" style="gap:16px;">
+          <div class="card is-teal anim-pop" style="--d:40ms;">
+            <div class="card-title"><span class="icon-badge">1️⃣</span> WHAT — Name the Exact Project</div>
+            <p style="font-size:0.96rem; font-weight:600;">Tell AI the exact game or app you want — no vague wishes!</p>
+            <div class="code-box"><span class="code-str">"Build a Space Asteroid Dodge arcade game..."</span></div>
+          </div>
+
+          <div class="card is-purple anim-pop" style="--d:100ms;">
+            <div class="card-title"><span class="icon-badge">2️⃣</span> LOOK — Colors, Theme &amp; Vibe</div>
+            <p style="font-size:0.96rem; font-weight:600;">Describe the mood, background, and visual style like a game artist.</p>
+            <div class="code-box"><span class="code-str">"...with a dark neon space background, glowing cyan ship, and twinkling stars..."</span></div>
+          </div>
+
+          <div class="card is-orange anim-pop" style="--d:160ms;">
+            <div class="card-title"><span class="icon-badge">3️⃣</span> RULES — Controls, Lives &amp; Score</div>
+            <p style="font-size:0.96rem; font-weight:600;">Spell out how to play, how to score, and how you win or lose.</p>
+            <div class="code-box"><span class="code-str">"...Use Left/Right arrow keys to move, 3 lives, +10 score every second, and a Restart button."</span></div>
+          </div>
+
+          <div class="card is-mint anim-pop" style="--d:220ms;">
+            <div class="card-title"><span class="icon-badge">4️⃣</span> LEVEL — Simple Single-File Format</div>
+            <p style="font-size:0.96rem; font-weight:600;">Keep the code easy for a 10-year-old creator to read and edit!</p>
+            <div class="code-box"><span class="code-str">"...Put everything in ONE simple HTML file with short beginner-friendly comments."</span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Lesson Part 1 • Clear Blueprint = Awesome Game</span>
+        <span>Session 13 • Slide 3 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: Mini-Lesson Part 2 — Interactive Blueprint Prompt Explorer -->
+    <section class="slide" aria-label="Interactive Blueprint Prompt Explorer">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">🧪 Mini-Lesson Part 2: Interactive Builder</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Blueprint Prompt Explorer! ⚡ <span lang="ar" dir="rtl" style="font-size:1.3rem; color:var(--th-cobalt-text);">جرب وركب البرومبت</span></h2>
+          <span id="bp-score-pill" class="glow-pill is-mint" style="padding:5px 14px; font-size:0.9rem;">4/4 Blueprint Ready! ✅</span>
+        </div>
+
+        <div class="grid-2" style="gap:16px; align-items:start;">
+          <div class="card is-sky" style="gap:10px; padding:14px 16px;">
+            <div>
+              <strong style="font-size:0.9rem; color:var(--th-cobalt-text);">1. WHAT (Game Idea):</strong>
+              <div class="chip-row" data-bp-group="what" style="margin-top:5px;">
+                <button type="button" class="choice-chip is-selected" data-val="a Space Asteroid Dodge arcade game">🚀 Space Dodge</button>
+                <button type="button" class="choice-chip" data-val="a Penalty Kick Goalie arcade game">⚽ Penalty Kick</button>
+                <button type="button" class="choice-chip" data-val="a Cyber Dino Runner game">🦖 Cyber Runner</button>
+              </div>
+            </div>
+            <div>
+              <strong style="font-size:0.9rem; color:var(--th-purple-text);">2. LOOK (Theme &amp; Vibe):</strong>
+              <div class="chip-row" data-bp-group="look" style="margin-top:5px;">
+                <button type="button" class="choice-chip is-selected" data-val="dark neon space colors with glowing cyan and orange highlights">🌌 Neon Space</button>
+                <button type="button" class="choice-chip" data-val="bright retro pixel arcade colors with crisp bold borders">👾 Retro Pixel</button>
+                <button type="button" class="choice-chip" data-val="night stadium floodlights with green turf and gold scoreboard">🏟️ Stadium Night</button>
+              </div>
+            </div>
+            <div>
+              <strong style="font-size:0.9rem; color:var(--th-orange-text);">3. RULES (Controls &amp; Score):</strong>
+              <div class="chip-row" data-bp-group="rules" style="margin-top:5px;">
+                <button type="button" class="choice-chip is-selected" data-val="arrow keys to move, 3 lives, +10 score every second, and a Restart button">⌨️ Arrows + 3 Lives</button>
+                <button type="button" class="choice-chip" data-val="spacebar to jump, 30-second countdown timer, +1 point per obstacle cleared">⏱️ Spacebar + Timer</button>
+                <button type="button" class="choice-chip" data-val="mouse click to aim and shoot, 5 targets per wave, high-score tracker">🖱️ Mouse Aim + Waves</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="gap:10px; padding:14px 16px;">
+            <div class="card-title" style="font-size:1.05rem;"><span>✨</span> Your Generated Blueprint Prompt</div>
+            <div id="bp-preview" class="blueprint-output"></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <button id="bp-copy-btn" class="action-btn is-teal" type="button" style="padding:7px 14px; font-size:0.88rem;">📋 Copy Blueprint Prompt</button>
+              <span id="bp-copy-msg" style="font-size:0.88rem; font-weight:800; color:var(--th-mint-text);"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Lesson Part 2 • Notice how Level (#4) is always included!</span>
+        <span>Session 13 • Slide 4 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: Code Map Spotter (Interactive Inside Slide) -->
+    <section class="slide" aria-label="Reading AI Single-File Code">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill">🗺️ Code Map Spotter</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Where Do HTML, CSS &amp; JS Live in One AI File?</h2>
+          <span class="glow-pill is-orange" style="padding:5px 14px; font-size:0.9rem;">Click any zone! • <span lang="ar" dir="rtl">اضغط لتكتشف</span></span>
+        </div>
+
+        <div class="grid-2" style="gap:18px; align-items:stretch;">
+          <div class="code-box" style="padding:10px 12px; font-size:0.8rem;">
+            <div class="map-block is-active" data-zone="css" role="button" tabindex="0">
+<span class="code-tag">&lt;style&gt;</span> <span class="code-cmt">/* 1. CSS Paint &amp; Layout */</span>
+  body { background: #010C2A; color: white; }
+  canvas { border: 3px solid #0EDBEF; }
+<span class="code-tag">&lt;/style&gt;</span></div>
+            <div class="map-block" data-zone="html" role="button" tabindex="0">
+<span class="code-tag">&lt;body&gt;</span> <span class="code-cmt">&lt;!-- 2. HTML Skeleton --&gt;</span>
+  &lt;h1&gt;Space Dodge&lt;/h1&gt;
+  &lt;p&gt;Score: &lt;span id="score"&gt;0&lt;/span&gt;&lt;/p&gt;
+  &lt;canvas id="game" width="480" height="300"&gt;&lt;/canvas&gt;
+<span class="code-tag">&lt;/body&gt;</span></div>
+            <div class="map-block" data-zone="js" role="button" tabindex="0">
+<span class="code-tag">&lt;script&gt;</span> <span class="code-cmt">// 3. JavaScript Game Brain</span>
+  <span class="code-kw">let</span> speed = 4, lives = 3;
+  <span class="code-kw">function</span> gameLoop() { <span class="code-cmt">/* move &amp; check hits */</span> }
+<span class="code-tag">&lt;/script&gt;</span></div>
+          </div>
+
+          <div id="zone-inspector" class="card is-teal" style="justify-content:center; gap:12px;">
+            <div class="card-title" id="zone-title"><span class="icon-badge">🎨</span> &lt;style&gt; — The CSS Zone</div>
+            <p id="zone-desc" style="font-size:1rem; font-weight:600; line-height:1.55;">
+              Everything inside <code>&lt;style&gt; ... &lt;/style&gt;</code> controls colors, fonts, borders, and dark/light backgrounds!
+            </p>
+            <div class="speech-bubble" id="zone-tip" style="font-size:0.95rem; padding:12px 15px;">
+              <strong>Ali's Director Tip:</strong> Want to change the background or border glow? Jump straight to <code>&lt;style&gt;</code> — you already learned this in Module 2! <span lang="ar" dir="rtl">ممتاز!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Code Map • Module 1 (HTML) + Module 2 (CSS) + Module 3 (JS) together!</span>
+        <span>Session 13 • Slide 5 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">🛠️ Hands-On Build</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Build Your First AI Arcade Game in Gemini Canvas! 🕹️</h2>
+          <span class="glow-pill is-mint" style="padding:5px 14px; font-size:0.9rem;">Ali Drives the Keyboard! • <span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+        </div>
+
+        <div class="grid-2" style="gap:14px;">
+          <div class="step-check" data-step-toggle>
+            <span class="step-badge">1</span>
+            <div>
+              <strong>Write Your 4-Part Blueprint</strong>
+              <p style="font-size:0.9rem; color:var(--th-muted); font-weight:600;">Pick Space Dodge, Penalty Kick, or Cyber Runner in Gemini Canvas and include <em>What + Look + Rules + Level</em>.</p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step-toggle>
+            <span class="step-badge">2</span>
+            <div>
+              <strong>Generate &amp; Playtest Live Preview</strong>
+              <p style="font-size:0.9rem; color:var(--th-muted); font-weight:600;">Click Preview in Gemini Canvas (or paste into VS Code + Live Server). Test movement, lives, and Restart!</p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step-toggle>
+            <span class="step-badge">3</span>
+            <div>
+              <strong>Read the Code Map (HTML / CSS / JS)</strong>
+              <p style="font-size:0.9rem; color:var(--th-muted); font-weight:600;">Find <code>&lt;style&gt;</code>, <code>&lt;canvas&gt;</code> or game area in <code>&lt;body&gt;</code>, and <code>&lt;script&gt;</code>. Point to the score variable!</p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step-toggle>
+            <span class="step-badge">4</span>
+            <div>
+              <strong>Make 1 Hand-Typed Personal Touch</strong>
+              <p style="font-size:0.9rem; color:var(--th-muted); font-weight:600;">Change the <code>&lt;h1&gt;</code> game title to include your creator name (e.g., <em>"Ali's Cosmic Dodge"</em>) and save!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-bubble" style="padding:11px 16px; font-size:0.95rem; display:flex; align-items:center; justify-content:space-between;">
+          <span>💡 <strong>Click each step card above</strong> as you finish it during our Hands-On Build!</span>
+          <span id="s13-build-count" class="lesson-pill" style="font-size:0.85rem;">0 / 4 Done</span>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Hands-On Build • Tool: Gemini Canvas or VS Code + Live Server</span>
+        <span>Session 13 • Slide 6 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: Vibe Coding Mindset & Golden Rules -->
+    <section class="slide" aria-label="Creator-Director Golden Rules">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">⭐ Vibe Coding Golden Rules</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <h2 class="slide-title">Why Ali Is the Director (Not Just a Passenger) 🎬</h2>
+
+        <div class="grid-3" style="gap:16px;">
+          <div class="compare-card anim-pop" style="--d:40ms;">
+            <span class="icon-badge">📐</span>
+            <h3 style="font-size:1.15rem;">1. Blueprint First</h3>
+            <p style="font-size:0.92rem; font-weight:600; color:var(--th-muted);">What + Look + Rules + Level beats "make a cool game" every single time.</p>
+          </div>
+
+          <div class="compare-card is-purple anim-pop" style="--d:110ms;">
+            <span class="icon-badge">🧠</span>
+            <h3 style="font-size:1.15rem;">2. Read the Map</h3>
+            <p style="font-size:0.92rem; font-weight:600; color:var(--th-muted);">Because you know Python, HTML, CSS, and JS, you can spot <code>&lt;style&gt;</code>, <code>&lt;body&gt;</code>, and <code>&lt;script&gt;</code> fast!</p>
+          </div>
+
+          <div class="compare-card is-orange anim-pop" style="--d:180ms;">
+            <span class="icon-badge">🛡️</span>
+            <h3 style="font-size:1.15rem;">3. Safety Always</h3>
+            <p style="font-size:0.92rem; font-weight:600; color:var(--th-muted);">Never put full names, school names, addresses, phone numbers, or personal photos in prompts!</p>
+          </div>
+        </div>
+
+        <div class="card is-sky" style="flex-direction:row; align-items:center; justify-content:space-between; padding:12px 18px;">
+          <span style="font-weight:800; font-size:1rem;">🎯 <strong>Golden Secret:</strong> AI is a super-fast helper, and <em>YOU</em> are the boss checking the code!</span>
+          <span class="glow-pill" style="padding:4px 12px; font-size:0.88rem;"><span lang="ar" dir="rtl">أنت القائد يا علي!</span> 👑</span>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Golden Rules • Director Mindset in Module 4</span>
+        <span>Session 13 • Slide 7 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: Interactive Quick Quiz -->
+    <section class="slide" aria-label="Session 13 Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">🏆 Quick Quiz • <span lang="ar" dir="rtl">اختبر نفسك</span></span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <h2 class="slide-title">Check Your Vibe Coding Powers! ⚡</h2>
+
+        <div class="grid-3" style="gap:14px; align-items:stretch;">
+          <div class="quiz-card">
+            <strong>1. Which Blueprint part describes colors and background theme?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 'What' names the game type.">A) What</button>
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 'Look' sets colors, theme, and vibe!">B) Look</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 'Level' asks for one simple HTML file.">C) Level</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">B) Look sets colors, theme, and vibe!</div>
+          </div>
+
+          <div class="quiz-card">
+            <strong>2. Inside AI's single HTML file, where does the JavaScript game logic live?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 &lt;style&gt; is for CSS colors and layout.">A) Inside &lt;style&gt;</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 &lt;title&gt; is just the browser tab name.">B) Inside &lt;title&gt;</button>
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="عاش يا بطل! 🌟 &lt;script&gt; holds all the JavaScript game logic!">C) Inside &lt;script&gt;</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">C) Inside &lt;script&gt; holds the JavaScript game logic!</div>
+          </div>
+
+          <div class="quiz-card">
+            <strong>3. Why do we ask AI for "one simple HTML file with short comments"?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 One clean file with comments is super easy to read and tweak!">A) Easy to run, read &amp; edit</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Comments help humans read code; they don't make it secret.">B) To hide the code</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 A single file needs no extra setup.">C) So it cannot be edited</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">A) Easy to run, read &amp; edit!</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Quick Quiz • Press Q anytime to check answers</span>
+        <span>Session 13 • Slide 8 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 9: Demo & Optional Spark -->
+    <section class="slide" aria-label="Demo and Optional Spark">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">🎉 Recap &amp; Bonus Spark</span>
+        </div>
+      </header>
+
+      <div class="slide-body split-mascot is-solo">
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <h2 class="slide-title">Win Celebrated! What's Next? 🚀</h2>
+
+          <div class="card is-mint">
+            <div class="card-title"><span class="icon-badge">🎮</span> Demo Check</div>
+            <p style="font-size:0.96rem; font-weight:600;">Play your arcade game for 60 seconds, then point to one line in <code>&lt;style&gt;</code> and one line in <code>&lt;script&gt;</code> that you understand!</p>
+          </div>
+
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">⚡</span> Bonus Spark Challenge (Zero Pressure!)</div>
+            <p style="font-size:0.95rem; font-weight:600;">Open your HTML file and change <strong>one color hex code</strong> inside <code>&lt;style&gt;</code> by hand before next week.</p>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+            <span class="glow-pill is-purple" style="font-size:0.92rem;"><strong>Next Up (Session 14):</strong> Vibe Debugging &amp; Remixing Levels + Sound! 🔊</span>
+            <a class="hub-back-btn is-hero" href="../../index.html">← Back to Course Hub • <span lang="ar" dir="rtl">العودة للخريطة</span></a>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_13_intro_vibe_coding">
+              <div class="student-checklist-head">
+                <span>✅ Session 13 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="four_rules"><span>Write a clear 4-part prompt (Goal, Style, Rules, Tech)</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="ai_prototype"><span>Generate &amp; test a single-file game in Gemini Canvas</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="read_code"><span>Find where score or color lives inside the AI code</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Tech Hero Academy • Session 13 Complete!</span>
+        <span>Session 13 • Slide 9 / 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Keyboard Shortcuts Dialog -->
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-labelledby="shortcuts-title">
+    <div class="clip-dialog-head">
+      <strong id="shortcuts-title">Keyboard Shortcuts • <span lang="ar" dir="rtl">اختصارات لوحة المفاتيح</span></strong>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close (Esc)" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next Slide</span><span><kbd>→</kbd> / <kbd>N</kbd> / <kbd>PgDn</kbd></span></div>
+      <div class="shortcut-row"><span>Previous Slide</span><span><kbd>←</kbd> / <kbd>P</kbd> / <kbd>PgUp</kbd></span></div>
+      <div class="shortcut-row"><span>First / Last Slide</span><span><kbd>Home</kbd> / <kbd>End</kbd></span></div>
+      <div class="shortcut-row"><span>Replay Animation</span><span><kbd>R</kbd></span></div>
+      <div class="shortcut-row"><span>All Slides Overview</span><span><kbd>G</kbd></span></div>
+      <div class="shortcut-row"><span>Fullscreen</span><span><kbd>F</kbd></span></div>
+      <div class="shortcut-row"><span>Close / Help</span><span><kbd>Esc</kbd> / <kbd>?</kbd></span></div>
+    </div>
+  </dialog>
+
+  <nav class="deck-controls" role="toolbar" aria-label="Presentation controls">
+    <div class="ctrl-group" role="group" aria-label="Slide navigation">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous slide (←)" title="Previous slide (←)" data-tip="Previous (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter">1 / 9</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next slide (→)" title="Next slide (→)" data-tip="Next (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <span class="ctrl-sep" role="separator" aria-orientation="vertical"></span>
+
+    <div class="ctrl-group" role="group" aria-label="Slide tools">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay slide animation (R)" title="Replay slide animation (R)" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All slides overview (G)" title="All slides overview (G)" data-tip="Overview (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Fullscreen (F)" title="Fullscreen (F)" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.6 2.6 0 0 1 4.9.8c0 1.6-2.5 2-2.5 3.4"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    (() => {
+      // Slide 2: Warm-Up Reveal
+      const revBtn = document.getElementById('s13-reveal-btn');
+      const revBox = document.getElementById('s13-reveal-box');
+      revBtn?.addEventListener('click', () => {
+        const open = revBox.classList.toggle('is-open');
+        revBtn.textContent = open ? '🙈 Hide Answers' : '✨ Reveal Answers • اكشف الإجابة';
+      });
+
+      // Slide 4: Blueprint Prompt Explorer
+      const bpState = {
+        what: 'a Space Asteroid Dodge arcade game',
+        look: 'dark neon space colors with glowing cyan and orange highlights',
+        rules: 'arrow keys to move, 3 lives, +10 score every second, and a Restart button'
+      };
+      const bpPreview = document.getElementById('bp-preview');
+      const bpCopyBtn = document.getElementById('bp-copy-btn');
+      const bpCopyMsg = document.getElementById('bp-copy-msg');
+
+      function renderBlueprint() {
+        if (!bpPreview) return;
+        bpPreview.innerHTML =
+          `<span class="blueprint-tag" style="background:#00B4C6; color:#010C2A;">WHAT</span> Build <strong>${bpState.what}</strong>.<br>` +
+          `<span class="blueprint-tag" style="background:#7C3AED; color:#FFFFFF;">LOOK</span> Use <strong>${bpState.look}</strong>.<br>` +
+          `<span class="blueprint-tag" style="background:#FC8700; color:#010C2A;">RULES</span> Controls &amp; rules: <strong>${bpState.rules}</strong>.<br>` +
+          `<span class="blueprint-tag" style="background:#10B981; color:#010C2A;">LEVEL</span> Put everything in <strong>one simple HTML file with short beginner-friendly comments</strong>.`;
+      }
+      renderBlueprint();
+
+      document.querySelectorAll('[data-bp-group]').forEach((group) => {
+        const key = group.dataset.bpGroup;
+        group.querySelectorAll('.choice-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            group.querySelectorAll('.choice-chip').forEach((c) => c.classList.remove('is-selected'));
+            chip.classList.add('is-selected');
+            bpState[key] = chip.dataset.val;
+            renderBlueprint();
+            if (bpCopyMsg) bpCopyMsg.textContent = '';
+          });
+        });
+      });
+
+      bpCopyBtn?.addEventListener('click', () => {
+        const text = `Build ${bpState.what}. Use ${bpState.look}. Controls & rules: ${bpState.rules}. Put everything in one simple HTML file with short beginner-friendly comments.`;
+        navigator.clipboard?.writeText(text).catch(() => {});
+        if (bpCopyMsg) bpCopyMsg.innerHTML = 'Copied! <span lang="ar" dir="rtl">ممتاز يا علي!</span> ✅';
+      });
+
+      // Slide 5: Code Map Spotter
+      const zoneData = {
+        css: {
+          title: '<span class="icon-badge">🎨</span> &lt;style&gt; — The CSS Zone',
+          desc: 'Everything inside <code>&lt;style&gt; ... &lt;/style&gt;</code> controls colors, fonts, borders, and dark/light backgrounds!',
+          tip: '<strong>Ali\'s Director Tip:</strong> Want to change the background or border glow? Jump straight to <code>&lt;style&gt;</code> — you already learned this in Module 2! <span lang="ar" dir="rtl">ممتاز!</span>'
+        },
+        html: {
+          title: '<span class="icon-badge">🦴</span> &lt;body&gt; — The HTML Skeleton',
+          desc: 'Everything inside <code>&lt;body&gt; ... &lt;/body&gt;</code> builds the visible title, score text, buttons, and game <code>&lt;canvas&gt;</code>!',
+          tip: '<strong>Ali\'s Director Tip:</strong> Want to rename the game title or move the Restart button? Look right inside <code>&lt;body&gt;</code>! <span lang="ar" dir="rtl">فكر وجرب!</span>'
+        },
+        js: {
+          title: '<span class="icon-badge">⚡</span> &lt;script&gt; — The JS Brain',
+          desc: 'Everything inside <code>&lt;script&gt; ... &lt;/script&gt;</code> runs the game loop, arrow-key movement, lives, and score math!',
+          tip: '<strong>Ali\'s Director Tip:</strong> Just like Python variables and loops, changing <code>speed = 4</code> to <code>speed = 8</code> doubles the speed! <span lang="ar" dir="rtl">عاش يا بطل!</span>'
+        }
+      };
+      const zTitle = document.getElementById('zone-title');
+      const zDesc = document.getElementById('zone-desc');
+      const zTip = document.getElementById('zone-tip');
+      document.querySelectorAll('.map-block[data-zone]').forEach((block) => {
+        const activate = () => {
+          document.querySelectorAll('.map-block[data-zone]').forEach((b) => b.classList.remove('is-active'));
+          block.classList.add('is-active');
+          const info = zoneData[block.dataset.zone];
+          if (info && zTitle && zDesc && zTip) {
+            zTitle.innerHTML = info.title;
+            zDesc.innerHTML = info.desc;
+            zTip.innerHTML = info.tip;
+          }
+        };
+        block.addEventListener('click', activate);
+        block.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+
+      // Slide 6: Build Step Checklist
+      const stepCards = document.querySelectorAll('[data-step-toggle]');
+      const buildCount = document.getElementById('s13-build-count');
+      stepCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('is-done');
+          const done = document.querySelectorAll('[data-step-toggle].is-done').length;
+          if (buildCount) buildCount.textContent = `${done} / ${stepCards.length} Done`;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

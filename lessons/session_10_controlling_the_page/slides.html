@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 10: Controlling the Page (DOM) | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    body {
+      font-family: var(--th-font-en);
+    }
+    [lang="ar"] {
+      font-family: var(--th-font-ar);
+    }
+    .slide-header > :not(.brand-chip) {
+      direction: ltr;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .back-hub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--th-surface);
+      color: var(--th-cobalt-text);
+      border: 2px solid var(--th-cobalt);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 15px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .back-hub-btn:hover {
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .ar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--th-surface-orange);
+      color: var(--th-orange-text);
+      border: 2px solid var(--th-amber);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .ar-inline {
+      color: var(--th-orange-text);
+      font-weight: 800;
+    }
+    .code-box {
+      background: #010C2A;
+      color: #E2E8F0;
+      border: 2px solid #1E3A5F;
+      border-radius: 16px;
+      padding: 12px 15px;
+      font-family: var(--th-font-mono);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+    }
+    .tok-kw { color: #0EDBEF; font-weight: 700; }
+    .tok-fn { color: #FFB703; font-weight: 700; }
+    .tok-str { color: #6EE7B7; }
+    .tok-num { color: #F472B6; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--th-cobalt) 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--th-radius-pill);
+      padding: 9px 17px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(29, 104, 212, 0.22);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .action-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .action-btn.is-orange {
+      background: linear-gradient(135deg, var(--th-orange) 0%, var(--th-amber) 100%);
+      color: #010C2A;
+    }
+    .action-btn.is-mint {
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      color: #FFFFFF;
+    }
+    .action-btn.is-dark {
+      background: #010C2A;
+      color: #0EDBEF;
+      border: 2px solid #0EDBEF;
+    }
+    .reveal-box {
+      display: none;
+      margin-top: 8px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--th-surface-mint);
+      border: 2px solid var(--th-mint);
+      color: var(--th-mint-text);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .reveal-box.is-shown {
+      display: block;
+      animation: th-pop-in 0.35s ease both;
+    }
+    .pet-stage {
+      border-radius: 22px;
+      border: 3px solid var(--th-cobalt);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      background: #FFFFFF;
+      color: #010C2A;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      box-shadow: var(--th-shadow-soft);
+    }
+    .pet-avatar-img {
+      width: 106px;
+      height: 106px;
+      border-radius: 20px;
+      border: 2px solid rgba(14, 219, 239, 0.7);
+      background: #E6F5FF;
+      object-fit: contain;
+    }
+    .mini-console {
+      background: #0B132B;
+      color: #6EE7B7;
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: var(--th-font-mono);
+      font-size: 0.8rem;
+      width: 100%;
+      text-align: left;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .cheat-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--th-canvas);
+      border: 1.5px solid var(--th-border);
+      font-size: 0.88rem;
+    }
+    .mascot-hero-img {
+      max-block-size: 270px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 26px rgba(29, 104, 212, 0.2));
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <main class="deck-stage" aria-label="Session 10 Slides">
+
+    <!-- SLIDE 1: HERO TITLE -->
+    <section class="slide is-active" aria-label="Title Slide">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">Module 3 • Session 10</span>
+          <a href="../../index.html" class="back-hub-btn">🏠 Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-hero is-solo">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <span class="ar-badge"><span lang="ar" dir="rtl">أهلاً يا علي!</span> • <span lang="ar" dir="rtl">يلا نبدأ!</span> 🚀</span>
+              <span class="lesson-pill is-orange">The DOM Wizard 🪄</span>
+            </div>
+            <h1 class="slide-title-hero">Controlling the Page</h1>
+            <p class="slide-subtitle">Today JavaScript stops using popups and starts <strong>changing your actual webpage</strong> — text, images, and Light/Dark mode! 🌗🐾</p>
+            <div class="pills-row" style="justify-content:flex-start;">
+              <span class="glow-pill">🎯 getElementById()</span>
+              <span class="glow-pill is-sky">✏️ .innerHTML &amp; .src</span>
+              <span class="glow-pill is-orange">🎨 .style</span>
+            </div>
+            <div class="speech-bubble" style="padding:12px 18px; font-size:1rem;">
+              <strong>Superpower:</strong> Give any HTML tag an <span class="code-term">id="..."</span> and JavaScript can grab and transform it!
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Ali's Web &amp; AI Coding • Module 3: JavaScript</span>
+        <span>Press <strong>→</strong> or click Next to begin!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: WARM-UP & BUG HUNT -->
+    <section class="slide" aria-label="Warm-Up and Bug Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">⏱️ Warm-Up &amp; Bug Hunt</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> 🔍</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Fix This Broken Magic 8-Ball Button! 🐞</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">⚡</span> Session 09 Flashback</div>
+            <p style="font-size:0.96rem;">Ali clicks the button, but nothing happens! Can you spot the <strong>2 JavaScript bugs</strong>?</p>
+            <pre class="code-box">&lt;button <span class="tok-kw">onclick</span>=<span class="tok-str">"roll"</span>&gt;Roll Luck&lt;/button&gt;
+
+&lt;script&gt;
+  <span class="tok-kw">def</span> <span class="tok-fn">roll</span>() {
+    <span class="tok-fn">alert</span>(<span class="tok-str">"Lucky Star! ⭐"</span>);
+  }
+&lt;/script&gt;</pre>
+            <button type="button" class="action-btn is-orange" onclick="document.getElementById('bug10-reveal').classList.toggle('is-shown')">🔍 Reveal Bug Fixes</button>
+          </div>
+
+          <div class="card is-teal">
+            <div class="card-title"><span class="icon-badge">🕵️</span> Clues for Detective Ali</div>
+            <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:10px; font-size:0.96rem;">
+              <li>Look at <span class="code-term">onclick="roll"</span> — how do we <strong>call</strong> a function in Python and JS?</li>
+              <li>Look at <span class="code-term">def roll()</span> — did Python sneak into our <span class="code-term">&lt;script&gt;</span> tag?! 😄</li>
+            </ul>
+            <div id="bug10-reveal" class="reveal-box">
+              ✅ <span lang="ar" dir="rtl">ممتاز!</span> Fix 1: <span class="code-term">onclick="roll()"</span> (needs parentheses!) • Fix 2: <span class="code-term">function roll()</span> (not <span class="code-term">def</span>!).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 10 • Warm-Up</span>
+        <span>Python uses def; JavaScript uses function!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: MINI-LESSON PART 1 (DOM & GETELEMENTBYID) -->
+    <section class="slide" aria-label="Meet the DOM">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">📘 Core Concept</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">تحكم في الصفحة!</span> 🪄</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Grab Any Tag with <span class="code-term">document.getElementById()</span> 🎯</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🏷️</span> Step 1: Name It in HTML</div>
+            <pre class="code-box">&lt;h1 <span class="tok-kw">id</span>=<span class="tok-str">"title"</span>&gt;My Robo-Pet&lt;/h1&gt;
+&lt;img <span class="tok-kw">id</span>=<span class="tok-str">"pet-pic"</span> <span class="tok-kw">src</span>=<span class="tok-str">"happy.png"</span>&gt;
+&lt;div <span class="tok-kw">id</span>=<span class="tok-str">"room"</span>&gt;Pet Room&lt;/div&gt;</pre>
+            <p style="font-size:0.94rem;">Think of <span class="code-term">id</span> like a unique nametag on a box. No two tags should share the same <span class="code-term">id</span>!</p>
+          </div>
+
+          <div class="card is-orange">
+            <div class="card-title"><span class="icon-badge">🪄</span> Step 2: Change It in JS</div>
+            <pre class="code-box"><span class="tok-cmt">// 1. Change text inside the tag</span>
+document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"title"</span>).innerHTML = <span class="tok-str">"Happy Pet! 😄"</span>;
+
+<span class="tok-cmt">// 2. Swap the picture!</span>
+document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"pet-pic"</span>).src = <span class="tok-str">"super.png"</span>;
+
+<span class="tok-cmt">// 3. Change CSS styles live!</span>
+document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"room"</span>).style.backgroundColor = <span class="tok-str">"#010C2A"</span>;
+document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"room"</span>).style.color = <span class="tok-str">"#0EDBEF"</span>;</pre>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 10 • The DOM (Document Object Model)</span>
+        <span>Watch the capital letters: getElementById and innerHTML!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: MINI-LESSON PART 2 (LIVE LIGHT/DARK + PET MOOD DEMO) -->
+    <section class="slide" aria-label="Interactive Pet Mood and Theme Demo">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-purple">🎮 Mini-Lesson Part 2: Live Controller</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> 🐾</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Test Light/Dark Mode &amp; Pet Moods Live! ⚡</h2>
+        <div class="grid-2">
+          <div id="demo-pet-stage" class="pet-stage">
+            <img id="demo-pet-img" class="pet-avatar-img" alt="Robo Pet Avatar" src="">
+            <h3 id="demo-pet-title" style="font-size:1.3rem;">Sparky is Happy! 😄</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button type="button" class="action-btn is-mint" onclick="setPetMood('happy')">😄 Happy</button>
+              <button type="button" class="action-btn" onclick="setPetMood('sleepy')">😴 Sleepy</button>
+              <button type="button" class="action-btn is-orange" onclick="setPetMood('turbo')">🚀 Turbo</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button type="button" class="action-btn is-orange" onclick="setRoomTheme('light')">☀️ Light Mode</button>
+              <button type="button" class="action-btn is-dark" onclick="setRoomTheme('dark')">🌙 Dark Mode</button>
+            </div>
+          </div>
+
+          <div class="card is-teal">
+            <div class="card-title"><span class="icon-badge">📺</span> Live JavaScript Spy</div>
+            <p style="font-size:0.94rem;">Every button you click runs real <span class="code-term">getElementById()</span> commands right here! Watch what runs:</p>
+            <div id="demo-console-10" class="mini-console">&gt; Click a Mood or Theme button to inspect the JS!</div>
+            <div class="speech-bubble" style="padding:10px 14px; font-size:0.92rem;">
+              💡 Notice in JS: CSS <span class="code-term">background-color</span> becomes camelCase <span class="code-term">backgroundColor</span>! <span lang="ar" dir="rtl" class="ar-inline">ممتاز!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 10 • Interactive DOM Demo</span>
+        <span>One function can update .innerHTML, .src, and .style together!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: PREDICT BEFORE YOU RUN -->
+    <section class="slide" aria-label="Predict Before You Run">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">🔮 Predict Before You Run!</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> 🧠</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">What Happens to <span class="code-term">#banner</span> When This Runs? 👀</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">📝</span> Read the JS Lines</div>
+            <pre class="code-box"><span class="tok-kw">let</span> card = document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"banner"</span>);
+card.innerHTML = <span class="tok-str">"🌙 Night Mode ON!"</span>;
+card.style.backgroundColor = <span class="tok-str">"#010C2A"</span>;
+card.style.color = <span class="tok-str">"#FFB703"</span>;</pre>
+            <button type="button" class="action-btn is-mint" onclick="previewBannerResult()">▶ Run &amp; Transform Box</button>
+          </div>
+
+          <div class="card is-purple">
+            <div class="card-title"><span class="icon-badge">🎨</span> Preview Box</div>
+            <div id="predict10-banner" style="padding:22px; border-radius:16px; border:2px solid var(--th-border); background:#FFFFFF; color:#010C2A; font-weight:800; font-size:1.15rem; text-align:center; transition:all 0.25s ease;">
+              ☀️ Day Mode Ready
+            </div>
+            <div id="predict10-reveal" class="reveal-box">
+              ✅ <span lang="ar" dir="rtl">عاش يا بطل!</span> Saving <span class="code-term">let card = document.getElementById("banner");</span> in a variable makes your code super short and clean!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 10 • Pro Tip</span>
+        <span>Store an element in a let variable so you don't repeat getElementById!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">🛠️ Hands-On Build</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">يلا نبني!</span> 💻</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Mini-Project: Light/Dark Switch + Pet Mood Changer 🐾</h2>
+        <div class="grid-2">
+          <div class="card" style="gap:9px;">
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">1</span>
+              <div><strong>HTML Card:</strong> Add <span class="code-term">&lt;div id="page"&gt;</span>, <span class="code-term">&lt;h1 id="status"&gt;</span>, <span class="code-term">&lt;img id="pet"&gt;</span>, and 4–5 buttons!</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">2</span>
+              <div><strong>Theme Switch:</strong> Write <span class="code-term">goDark()</span> &amp; <span class="code-term">goLight()</span> using <span class="code-term">.style.backgroundColor</span> and <span class="code-term">.style.color</span>.</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">3</span>
+              <div><strong>Mood Functions:</strong> Write <span class="code-term">makeHappy()</span> and <span class="code-term">makeSleepy()</span> to update both <span class="code-term">.innerHTML</span> and <span class="code-term">.src</span>.</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">4</span>
+              <div><strong>Ali's Choice:</strong> Pick your pet — <em>Robo-Dog</em> 🤖, <em>Space Cat</em> 🚀, or <em>Pixel Dragon</em> 🐉!</div>
+            </div>
+          </div>
+
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">⚡</span> Starter Code</div>
+            <pre class="code-box">&lt;h2 <span class="tok-kw">id</span>=<span class="tok-str">"mood"</span>&gt;Pet is chilling 😎&lt;/h2&gt;
+&lt;button <span class="tok-kw">onclick</span>=<span class="tok-str">"goDark()"</span>&gt;🌙 Dark&lt;/button&gt;
+&lt;button <span class="tok-kw">onclick</span>=<span class="tok-str">"party()"</span>&gt;🎉 Party&lt;/button&gt;
+
+&lt;script&gt;
+  <span class="tok-kw">function</span> <span class="tok-fn">goDark</span>() {
+    document.body.style.backgroundColor = <span class="tok-str">"#010C2A"</span>;
+    document.body.style.color = <span class="tok-str">"#FFFFFF"</span>;
+  }
+  <span class="tok-kw">function</span> <span class="tok-fn">party</span>() {
+    document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"mood"</span>).innerHTML = <span class="tok-str">"Party Time! 🥳"</span>;
+  }
+&lt;/script&gt;</pre>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 10 • Hands-On Build</span>
+        <span>Tip: Add CSS transition: 0.3s so Dark Mode fades smoothly!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: JAVASCRIPT CHEAT SHEET -->
+    <section class="slide" aria-label="DOM Cheat Sheet">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">📋 Cheat Sheet</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">مرجع سريع</span> 🪄</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">DOM Superpowers Cheat Sheet ⚡</h2>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="cheat-row" style="background:var(--th-surface-sky); font-weight:800;">
+            <span>JavaScript Command</span>
+            <span>What It Does on the Page</span>
+          </div>
+          <div class="cheat-row">
+            <span><span class="code-term">document.getElementById("x")</span></span>
+            <span>Finds the HTML tag with <span class="code-term">id="x"</span></span>
+          </div>
+          <div class="cheat-row">
+            <span><span class="code-term">el.innerHTML = "Hi!"</span></span>
+            <span>Changes the text (or HTML) inside <span class="code-term">el</span></span>
+          </div>
+          <div class="cheat-row">
+            <span><span class="code-term">img.src = "dog.png"</span></span>
+            <span>Swaps the picture to a new file</span>
+          </div>
+          <div class="cheat-row">
+            <span><span class="code-term">el.style.backgroundColor = "#010C2A"</span></span>
+            <span>Changes the background color</span>
+          </div>
+          <div class="cheat-row">
+            <span><span class="code-term">el.style.color = "#0EDBEF"</span></span>
+            <span>Changes the text color</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 10 • Quick Reference</span>
+        <span>Rule: CSS dashes (-) become camelCase in JS (.style.fontSize)!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: INTERACTIVE QUICK QUIZ -->
+    <section class="slide" aria-label="Interactive Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-purple">🏆 Quick Quiz</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">اختبر نفسك يا بطل!</span> 🎯</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">2 DOM Challenges for Ali! 🧠</h2>
+        <div class="grid-2">
+          <div class="quiz-card">
+            <p style="font-weight:800; font-size:1.02rem;">1. Which property changes the text inside <span class="code-term">&lt;h1 id="msg"&gt;</span>?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 .innerHTML updates the text inside the tag!">.innerHTML</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 .src is for image URLs.">.src</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 .href is for clickable links.">.href</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-card">
+            <p style="font-weight:800; font-size:1.02rem;">2. How do you spell <span class="code-term">background-color</span> in JavaScript <span class="code-term">.style</span>?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Dashes look like subtraction in JS!">.style.background-color</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 JavaScript uses camelCase: backgroundColor!">.style.backgroundColor</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Don't forget the capital C!">.style.backgroundcolor</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 10 • Quick Quiz</span>
+        <span>Click an option to test your DOM skills!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 9: DEMO & OPTIONAL SPARK -->
+    <section class="slide" aria-label="Demo and Optional Spark">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">🎉 Recap &amp; Bonus Spark</span>
+          <a href="../../index.html" class="back-hub-btn">🏠 Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-mascot is-solo">
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <h2 class="slide-title">You Control the Browser Now, Ali! 🪄</h2>
+            <div class="card is-mint">
+              <div class="card-title"><span class="icon-badge">✨</span> Bonus Spark Challenge</div>
+              <p style="font-size:0.98rem;">Add a <strong>"Feed Pet 🍕"</strong> button that changes your pet's message to <em>"Yum! Thank you!"</em> and changes its border to bright mint green!</p>
+            </div>
+            <div class="card is-sky">
+              <div class="card-title"><span class="icon-badge">➡️</span> Next Week: Session 11</div>
+              <p style="font-size:0.98rem;"><strong>Logic, Inputs &amp; Arrays:</strong> Read what players type into <span class="code-term">&lt;input&gt;</span> boxes, count scores, and build a Trivia Quiz or Guess the Number game!</p>
+            </div>
+            <div>
+              <a href="../../index.html" class="action-btn" style="text-decoration:none;">🏠 Back to Course Hub</a>
+            </div>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_10_controlling_the_page">
+              <div class="student-checklist-head">
+                <span>✅ Session 10 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="dom_grab"><span>Select an HTML tag with getElementById()</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="theme_pet"><span>Build Light/Dark mode + Pet Mood switcher</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="feed_spark"><span>Add a &#x27;Feed Pet&#x27; button with a mint border glow</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 10 Complete! • Tech Hero Academy</span>
+        <span>See you in Session 11! 🌟</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <nav class="deck-controls" aria-label="Slide controls">
+    <div class="ctrl-group">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous slide" data-tip="Previous (Left)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter" aria-live="polite">1 / 9</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next slide" data-tip="Next (Right)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <span class="ctrl-sep" aria-hidden="true"></span>
+    <div class="ctrl-group">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay slide animations" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All slides overview" data-tip="Overview (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle fullscreen" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Keyboard shortcuts" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-label="Keyboard shortcuts">
+    <div class="clip-dialog-head">
+      <h2 style="font-size:1.25rem;">⌨️ Keyboard Shortcuts</h2>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next / Previous Slide</span><span><kbd>→</kbd> <kbd>←</kbd></span></div>
+      <div class="shortcut-row"><span>Replay Animations</span><kbd>R</kbd></div>
+      <div class="shortcut-row"><span>All Slides Overview</span><kbd>G</kbd></div>
+      <div class="shortcut-row"><span>Fullscreen</span><kbd>F</kbd></div>
+      <div class="shortcut-row"><span>Close Dialog</span><kbd>Esc</kbd></div>
+    </div>
+  </dialog>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    function makePetSvg(emoji, bg) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="${bg}"/><text x="60" y="76" font-size="62" text-anchor="middle">${emoji}</text></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+    const petStates = {
+      happy: { title: "Sparky is Happy! 😄", img: makePetSvg("🐶", "#E7FBF3"), file: "happy_pet.png" },
+      sleepy: { title: "Sparky is Sleepy... 😴", img: makePetSvg("😴", "#E6F5FF"), file: "sleepy_pet.png" },
+      turbo: { title: "Sparky is TURBO! 🚀", img: makePetSvg("🤖", "#FFF4E3"), file: "turbo_pet.png" }
+    };
+    document.getElementById('demo-pet-img').src = petStates.happy.img;
+
+    function setPetMood(mood) {
+      const data = petStates[mood];
+      document.getElementById('demo-pet-title').innerHTML = data.title;
+      document.getElementById('demo-pet-img').src = data.img;
+      document.getElementById('demo-console-10').textContent =
+        `> petTitle.innerHTML = "${data.title}"; petImg.src = "${data.file}";`;
+    }
+    function setRoomTheme(mode) {
+      const stage = document.getElementById('demo-pet-stage');
+      if (mode === 'dark') {
+        stage.style.backgroundColor = '#010C2A';
+        stage.style.color = '#0EDBEF';
+        stage.style.borderColor = '#0EDBEF';
+        document.getElementById('demo-console-10').textContent =
+          '> stage.style.backgroundColor = "#010C2A"; stage.style.color = "#0EDBEF";';
+      } else {
+        stage.style.backgroundColor = '#FFFFFF';
+        stage.style.color = '#010C2A';
+        stage.style.borderColor = '#1D68D4';
+        document.getElementById('demo-console-10').textContent =
+          '> stage.style.backgroundColor = "#FFFFFF"; stage.style.color = "#010C2A";';
+      }
+    }
+    function previewBannerResult() {
+      const box = document.getElementById('predict10-banner');
+      box.innerHTML = '🌙 Night Mode ON!';
+      box.style.backgroundColor = '#010C2A';
+      box.style.color = '#FFB703';
+      box.style.borderColor = '#0EDBEF';
+      document.getElementById('predict10-reveal').classList.add('is-shown');
+    }
+  </script>
+</body>
+</html>

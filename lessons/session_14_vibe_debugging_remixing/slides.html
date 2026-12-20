@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 14: Vibe Debugging &amp; Remixing | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', var(--th-font-en);
+    }
+    h1, h2, h3, .slide-title, .slide-title-hero, .card-title {
+      font-family: 'Fredoka', var(--th-font-en);
+    }
+    [lang="ar"] {
+      font-family: var(--th-font-ar);
+      unicode-bidi: isolate;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      direction: ltr;
+    }
+    .hub-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--th-surface);
+      color: var(--th-cobalt-text);
+      border: 2px solid var(--th-cobalt);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .hub-back-btn:hover {
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .hub-back-btn.is-hero {
+      background: linear-gradient(135deg, #1D68D4 0%, #00B4C6 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      padding: 10px 20px;
+      font-size: 1rem;
+    }
+    .code-box {
+      background: #0B132B;
+      color: #E2E8F0;
+      border: 2px solid #1E2942;
+      border-radius: var(--th-radius-md);
+      padding: 12px 14px;
+      font-family: var(--th-font-mono);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      direction: ltr;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+    .code-kw { color: #38BDF8; font-weight: 700; }
+    .code-str { color: #FBBF24; }
+    .code-num { color: #34D399; font-weight: 700; }
+    .code-cmt { color: #94A3B8; font-style: italic; }
+    .code-err { color: #FB7185; text-decoration: wavy underline #FB7185; font-weight: 700; }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #FC8700 0%, #FFB703 100%);
+      color: #010C2A;
+      border: 2px solid #D97706;
+      border-radius: var(--th-radius-pill);
+      padding: 9px 18px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease;
+    }
+    .action-btn:hover { transform: translateY(-1px); }
+    .reveal-box {
+      display: none;
+      background: var(--th-surface-mint);
+      border: 2px solid var(--th-mint);
+      border-radius: var(--th-radius-md);
+      padding: 12px 16px;
+      color: var(--th-mint-text);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .reveal-box.is-open { display: block; }
+    .mini-arena {
+      border-radius: var(--th-radius-md);
+      border: 3px solid var(--th-cyan);
+      padding: 14px 16px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background-color 0.2s ease;
+    }
+    .arena-track {
+      position: relative;
+      height: 48px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding-inline: 12px;
+    }
+    .arena-ship {
+      font-size: 1.6rem;
+      transition: transform 0.25s ease;
+      display: inline-block;
+    }
+    .choice-chip {
+      background: var(--th-canvas);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--th-navy);
+      cursor: pointer;
+    }
+    .choice-chip.is-selected {
+      background: var(--th-cobalt);
+      border-color: var(--th-cobalt);
+      color: #FFFFFF;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 30px;
+      block-size: 30px;
+      border-radius: 50%;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-family: var(--th-font-mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .step-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 11px 14px;
+      cursor: pointer;
+    }
+    .step-check.is-done {
+      background: var(--th-surface-mint);
+      border-color: var(--th-mint);
+    }
+    .step-check.is-done .step-badge { background: var(--th-mint); }
+    .sort-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 9px 14px;
+    }
+    .sort-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .sort-btn {
+      border: 2px solid var(--th-border);
+      background: var(--th-canvas);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .sort-btn.is-right {
+      background: var(--th-surface-mint);
+      border-color: var(--th-mint);
+      color: var(--th-mint-text);
+    }
+    .sort-btn.is-wrong {
+      background: #FFF1F2;
+      border-color: var(--th-rose);
+      color: var(--th-rose-text);
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <main class="deck-stage" aria-label="Session 14: Vibe Debugging and Remixing">
+
+    <!-- SLIDE 1: Hero Title -->
+    <section class="slide is-active" aria-label="Session 14 Hero">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <a class="hub-back-btn" href="../../index.html">← Back to Hub • <span lang="ar" dir="rtl">العودة للخريطة</span></a>
+          <span class="lesson-pill is-purple">Module 4 • Session 14 of 16</span>
+        </div>
+      </header>
+
+      <div class="slide-body split-hero is-solo">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="pills-row anim-pop" style="justify-content:flex-start; --d:0ms;">
+            <span class="glow-pill is-orange"><span lang="ar" dir="rtl">أهلاً يا علي!</span> 👋</span>
+            <span class="glow-pill is-teal"><span lang="ar" dir="rtl">يلا نبدأ!</span> 🛠️</span>
+          </div>
+          <h1 class="slide-title-hero anim-pop" style="--d:80ms;">
+            Vibe <span class="highlight-amber">Debugging &amp; Remixing</span>
+          </h1>
+          <p class="slide-subtitle anim-pop" style="--d:140ms;">
+            Upgrade your arcade game like a pro! Fix broken code with AI, change one feature at a time, and master the 5-Second Manual Fix rule.
+          </p>
+          <div class="pills-row anim-pop" style="justify-content:flex-start; --d:210ms;">
+            <span class="glow-pill is-sky">1️⃣ One Change at a Time</span>
+            <span class="glow-pill is-orange">⚡ 5-Second Manual Fix</span>
+            <span class="glow-pill is-mint">🔊 Levels &amp; Sound Remix</span>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="slide-footer">
+        <span>Tech Hero Academy • Ali's Web &amp; Vibe Coding Course</span>
+        <span>Session 14 • Slide 1 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: Warm-Up & Bug Hunt -->
+    <section class="slide" aria-label="Warm-Up and Bug Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">⏱️ Warm-Up &amp; Bug Hunt</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Why Is My Score Showing "01010"?! 🐛</h2>
+          <span class="glow-pill" style="padding:5px 14px; font-size:0.9rem;"><span lang="ar" dir="rtl">فكر وجرب يا علي!</span> 🤔</span>
+        </div>
+
+        <div class="grid-2" style="gap:18px;">
+          <div class="card is-orange">
+            <div class="card-title"><span class="icon-badge">💥</span> The Broken Remix Code</div>
+            <p style="font-size:0.95rem; font-weight:600;">Ali asked AI to add +10 points when collecting a star, and got this:</p>
+            <div class="code-box"><span class="code-kw">let</span> score = <span class="code-err">"0"</span>;
+
+<span class="code-kw">function</span> collectStar() {
+  score = score + 10;
+  console.log(score);
+}
+collectStar(); <span class="code-cmt">// Prints "010"</span>
+collectStar(); <span class="code-cmt">// Prints "01010" !!</span></div>
+          </div>
+
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🧠</span> Use Your Python + JS Brain!</div>
+            <p style="font-size:0.96rem; font-weight:600; line-height:1.55;">
+              Remember Python data types from your first course?
+            </p>
+            <ul style="margin:0; padding-inline-start:20px; font-weight:600; font-size:0.95rem; display:flex; flex-direction:column; gap:8px;">
+              <li>What type is <code>"0"</code> with quotes around it?</li>
+              <li>What happens in JS when you use <code>+</code> on a <strong>string</strong> and a number?</li>
+              <li>How fast can YOU fix this without asking AI?</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:14px;">
+          <button id="s14-reveal-btn" class="action-btn" type="button">✨ Reveal Bug Fix • <span lang="ar" dir="rtl">اكشف الحل</span></button>
+          <div id="s14-reveal-box" class="reveal-box" style="flex:1;" aria-live="polite">
+            <span lang="ar" dir="rtl">ممتاز يا علي!</span> 🌟 <code>"0"</code> is a <strong>String</strong> (text), so <code>"0" + 10</code> glues text into <code>"010"</code>! Remove the quotes → <code>let score = 0;</code> — a 5-Second Manual Fix!
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Warm-Up • Spotting data types saves hours of guessing</span>
+        <span>Session 14 • Slide 2 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: Mini-Lesson Part 1 — Two Remix Superpowers -->
+    <section class="slide" aria-label="One Change at a Time and 5-Second Manual Fix">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill">📘 Core Concept</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:16px;">
+        <h2 class="slide-title">Two Remix Superpowers for Vibe Coders ⚡</h2>
+
+        <div class="grid-2" style="gap:18px;">
+          <div class="card is-teal anim-pop" style="--d:40ms;">
+            <div class="card-title"><span class="icon-badge">1️⃣</span> Rule #2: One Change at a Time</div>
+            <p style="font-size:0.96rem; font-weight:600;">Never ask AI for 5 upgrades in one huge prompt! If something breaks, you won't know which change caused it.</p>
+            <div class="code-box"><span class="code-cmt">// Prompt 1:</span> "Add Level 1, 2, 3 speed-ups." → <strong>TEST!</strong>
+<span class="code-cmt">// Prompt 2:</span> "Add retro coin beep sound." → <strong>TEST!</strong></div>
+            <span class="glow-pill" style="padding:5px 12px; font-size:0.86rem; align-self:flex-start;">Small step → Test → Next step! ✅</span>
+          </div>
+
+          <div class="card is-orange anim-pop" style="--d:120ms;">
+            <div class="card-title"><span class="icon-badge">⏱️</span> Rule #3: The 5-Second Manual Fix</div>
+            <p style="font-size:0.96rem; font-weight:600;">For tiny tweaks — titles, colors, speed numbers, or lives — find the line and edit it yourself in 5 seconds!</p>
+            <div class="code-box"><span class="code-kw">let</span> shipSpeed = <span class="code-num">6</span>; <span class="code-cmt">// Changed 4 → 6 by hand!</span>
+<span class="code-kw">let</span> lives = <span class="code-num">5</span>;     <span class="code-cmt">// Changed 3 → 5 by hand!</span></div>
+            <span class="glow-pill is-orange" style="padding:5px 12px; font-size:0.86rem; align-self:flex-start;"><span lang="ar" dir="rtl">أسرع من الذكاء الاصطناعي!</span> ⚡</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Lesson Part 1 • Rules #2 &amp; #3 from Ali's Vibe Coding Rules</span>
+        <span>Session 14 • Slide 3 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: Mini-Lesson Part 2 — Interactive 5-Second Manual Fix Lab -->
+    <section class="slide" aria-label="Interactive 5-Second Manual Fix Lab">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">🧪 Mini-Lesson Part 2: Live 5-Sec Lab</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Try the 5-Second Manual Fix Live! ⚡</h2>
+          <span class="glow-pill is-mint" style="padding:5px 14px; font-size:0.9rem;"><span lang="ar" dir="rtl">جرب تغير الأرقام بنفسك!</span></span>
+        </div>
+
+        <div class="grid-2" style="gap:16px; align-items:stretch;">
+          <div class="card is-sky" style="gap:10px; padding:14px 16px;">
+            <div>
+              <label for="lab-speed" style="font-weight:800; font-size:0.9rem;">🚀 Ship Speed: <span id="lab-speed-val">4</span></label>
+              <input id="lab-speed" type="range" min="1" max="10" value="4" style="inline-size:100%; accent-color:var(--th-cobalt);">
+            </div>
+            <div>
+              <strong style="font-size:0.9rem;">🎨 Arena Background Color:</strong>
+              <div class="chip-row" style="margin-top:5px;">
+                <button type="button" class="choice-chip is-selected" data-lab-bg="#0B132B">🌌 Deep Space</button>
+                <button type="button" class="choice-chip" data-lab-bg="#1E1B4B">🟣 Cyber Violet</button>
+                <button type="button" class="choice-chip" data-lab-bg="#064E3B">🟢 Matrix Green</button>
+              </div>
+            </div>
+            <div>
+              <strong style="font-size:0.9rem;">❤️ Starting Lives:</strong>
+              <div class="chip-row" style="margin-top:5px;">
+                <button type="button" class="choice-chip is-selected" data-lab-lives="3">3 Lives</button>
+                <button type="button" class="choice-chip" data-lab-lives="5">5 Lives</button>
+                <button type="button" class="choice-chip" data-lab-lives="1">1 Hardcore!</button>
+              </div>
+            </div>
+            <div id="lab-code" class="code-box" style="font-size:0.82rem; padding:10px 12px;"></div>
+          </div>
+
+          <div id="lab-arena" class="mini-arena" style="background:#0B132B; justify-content:space-between;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-family:var(--th-font-en); font-size:1.15rem; color:#0EDBEF;">Ali's Space Dodge</strong>
+              <span id="lab-hearts" style="font-size:1.05rem;">❤️❤️❤️</span>
+            </div>
+            <div class="arena-track">
+              <span id="lab-ship" class="arena-ship">🚀</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <button id="lab-test-btn" class="action-btn" type="button" style="padding:7px 14px; font-size:0.86rem;">▶️ Test Ship Boost!</button>
+              <span id="lab-status" style="font-size:0.88rem; font-weight:700; color:#FDE68A;">Speed = 4 • Ready!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>5-Second Lab • Changing values directly beats re-prompting AI!</span>
+        <span>Session 14 • Slide 4 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: Asking AI to Explain & Debug -->
+    <section class="slide" aria-label="How to Debug with AI">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill">🩺 AI Debug Recipe</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <h2 class="slide-title">When Code Breaks: Ask AI to Explain! 🔍</h2>
+
+        <div class="grid-3" style="gap:16px;">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">1️⃣</span> Copy the Problem</div>
+            <p style="font-size:0.93rem; font-weight:600;">Copy the broken function (or Console red error message from DevTools) instead of saying "it doesn't work".</p>
+          </div>
+          <div class="card is-purple">
+            <div class="card-title"><span class="icon-badge">2️⃣</span> Ask "Why?" First</div>
+            <p style="font-size:0.93rem; font-weight:600;">Ask AI to explain what went wrong in simple kid-friendly words so YOU learn the bug!</p>
+          </div>
+          <div class="card is-mint">
+            <div class="card-title"><span class="icon-badge">3️⃣</span> Patch &amp; Test</div>
+            <p style="font-size:0.93rem; font-weight:600;">Update only that section, run it in Live Preview, and verify the fix works!</p>
+          </div>
+        </div>
+
+        <div class="code-box"><span class="code-cmt">// Copy-ready Debug Prompt for Ali:</span>
+<span class="code-str">"My Level 2 code froze when score reached 100. Here is my updateLevel() function: [paste 10 lines].
+1) Explain in 2 simple sentences why it broke.
+2) Give me ONLY the fixed updateLevel() function with short comments."</span></div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>AI Debugging • Always understand the fix before pasting it!</span>
+        <span>Session 14 • Slide 5 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">🛠️ Hands-On Build</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Remix Your Game: Levels + Sound Effects! 🔊</h2>
+          <span class="glow-pill is-mint" style="padding:5px 14px; font-size:0.9rem;"><span lang="ar" dir="rtl">خطوة بخطوة يا بطل!</span></span>
+        </div>
+
+        <div class="grid-2" style="gap:14px;">
+          <div class="step-check" data-step14>
+            <span class="step-badge">1</span>
+            <div>
+              <strong>One-Change Prompt #1: Add Levels</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">Ask AI: <em>"Keep everything else the same. Add Level 1, Level 2 (at 100 pts), and Level 3 (at 200 pts) that increase speed and show a Level badge."</em> → <strong>TEST!</strong></p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step14>
+            <span class="step-badge">2</span>
+            <div>
+              <strong>One-Change Prompt #2: Add Sound FX</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">Ask AI: <em>"Add simple Web Audio API retro beep sounds for scoring and losing a life (no external audio files needed) plus a Mute button."</em> → <strong>TEST!</strong></p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step14>
+            <span class="step-badge">3</span>
+            <div>
+              <strong>Debug Any Glitch Together</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">If sound doesn't play or Level 2 skips, ask AI to explain the bug in 2 sentences and fix only that function.</p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step14>
+            <span class="step-badge">4</span>
+            <div>
+              <strong>5-Second Manual Polish</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">Find the Level 2 score threshold (e.g., <code>100</code> → <code>50</code>) and background color in your file and tune them by hand!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-bubble" style="padding:10px 16px; font-size:0.94rem; display:flex; align-items:center; justify-content:space-between;">
+          <span>🎯 Click each step as you complete it!</span>
+          <span id="s14-build-count" class="lesson-pill" style="font-size:0.85rem;">0 / 4 Done</span>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Hands-On Build • Remixing without breaking what already works</span>
+        <span>Session 14 • Slide 6 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: Interactive Sorter — Manual Fix vs AI Prompt -->
+    <section class="slide" aria-label="5-Second Manual Fix vs AI Prompt Sorter">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">🎮 Decision Challenge</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:11px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">5-Sec Manual Fix ⚡ or AI Prompt 🤖?</h2>
+          <span id="sort-score" class="glow-pill is-orange" style="padding:5px 14px; font-size:0.9rem;">Score: 0 / 4</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <div class="sort-row" data-ans="manual">
+            <span style="font-weight:700;">1) Change <code>&lt;h1&gt;Space Game&lt;/h1&gt;</code> to <code>&lt;h1&gt;Ali's Galaxy&lt;/h1&gt;</code></span>
+            <div class="sort-btns">
+              <button type="button" class="sort-btn" data-pick="manual">⚡ 5-Sec Manual</button>
+              <button type="button" class="sort-btn" data-pick="ai">🤖 AI Prompt</button>
+            </div>
+          </div>
+
+          <div class="sort-row" data-ans="ai">
+            <span style="font-weight:700;">2) Add a brand-new Level 3 Boss Asteroid that shoots sparks</span>
+            <div class="sort-btns">
+              <button type="button" class="sort-btn" data-pick="manual">⚡ 5-Sec Manual</button>
+              <button type="button" class="sort-btn" data-pick="ai">🤖 AI Prompt</button>
+            </div>
+          </div>
+
+          <div class="sort-row" data-ans="manual">
+            <span style="font-weight:700;">3) Change player speed from <code>speed = 3</code> to <code>speed = 6</code></span>
+            <div class="sort-btns">
+              <button type="button" class="sort-btn" data-pick="manual">⚡ 5-Sec Manual</button>
+              <button type="button" class="sort-btn" data-pick="ai">🤖 AI Prompt</button>
+            </div>
+          </div>
+
+          <div class="sort-row" data-ans="ai">
+            <span style="font-weight:700;">4) Add Web Audio API laser &amp; explosion sound effects</span>
+            <div class="sort-btns">
+              <button type="button" class="sort-btn" data-pick="manual">⚡ 5-Sec Manual</button>
+              <button type="button" class="sort-btn" data-pick="ai">🤖 AI Prompt</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sort-feedback" class="speech-bubble" style="padding:10px 15px; font-size:0.93rem;">
+          Pick the smartest move for each task! <span lang="ar" dir="rtl">فكر وجرب يا بطل!</span>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Vibe Coding Golden Rules • Save AI prompts for real new features</span>
+        <span>Session 14 • Slide 7 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: Interactive Quick Quiz -->
+    <section class="slide" aria-label="Session 14 Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">🏆 Quick Quiz • <span lang="ar" dir="rtl">اختبر نفسك</span></span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <h2 class="slide-title">Debugging &amp; Remixing Check! 🧠</h2>
+
+        <div class="grid-3" style="gap:14px; align-items:stretch;">
+          <div class="quiz-card">
+            <strong>1. You want to change your game's speed from 4 to 7. What's the fastest move?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 Changing one number takes 5 seconds by hand!">A) 5-Second Manual Fix</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Rebuilding the whole game wastes time.">B) Re-generate the whole file</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 You can edit speed directly in JS.">C) Delete the canvas</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">A) 5-Second Manual Fix!</div>
+          </div>
+
+          <div class="quiz-card">
+            <strong>2. Why do we follow the "One Change at a Time" rule?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 AI can handle big prompts, but debugging gets messy.">A) AI forgets HTML tags</button>
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="عاش يا بطل! 🌟 If something breaks, you know the exact change that caused it!">B) Easy to spot what broke</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Browsers have no limit on changes.">C) Browsers only allow 1 edit</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">B) Easy to spot what broke!</div>
+          </div>
+
+          <div class="quiz-card">
+            <strong>3. When a function breaks after a remix, what is the smartest AI prompt?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 AI needs to see the broken lines to help!">A) "It's broken, fix it"</button>
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 Sharing the snippet and asking AI to explain makes you smarter too!">B) Paste snippet + ask why &amp; fix</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Start by debugging, don't erase all your hard work.">C) Delete everything and quit</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">B) Paste snippet + ask why &amp; fix!</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Quick Quiz • Press Q anytime to check answers</span>
+        <span>Session 14 • Slide 8 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 9: Demo & Optional Spark -->
+    <section class="slide" aria-label="Demo and Optional Spark">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">🎉 Recap &amp; Bonus Spark</span>
+        </div>
+      </header>
+
+      <div class="slide-body split-mascot is-solo">
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <h2 class="slide-title">Remixed &amp; Ready! What's Next? 🚀</h2>
+
+          <div class="card is-mint">
+            <div class="card-title"><span class="icon-badge">🔊</span> Demo Check</div>
+            <p style="font-size:0.96rem; font-weight:600;">Play all the way to <strong>Level 2</strong> with sound ON! Show one number you tweaked manually using the 5-Second Rule.</p>
+          </div>
+
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">💡</span> Bonus Spark Challenge (Dream Brainstorm)</div>
+            <p style="font-size:0.95rem; font-weight:600;">Think of ONE Dream Project idea for next week (custom game, football tracker, space mission, or fan wiki) with 2–3 cool features!</p>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+            <span class="glow-pill is-purple" style="font-size:0.92rem;"><strong>Next Up (Session 15):</strong> Build Your Dream Project! ✨</span>
+            <a class="hub-back-btn is-hero" href="../../index.html">← Back to Course Hub • <span lang="ar" dir="rtl">العودة للخريطة</span></a>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_14_vibe_debugging_remixing">
+              <div class="student-checklist-head">
+                <span>✅ Session 14 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="bug_report"><span>Describe a bug clearly (Expected vs. Actual)</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="remix_feature"><span>Remix my game with 2 new custom features</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="debug_spark"><span>Save my favorite remixed version safely</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Tech Hero Academy • Session 14 Complete!</span>
+        <span>Session 14 • Slide 9 / 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-labelledby="shortcuts-title">
+    <div class="clip-dialog-head">
+      <strong id="shortcuts-title">Keyboard Shortcuts • <span lang="ar" dir="rtl">اختصارات لوحة المفاتيح</span></strong>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close (Esc)" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next Slide</span><span><kbd>→</kbd> / <kbd>N</kbd> / <kbd>PgDn</kbd></span></div>
+      <div class="shortcut-row"><span>Previous Slide</span><span><kbd>←</kbd> / <kbd>P</kbd> / <kbd>PgUp</kbd></span></div>
+      <div class="shortcut-row"><span>First / Last Slide</span><span><kbd>Home</kbd> / <kbd>End</kbd></span></div>
+      <div class="shortcut-row"><span>Replay Animation</span><span><kbd>R</kbd></span></div>
+      <div class="shortcut-row"><span>All Slides Overview</span><span><kbd>G</kbd></span></div>
+      <div class="shortcut-row"><span>Fullscreen</span><span><kbd>F</kbd></span></div>
+      <div class="shortcut-row"><span>Close / Help</span><span><kbd>Esc</kbd> / <kbd>?</kbd></span></div>
+    </div>
+  </dialog>
+
+  <nav class="deck-controls" role="toolbar" aria-label="Presentation controls">
+    <div class="ctrl-group" role="group" aria-label="Slide navigation">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous slide (←)" title="Previous slide (←)" data-tip="Previous (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter">1 / 9</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next slide (→)" title="Next slide (→)" data-tip="Next (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <span class="ctrl-sep" role="separator" aria-orientation="vertical"></span>
+
+    <div class="ctrl-group" role="group" aria-label="Slide tools">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay slide animation (R)" title="Replay slide animation (R)" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All slides overview (G)" title="All slides overview (G)" data-tip="Overview (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Fullscreen (F)" title="Fullscreen (F)" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.6 2.6 0 0 1 4.9.8c0 1.6-2.5 2-2.5 3.4"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    (() => {
+      // Slide 2: Warm-Up Reveal
+      const revBtn = document.getElementById('s14-reveal-btn');
+      const revBox = document.getElementById('s14-reveal-box');
+      revBtn?.addEventListener('click', () => {
+        const open = revBox.classList.toggle('is-open');
+        revBtn.textContent = open ? '🙈 Hide Fix' : '✨ Reveal Bug Fix • اكشف الحل';
+      });
+
+      // Slide 4: 5-Second Manual Fix Lab
+      const speedSlider = document.getElementById('lab-speed');
+      const speedVal = document.getElementById('lab-speed-val');
+      const labCode = document.getElementById('lab-code');
+      const labArena = document.getElementById('lab-arena');
+      const labHearts = document.getElementById('lab-hearts');
+      const labShip = document.getElementById('lab-ship');
+      const labTestBtn = document.getElementById('lab-test-btn');
+      const labStatus = document.getElementById('lab-status');
+
+      const labState = { speed: 4, bg: '#0B132B', lives: 3, boosted: false };
+
+      function syncLab() {
+        if (speedVal) speedVal.textContent = labState.speed;
+        if (labArena) labArena.style.backgroundColor = labState.bg;
+        if (labHearts) labHearts.textContent = '❤️'.repeat(labState.lives);
+        if (labStatus) labStatus.textContent = `Speed = ${labState.speed} • Ready!`;
+        if (labCode) {
+          labCode.innerHTML =
+            `<span class="code-kw">const</span> shipSpeed = <span class="code-num">${labState.speed}</span>;\n` +
+            `<span class="code-kw">const</span> bgColor = <span class="code-str">"${labState.bg}"</span>;\n` +
+            `<span class="code-kw">let</span> startLives = <span class="code-num">${labState.lives}</span>;`;
+        }
+      }
+      syncLab();
+
+      speedSlider?.addEventListener('input', () => {
+        labState.speed = Number(speedSlider.value);
+        syncLab();
+      });
+
+      document.querySelectorAll('[data-lab-bg]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-lab-bg]').forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          labState.bg = btn.dataset.labBg;
+          syncLab();
+        });
+      });
+
+      document.querySelectorAll('[data-lab-lives]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-lab-lives]').forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          labState.lives = Number(btn.dataset.labLives);
+          syncLab();
+        });
+      });
+
+      labTestBtn?.addEventListener('click', () => {
+        if (!labShip) return;
+        const dist = labState.boosted ? 0 : Math.min(260, labState.speed * 26);
+        labState.boosted = !labState.boosted;
+        labShip.style.transform = `translateX(${dist}px)`;
+        if (labStatus) {
+          labStatus.textContent = labState.boosted ? `Zooming at Speed ${labState.speed}! 🚀` : `Returned to base!`;
+        }
+      });
+
+      // Slide 6: Build Checklist
+      const steps14 = document.querySelectorAll('[data-step14]');
+      const count14 = document.getElementById('s14-build-count');
+      steps14.forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('is-done');
+          const done = document.querySelectorAll('[data-step14].is-done').length;
+          if (count14) count14.textContent = `${done} / ${steps14.length} Done`;
+        });
+      });
+
+      // Slide 7: Manual vs AI Sorter
+      const sortScoreEl = document.getElementById('sort-score');
+      const sortFeedbackEl = document.getElementById('sort-feedback');
+      const rows = document.querySelectorAll('.sort-row[data-ans]');
+      rows.forEach((row) => {
+        const ans = row.dataset.ans;
+        row.querySelectorAll('.sort-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            row.querySelectorAll('.sort-btn').forEach((b) => b.classList.remove('is-right', 'is-wrong'));
+            const ok = btn.dataset.pick === ans;
+            btn.classList.add(ok ? 'is-right' : 'is-wrong');
+            row.dataset.solved = ok ? '1' : '0';
+            const totalOk = Array.from(rows).filter((r) => r.dataset.solved === '1').length;
+            if (sortScoreEl) sortScoreEl.textContent = `Score: ${totalOk} / ${rows.length}`;
+            if (sortFeedbackEl) {
+              sortFeedbackEl.innerHTML = ok
+                ? `<span lang="ar" dir="rtl">ممتاز يا علي!</span> 🌟 ${ans === 'manual' ? 'Simple numbers and titles take 5 seconds by hand!' : 'New gameplay features are great for a One-Change AI Prompt!'}`
+                : `<span lang="ar" dir="rtl">جرب تاني يا بطل!</span> 💪 Ask: Is this a single line tweak (5-Sec Manual) or a whole new feature (AI Prompt)?`;
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

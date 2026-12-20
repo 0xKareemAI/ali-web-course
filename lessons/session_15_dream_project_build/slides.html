@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 15: Dream Project Build | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', var(--th-font-en); }
+    h1, h2, h3, .slide-title, .slide-title-hero, .card-title { font-family: 'Fredoka', var(--th-font-en); }
+    [lang="ar"] { font-family: var(--th-font-ar); unicode-bidi: isolate; }
+    .header-actions { display: flex; align-items: center; gap: 10px; direction: ltr; }
+    .hub-back-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--th-surface); color: var(--th-cobalt-text);
+      border: 2px solid var(--th-cobalt); border-radius: var(--th-radius-pill);
+      padding: 6px 14px; font-weight: 800; font-size: 0.9rem;
+      text-decoration: none; box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .hub-back-btn:hover { background: var(--th-cobalt); color: #FFFFFF; transform: translateY(-1px); }
+    .hub-back-btn.is-hero {
+      background: linear-gradient(135deg, #1D68D4 0%, #00B4C6 100%);
+      color: #FFFFFF; border-color: transparent; padding: 10px 20px; font-size: 1rem;
+    }
+    .code-box {
+      background: #0B132B; color: #E2E8F0; border: 2px solid #1E2942;
+      border-radius: var(--th-radius-md); padding: 12px 14px;
+      font-family: var(--th-font-mono); font-size: 0.84rem; line-height: 1.5;
+      direction: ltr; text-align: left; white-space: pre-wrap;
+    }
+    .code-kw { color: #38BDF8; font-weight: 700; }
+    .code-str { color: #FBBF24; }
+    .code-num { color: #34D399; font-weight: 700; }
+    .action-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #FC8700 0%, #FFB703 100%);
+      color: #010C2A; border: 2px solid #D97706; border-radius: var(--th-radius-pill);
+      padding: 9px 18px; font-weight: 800; font-size: 0.94rem; cursor: pointer;
+      box-shadow: var(--th-shadow-soft); transition: transform 0.14s ease;
+    }
+    .action-btn:hover { transform: translateY(-1px); }
+    .reveal-box {
+      display: none; background: var(--th-surface-mint); border: 2px solid var(--th-mint);
+      border-radius: var(--th-radius-md); padding: 12px 16px;
+      color: var(--th-mint-text); font-weight: 700; font-size: 0.94rem;
+    }
+    .reveal-box.is-open { display: block; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .choice-chip {
+      background: var(--th-canvas); border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-pill); padding: 6px 12px;
+      font-weight: 700; font-size: 0.84rem; color: var(--th-navy); cursor: pointer;
+    }
+    .choice-chip.is-selected {
+      background: var(--th-cobalt); border-color: var(--th-cobalt); color: #FFFFFF;
+    }
+    .plan-box {
+      background: #0B132B; color: #F8FAFC; border: 2px solid var(--th-cyan);
+      border-radius: var(--th-radius-md); padding: 12px 15px;
+      font-size: 0.88rem; line-height: 1.5; display: flex; flex-direction: column; gap: 8px;
+    }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      inline-size: 30px; block-size: 30px; border-radius: 50%;
+      background: var(--th-cobalt); color: #FFFFFF;
+      font-family: var(--th-font-mono); font-weight: 800; font-size: 0.9rem; flex-shrink: 0;
+    }
+    .step-check {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--th-surface); border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md); padding: 11px 14px; cursor: pointer;
+    }
+    .step-check.is-done { background: var(--th-surface-mint); border-color: var(--th-mint); }
+    .step-check.is-done .step-badge { background: var(--th-mint); }
+  </style>
+</head>
+<body>
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <main class="deck-stage" aria-label="Session 15: Dream Project Build">
+
+    <!-- SLIDE 1: Hero Title -->
+    <section class="slide is-active" aria-label="Session 15 Hero">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <a class="hub-back-btn" href="../../index.html">← Back to Hub • <span lang="ar" dir="rtl">العودة للخريطة</span></a>
+          <span class="lesson-pill is-purple">Module 4 • Session 15 of 16</span>
+        </div>
+      </header>
+
+      <div class="slide-body split-hero is-solo">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="pills-row anim-pop" style="justify-content:flex-start; --d:0ms;">
+            <span class="glow-pill is-orange"><span lang="ar" dir="rtl">أهلاً يا علي!</span> 👋</span>
+            <span class="glow-pill is-teal"><span lang="ar" dir="rtl">يلا نبدأ!</span> ✨</span>
+          </div>
+          <h1 class="slide-title-hero anim-pop" style="--d:80ms;">
+            <span class="highlight-amber">Dream Project</span> Build
+          </h1>
+          <p class="slide-subtitle anim-pop" style="--d:140ms;">
+            Plan a 2–3 feature capstone app, game, or fan website — then build it iteratively combining AI speed with Ali's own manual edits!
+          </p>
+          <div class="pills-row anim-pop" style="justify-content:flex-start; --d:210ms;">
+            <span class="glow-pill is-sky">🎯 Smart Scoping (2–3 Features)</span>
+            <span class="glow-pill is-orange">🧱 V1 → V2 → V3 Build</span>
+            <span class="glow-pill is-mint">✍️ Ali's Manual Polish</span>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="slide-footer">
+        <span>Tech Hero Academy • Ali's Web &amp; Vibe Coding Course</span>
+        <span>Session 15 • Slide 1 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: Warm-Up & Bug Hunt -->
+    <section class="slide" aria-label="Warm-Up and Scope Monster Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">⏱️ Warm-Up &amp; Bug Hunt</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Tame the "Scope Monster"! 👾</h2>
+          <span class="glow-pill" style="padding:5px 14px; font-size:0.9rem;"><span lang="ar" dir="rtl">فكر وجرب يا علي!</span> 💡</span>
+        </div>
+
+        <div class="grid-2" style="gap:18px;">
+          <div class="card is-orange">
+            <div class="card-title"><span class="icon-badge">🦖</span> The Scope Monster Prompt</div>
+            <div class="code-box"><span class="code-str">"Build me a 3D Battle Royale game with 50 levels, live voice chat, an item shop, AI bots, soccer mode, and a space rocket — all in one prompt!"</span></div>
+            <p style="font-size:0.93rem; font-weight:700; color:var(--th-orange-text);">Result: Half-broken buttons, huge messy code, and frozen browser! 😵</p>
+          </div>
+
+          <div class="card is-teal">
+            <div class="card-title"><span class="icon-badge">🎯</span> The Smart Director Plan</div>
+            <div class="code-box"><span class="code-kw">V1 Core:</span> 1 playable soccer penalty shootout
+<span class="code-kw">V2 Upgrade:</span> 5-shot scoreboard + goalie dive
+<span class="code-kw">V3 Polish:</span> Crowd cheer sound + Ali's stadium colors</div>
+            <p style="font-size:0.93rem; font-weight:700; color:var(--th-teal-text);">Result: Clean, super-fun project ready to play!</p>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:14px;">
+          <button id="s15-reveal-btn" class="action-btn" type="button">✨ Reveal Scoping Secret • <span lang="ar" dir="rtl">اكشف السر</span></button>
+          <div id="s15-reveal-box" class="reveal-box" style="flex:1;" aria-live="polite">
+            <span lang="ar" dir="rtl">ممتاز يا علي!</span> 🌟 Even real game studios start with <strong>V1 (1 core mechanic)</strong> and add <strong>2–3 features one at a time</strong>. Small &amp; working ALWAYS beats giant &amp; broken!
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Warm-Up • Smart Scoping is a real software architect skill</span>
+        <span>Session 15 • Slide 2 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: Mini-Lesson Part 1 — Dream Scoping Menu -->
+    <section class="slide" aria-label="Dream Project Themes and Scoping">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill">📘 Core Concept</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <h2 class="slide-title">Pick Your Dream Capstone Track! 🌟</h2>
+
+        <div class="grid-2" style="gap:16px;">
+          <div class="card is-sky anim-pop" style="--d:40ms;">
+            <div class="card-title"><span class="icon-badge">🕹️</span> Track A: Custom Arcade Game</div>
+            <p style="font-size:0.93rem; font-weight:600;">Examples: <em>Boss Space Shooter, Penalty Shootout, Maze Runner.</em><br><strong>2–3 Features:</strong> Arrow/mouse controls, power-ups, high score.</p>
+          </div>
+
+          <div class="card is-mint anim-pop" style="--d:90ms;">
+            <div class="card-title"><span class="icon-badge">⚽</span> Track B: Sports / Football Hub</div>
+            <p style="font-size:0.93rem; font-weight:600;">Examples: <em>Match Score Tracker, Trivia Quiz, Player Card Creator.</em><br><strong>2–3 Features:</strong> Team picker, live score counter, quiz mode.</p>
+          </div>
+
+          <div class="card is-purple anim-pop" style="--d:140ms;">
+            <div class="card-title"><span class="icon-badge">🚀</span> Track C: Space Explorer App</div>
+            <p style="font-size:0.93rem; font-weight:600;">Examples: <em>Planet Weight Calculator, Solar System Mission Deck.</em><br><strong>2–3 Features:</strong> Interactive planet cards, weight math, mission quiz.</p>
+          </div>
+
+          <div class="card is-orange anim-pop" style="--d:190ms;">
+            <div class="card-title"><span class="icon-badge">🎬</span> Track D: Favorite Show Fan Site</div>
+            <p style="font-size:0.93rem; font-weight:600;">Examples: <em>Hero Character Gallery, Episode Ranker, Power Meter.</em><br><strong>2–3 Features:</strong> Character filter, theme toggle, fan quiz.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Lesson Part 1 • Pick ONE track + 2–3 must-have features</span>
+        <span>Session 15 • Slide 3 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: Mini-Lesson Part 2 — Interactive Dream Project Planner -->
+    <section class="slide" aria-label="Interactive Dream Project Planner">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">🧪 Mini-Lesson Part 2: Capstone Planner</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:11px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Plan Ali's 3-Step Build Roadmap! 🗺️</h2>
+          <span id="dp-count-pill" class="glow-pill is-mint" style="padding:5px 14px; font-size:0.88rem;">Features: 2 / 3 Selected</span>
+        </div>
+
+        <div class="grid-2" style="gap:16px; align-items:start;">
+          <div class="card is-sky" style="gap:10px; padding:14px 16px;">
+            <div>
+              <strong style="font-size:0.9rem; color:var(--th-cobalt-text);">Step 1: Pick Your Project Type:</strong>
+              <div class="chip-row" style="margin-top:6px;">
+                <button type="button" class="choice-chip is-selected" data-dp-type="Custom Space Arcade Game">🕹️ Arcade Game</button>
+                <button type="button" class="choice-chip" data-dp-type="Football Fan &amp; Quiz App">⚽ Football Hub</button>
+                <button type="button" class="choice-chip" data-dp-type="Planet Explorer Mission App">🚀 Space App</button>
+                <button type="button" class="choice-chip" data-dp-type="Favorite Show Fan Wiki">🌟 Fan Site</button>
+              </div>
+            </div>
+            <div>
+              <strong style="font-size:0.9rem; color:var(--th-purple-text);">Step 2: Pick 2–3 Features (Max 3!):</strong>
+              <div class="chip-row" style="margin-top:6px;">
+                <button type="button" class="choice-chip is-selected" data-dp-feat="Score &amp; High-Score Tracker">🏆 Scoreboard</button>
+                <button type="button" class="choice-chip is-selected" data-dp-feat="Dark / Neon Theme Switch">🌙 Theme Switch</button>
+                <button type="button" class="choice-chip" data-dp-feat="Timer &amp; Level Up">⏱️ Timer/Levels</button>
+                <button type="button" class="choice-chip" data-dp-feat="Web Audio Sound Effects">🔊 Sound FX</button>
+                <button type="button" class="choice-chip" data-dp-feat="Mini Trivia Challenge">❓ Mini Quiz</button>
+              </div>
+            </div>
+            <p id="dp-hint" style="font-size:0.86rem; font-weight:700; color:var(--th-cobalt-text);">Tip: Keep it focused at 2–3 features! <span lang="ar" dir="rtl">فكر وجرب!</span></p>
+          </div>
+
+          <div class="plan-box" id="dp-roadmap"></div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Capstone Planner • Build V1 first, then add Feature #2 and #3!</span>
+        <span>Session 15 • Slide 4 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: Combining AI + Ali's Manual Control -->
+    <section class="slide" aria-label="Hybrid AI and Manual Workflow">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill">🤝 Hybrid Creator Workflow</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <h2 class="slide-title">AI Builds the Frame — Ali Makes It Shine! ✨</h2>
+
+        <div class="grid-2" style="gap:18px;">
+          <div class="card is-purple">
+            <div class="card-title"><span class="icon-badge">🤖</span> What AI Generates Fast</div>
+            <ul style="margin:0; padding-inline-start:20px; font-weight:600; font-size:0.95rem; display:flex; flex-direction:column; gap:8px;">
+              <li>Starter HTML structure &amp; responsive CSS grid</li>
+              <li>Game loop, collision math, or quiz array logic</li>
+              <li>Sound synthesizer functions (Web Audio API)</li>
+              <li>Adding one new feature when prompted clearly</li>
+            </ul>
+          </div>
+
+          <div class="card is-mint">
+            <div class="card-title"><span class="icon-badge">🧑‍💻</span> What Ali Edits by Hand</div>
+            <ul style="margin:0; padding-inline-start:20px; font-weight:600; font-size:0.95rem; display:flex; flex-direction:column; gap:8px;">
+              <li>Project title, headings, and bilingual Arabic/English text</li>
+              <li>Custom hex colors, borders, and Google Fonts</li>
+              <li>Speed numbers, timer seconds, and quiz questions</li>
+              <li>Final testing &amp; removing anything confusing</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="speech-bubble" style="padding:11px 16px; font-size:0.96rem; text-align:center;">
+          💡 Remember: Every line in your capstone belongs to <strong>YOU</strong>! <span lang="ar" dir="rtl">أنت المبرمج والقائد يا علي!</span> 🌟
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Hybrid Workflow • Real coding knowledge + AI superpowers</span>
+        <span>Session 15 • Slide 5 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">🛠️ Hands-On Build</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="slide-title">Build Your Dream Capstone Step by Step! 🚀</h2>
+          <span class="glow-pill is-mint" style="padding:5px 14px; font-size:0.9rem;"><span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+        </div>
+
+        <div class="grid-2" style="gap:14px;">
+          <div class="step-check" data-step15>
+            <span class="step-badge">1</span>
+            <div>
+              <strong>Build V1 Core (4-Part Blueprint)</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">Generate your core app/game in Gemini Canvas as one HTML file. Save it as <code>index.html</code> in a clean project folder and test V1!</p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step15>
+            <span class="step-badge">2</span>
+            <div>
+              <strong>Add Feature #2 (One Change!)</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">Prompt AI for Feature #2 only (e.g., scoreboard, theme switcher, or timer). Test every button before moving on!</p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step15>
+            <span class="step-badge">3</span>
+            <div>
+              <strong>Add Feature #3 (Final Upgrade)</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">Add your 3rd feature (e.g., sound FX, mini quiz, or level up). Debug any glitch with AI's "explain why" prompt.</p>
+            </div>
+          </div>
+
+          <div class="step-check" data-step15>
+            <span class="step-badge">4</span>
+            <div>
+              <strong>Ali's Manual Touch (5-Sec Fixes)</strong>
+              <p style="font-size:0.89rem; color:var(--th-muted); font-weight:600;">Customize the <code>&lt;title&gt;</code>, <code>&lt;h1&gt;</code>, colors, and game speeds by hand so it feels 100% yours!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-bubble" style="padding:10px 16px; font-size:0.94rem; display:flex; align-items:center; justify-content:space-between;">
+          <span>✅ Click each checkpoint as your Dream Project grows from V1 to V3!</span>
+          <span id="s15-build-count" class="lesson-pill" style="font-size:0.85rem;">0 / 4 Done</span>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Hands-On Build • Save main file as index.html for next week's launch!</span>
+        <span>Session 15 • Slide 6 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: Pre-Launch Quality Check -->
+    <section class="slide" aria-label="Dream Project Quality Checklist">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">✅ Pre-Demo Quality Check</span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:14px;">
+        <h2 class="slide-title">Does Your Capstone Pass the 4-Star Test? ⭐</h2>
+
+        <div class="grid-2" style="gap:16px;">
+          <div class="card is-teal">
+            <div class="card-title"><span class="icon-badge">🖱️</span> 1. Zero Dead Buttons</div>
+            <p style="font-size:0.94rem; font-weight:600;">Every button, key control, and Restart action works cleanly when clicked or pressed.</p>
+          </div>
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">👀</span> 2. Clear Instructions</div>
+            <p style="font-size:0.94rem; font-weight:600;">A parent or friend opening your page immediately sees how to play or use it!</p>
+          </div>
+          <div class="card is-orange">
+            <div class="card-title"><span class="icon-badge">🎨</span> 3. Crisp Colors &amp; Layout</div>
+            <p style="font-size:0.94rem; font-weight:600;">Text is easy to read against the background, and nothing overflows off-screen.</p>
+          </div>
+          <div class="card is-mint">
+            <div class="card-title"><span class="icon-badge">🛡️</span> 4. Ready for Safety Check</div>
+            <p style="font-size:0.94rem; font-weight:600;">Saved as <code>index.html</code> and ready for next week's Privacy Check &amp; Live Launch!</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Quality Check • Great builders test before showing the world</span>
+        <span>Session 15 • Slide 7 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: Interactive Quick Quiz -->
+    <section class="slide" aria-label="Session 15 Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-orange">🏆 Quick Quiz • <span lang="ar" dir="rtl">اختبر نفسك</span></span>
+        </div>
+      </header>
+
+      <div class="slide-body" style="gap:12px;">
+        <h2 class="slide-title">Dream Project Scoping Quiz! 🎯</h2>
+
+        <div class="grid-3" style="gap:14px; align-items:stretch;">
+          <div class="quiz-card">
+            <strong>1. How many main features should you plan for your V1–V3 Dream Project?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 2–3 clear features keep your project fun, clean, and bug-free!">A) 2–3 focused features</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 25 features at once creates a Scope Monster!">B) 25 features all at once</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 You need at least 1 core idea + 2 upgrades.">C) 0 features</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">A) 2–3 focused features!</div>
+          </div>
+
+          <div class="quiz-card">
+            <strong>2. What should you ALWAYS do right after AI adds Feature #2?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Never stack untested prompts!">A) Immediately ask for Feature #5</button>
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="عاش يا بطل! 🌟 Test V2 first so you catch any bugs right away!">B) Test it in the browser first</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Keep your working file safe!">C) Delete your index.html file</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">B) Test it in the browser first!</div>
+          </div>
+
+          <div class="quiz-card">
+            <strong>3. Which edits are best for Ali to make manually in his capstone?</strong>
+            <div class="quiz-options">
+              <button class="quiz-btn" type="button" data-correct="true" data-feedback="ممتاز يا علي! 🌟 Titles, colors, text, and speeds take 5 seconds and make it yours!">A) Titles, colors, text &amp; speeds</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 You don't need to rewrite everything from zero when tweaking!">B) Re-typing 500 lines from scratch</button>
+              <button class="quiz-btn" type="button" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Creators always customize their work!">C) Never editing any code</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-print-answer">A) Titles, colors, text &amp; speeds!</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Quick Quiz • Press Q anytime to check answers</span>
+        <span>Session 15 • Slide 8 / 9</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 9: Demo & Optional Spark -->
+    <section class="slide" aria-label="Demo and Optional Spark">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">TECH HERO ACADEMY</span>
+        </div>
+        <div class="header-actions">
+          <span class="lesson-pill is-purple">🎉 Recap &amp; Bonus Spark</span>
+        </div>
+      </header>
+
+      <div class="slide-body split-mascot is-solo">
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <h2 class="slide-title">Dream Project Built! Almost Launch Day! 🚀</h2>
+
+          <div class="card is-mint">
+            <div class="card-title"><span class="icon-badge">🎮</span> Live Preview Check</div>
+            <p style="font-size:0.96rem; font-weight:600;">Walk through all 2–3 features of your Dream Project and show one manual edit you made in the code!</p>
+          </div>
+
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🎤</span> Bonus Spark Challenge (Demo Prep)</div>
+            <p style="font-size:0.95rem; font-weight:600;">Practice a 30-second intro for next week: <em>"Hi, I'm Ali! I built [project] using HTML, CSS, JS, and AI!"</em></p>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+            <span class="glow-pill is-purple" style="font-size:0.92rem;"><strong>Final Session (Session 16):</strong> Safety Check, Live Publishing &amp; Demo Day! 🏆</span>
+            <a class="hub-back-btn is-hero" href="../../index.html">← Back to Course Hub • <span lang="ar" dir="rtl">العودة للخريطة</span></a>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_15_dream_project_build">
+              <div class="student-checklist-head">
+                <span>✅ Session 15 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="mvp_build"><span>Finish the core working version of my Dream Project</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="player_ux"><span>Make instructions clear for a first-time player</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="polish_spark"><span>Run a playtest &amp; fix 1 small polish detail</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Tech Hero Academy • Session 15 Complete!</span>
+        <span>Session 15 • Slide 9 / 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-labelledby="shortcuts-title">
+    <div class="clip-dialog-head">
+      <strong id="shortcuts-title">Keyboard Shortcuts • <span lang="ar" dir="rtl">اختصارات لوحة المفاتيح</span></strong>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close (Esc)" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next Slide</span><span><kbd>→</kbd> / <kbd>N</kbd> / <kbd>PgDn</kbd></span></div>
+      <div class="shortcut-row"><span>Previous Slide</span><span><kbd>←</kbd> / <kbd>P</kbd> / <kbd>PgUp</kbd></span></div>
+      <div class="shortcut-row"><span>First / Last Slide</span><span><kbd>Home</kbd> / <kbd>End</kbd></span></div>
+      <div class="shortcut-row"><span>Replay Animation</span><span><kbd>R</kbd></span></div>
+      <div class="shortcut-row"><span>All Slides Overview</span><span><kbd>G</kbd></span></div>
+      <div class="shortcut-row"><span>Fullscreen</span><span><kbd>F</kbd></span></div>
+      <div class="shortcut-row"><span>Close / Help</span><span><kbd>Esc</kbd> / <kbd>?</kbd></span></div>
+    </div>
+  </dialog>
+
+  <nav class="deck-controls" role="toolbar" aria-label="Presentation controls">
+    <div class="ctrl-group" role="group" aria-label="Slide navigation">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous slide (←)" title="Previous slide (←)" data-tip="Previous (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter">1 / 9</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next slide (→)" title="Next slide (→)" data-tip="Next (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <span class="ctrl-sep" role="separator" aria-orientation="vertical"></span>
+    <div class="ctrl-group" role="group" aria-label="Slide tools">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay slide animation (R)" title="Replay slide animation (R)" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All slides overview (G)" title="All slides overview (G)" data-tip="Overview (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Fullscreen (F)" title="Fullscreen (F)" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.6 2.6 0 0 1 4.9.8c0 1.6-2.5 2-2.5 3.4"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    (() => {
+      // Slide 2: Scoping Reveal
+      const revBtn = document.getElementById('s15-reveal-btn');
+      const revBox = document.getElementById('s15-reveal-box');
+      revBtn?.addEventListener('click', () => {
+        const open = revBox.classList.toggle('is-open');
+        revBtn.textContent = open ? '🙈 Hide Secret' : '✨ Reveal Scoping Secret • اكشف السر';
+      });
+
+      // Slide 4: Dream Project Planner
+      let projType = 'Custom Space Arcade Game';
+      let feats = ['Score & High-Score Tracker', 'Dark / Neon Theme Switch'];
+      const roadmapEl = document.getElementById('dp-roadmap');
+      const countPill = document.getElementById('dp-count-pill');
+      const hintEl = document.getElementById('dp-hint');
+
+      function renderPlan() {
+        if (countPill) countPill.textContent = `Features: ${feats.length} / 3 Selected`;
+        if (!roadmapEl) return;
+        const f1 = feats[0] || 'Core Playable Screen';
+        const f2 = feats[1] || 'Pick a 2nd Feature!';
+        const f3 = feats[2] || 'Ali\'s Manual Colors &amp; Title';
+        roadmapEl.innerHTML =
+          `<div><strong style="color:#0EDBEF;">🎯 Project:</strong> ${projType}</div>` +
+          `<div><strong style="color:#FBBF24;">1️⃣ Prompt V1 (Core):</strong> "Build a ${projType} with ${f1} in one simple HTML file with beginner comments." → <em>Test!</em></div>` +
+          `<div><strong style="color:#34D399;">2️⃣ Prompt V2 (Upgrade):</strong> "Keep everything working and add ${f2}." → <em>Test!</em></div>` +
+          `<div><strong style="color:#C4B5FD;">3️⃣ Prompt V3 + Polish:</strong> "Add ${f3}" + edit title, colors &amp; speed manually!</div>`;
+      }
+      renderPlan();
+
+      document.querySelectorAll('[data-dp-type]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-dp-type]').forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          projType = btn.dataset.dpType;
+          renderPlan();
+        });
+      });
+
+      document.querySelectorAll('[data-dp-feat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.dpFeat;
+          if (btn.classList.contains('is-selected')) {
+            if (feats.length <= 1) {
+              if (hintEl) hintEl.innerHTML = 'Keep at least 1 feature! <span lang="ar" dir="rtl">اختار ميزة واحدة على الأقل</span>';
+              return;
+            }
+            btn.classList.remove('is-selected');
+            feats = feats.filter((f) => f !== val);
+          } else {
+            if (feats.length >= 3) {
+              if (hintEl) hintEl.innerHTML = 'Max 3 features to beat the Scope Monster! <span lang="ar" dir="rtl">بحد أقصى 3 مميزات</span> 👾';
+              return;
+            }
+            btn.classList.add('is-selected');
+            feats.push(val);
+          }
+          if (hintEl) hintEl.innerHTML = 'Awesome scope! <span lang="ar" dir="rtl">خطة ممتازة يا علي!</span> ✅';
+          renderPlan();
+        });
+      });
+
+      // Slide 6: Build Checklist
+      const steps15 = document.querySelectorAll('[data-step15]');
+      const count15 = document.getElementById('s15-build-count');
+      steps15.forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('is-done');
+          const done = document.querySelectorAll('[data-step15].is-done').length;
+          if (count15) count15.textContent = `${done} / ${steps15.length} Done`;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

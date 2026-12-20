@@ -1,0 +1,49 @@
+{
+  "brand": "Tech Hero Academy",
+  "course": "الذكاء الاصطناعي لجيل الغد — AI for Juniors (8+)",
+  "source_assets": {
+    "logo": "system design/logo.jpg",
+    "mascot": "system design/our-ai-explainer-mascot.jpg",
+    "banner": "system design/Intro-video-thumbnial.png"
+  },
+  "extracted_source_colors": {
+    "midnight_navy": "#010C2A",
+    "design_kit_ink": "#000624",
+    "electric_cyan": "#0EDBEF",
+    "hero_teal": "#00B4C6",
+    "mascot_sky": "#8ACDF8",
+    "mascot_cobalt": "#1D68D4",
+    "visor_orange": "#FC8700",
+    "visor_amber": "#FFB703"
+  },
+  "light_kids_slide_palette": {
+    "canvas_bg": "#F4F9FF",
+    "card_surface": "#FFFFFF",
+    "soft_sky_tint": "#E6F5FF",
+    "soft_teal_tint": "#E0F9FB",
+    "soft_orange_tint": "#FFF4E3",
+    "soft_mint_tint": "#E7FBF3",
+    "soft_purple_tint": "#F3EEFF",
+    "primary_ink": "#010C2A",
+    "secondary_ink": "#1E2942",
+    "muted_ink": "#475569",
+    "border_subtle": "#CFE2F7",
+    "accent_teal_text": "#005A66",
+    "accent_orange_text": "#9A4800",
+    "accent_cobalt_text": "#15499F",
+    "accent_mint": "#10B981",
+    "accent_mint_text": "#065F46",
+    "accent_purple": "#7C3AED",
+    "accent_purple_text": "#5B21B6"
+  },
+  "typography": {
+    "arabic_display_and_body": "Cairo, Tajawal, system-ui, sans-serif",
+    "english_display": "Fredoka, Plus Jakarta Sans, system-ui, sans-serif",
+    "code_and_terms": "JetBrains Mono, Consolas, monospace"
+  },
+  "slide_dimensions": {
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "16/9"
+  }
+}

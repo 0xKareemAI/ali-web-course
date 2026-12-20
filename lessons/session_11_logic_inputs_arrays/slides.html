@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 11: Logic, Inputs &amp; Arrays | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    body {
+      font-family: var(--th-font-en);
+    }
+    [lang="ar"] {
+      font-family: var(--th-font-ar);
+    }
+    .slide-header > :not(.brand-chip) {
+      direction: ltr;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .back-hub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--th-surface);
+      color: var(--th-cobalt-text);
+      border: 2px solid var(--th-cobalt);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 15px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .back-hub-btn:hover {
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .ar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--th-surface-orange);
+      color: var(--th-orange-text);
+      border: 2px solid var(--th-amber);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .ar-inline {
+      color: var(--th-orange-text);
+      font-weight: 800;
+    }
+    .code-box {
+      background: #010C2A;
+      color: #E2E8F0;
+      border: 2px solid #1E3A5F;
+      border-radius: 16px;
+      padding: 12px 15px;
+      font-family: var(--th-font-mono);
+      font-size: 0.85rem;
+      line-height: 1.48;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+    }
+    .tok-kw { color: #0EDBEF; font-weight: 700; }
+    .tok-fn { color: #FFB703; font-weight: 700; }
+    .tok-str { color: #6EE7B7; }
+    .tok-num { color: #F472B6; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .lang-pill.is-py {
+      background: #E0F2FE;
+      color: #0369A1;
+      border: 1.5px solid #7DD3FC;
+    }
+    .lang-pill.is-js {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1.5px solid #FCD34D;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--th-cobalt) 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--th-radius-pill);
+      padding: 9px 18px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(29, 104, 212, 0.22);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .action-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .action-btn.is-orange {
+      background: linear-gradient(135deg, var(--th-orange) 0%, var(--th-amber) 100%);
+      color: #010C2A;
+    }
+    .action-btn.is-mint {
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      color: #FFFFFF;
+    }
+    .reveal-box {
+      display: none;
+      margin-top: 8px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--th-surface-mint);
+      border: 2px solid var(--th-mint);
+      color: var(--th-mint-text);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .reveal-box.is-shown {
+      display: block;
+      animation: th-pop-in 0.35s ease both;
+    }
+    .game-input {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--th-cobalt);
+      font-family: var(--th-font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--th-navy);
+      background: #FFFFFF;
+      width: 120px;
+      text-align: center;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .cheat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--th-canvas);
+      border: 1.5px solid var(--th-border);
+      font-size: 0.87rem;
+    }
+    .mascot-hero-img {
+      max-block-size: 270px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 26px rgba(29, 104, 212, 0.2));
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <main class="deck-stage" aria-label="Session 11 Slides">
+
+    <!-- SLIDE 1: HERO TITLE -->
+    <section class="slide is-active" aria-label="Title Slide">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">Module 3 • Session 11</span>
+          <a href="../../index.html" class="back-hub-btn">🏠 Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-hero is-solo">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <span class="ar-badge"><span lang="ar" dir="rtl">أهلاً يا علي!</span> • <span lang="ar" dir="rtl">يلا نبدأ!</span> 🚀</span>
+              <span class="lesson-pill is-orange">Game Brain Builder 🧠</span>
+            </div>
+            <h1 class="slide-title-hero">Logic, Inputs &amp; Arrays</h1>
+            <p class="slide-subtitle">Teach your webpage to <strong>think</strong>, read what players type, count scores, and build a <strong>Trivia Quiz or Number Guesser</strong>! 🎯</p>
+            <div class="pills-row" style="justify-content:flex-start;">
+              <span class="glow-pill">🔀 if / else { }</span>
+              <span class="glow-pill is-sky">⌨️ input.value</span>
+              <span class="glow-pill is-orange">📚 Arrays [ ] &amp; score++</span>
+            </div>
+            <div class="speech-bubble" style="padding:12px 18px; font-size:1rem;">
+              <strong>Python Bridge:</strong> Python's <span class="code-term">if/else</span> and <span class="code-term">lists</span> work almost the exact same way in JS!
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Ali's Web &amp; AI Coding • Module 3: JavaScript</span>
+        <span>Press <strong>→</strong> or click Next to begin!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: WARM-UP & BUG HUNT -->
+    <section class="slide" aria-label="Warm-Up and Bug Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">⏱️ Warm-Up &amp; Bug Hunt</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> 🔍</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Spot the Case-Sensitive DOM Bugs! 🐞</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🪄</span> Session 10 Flashback</div>
+            <p style="font-size:0.95rem;">JavaScript is super picky about <strong>UPPERCASE vs lowercase</strong> letters. Find the 2 bugs here:</p>
+            <pre class="code-box">&lt;h1 <span class="tok-kw">id</span>=<span class="tok-str">"hero"</span>&gt;Ready!&lt;/h1&gt;
+
+&lt;script&gt;
+  document.<span class="tok-fn">getElementByID</span>(<span class="tok-str">"hero"</span>).innerhtml = <span class="tok-str">"Go Ali!"</span>;
+&lt;/script&gt;</pre>
+            <button type="button" class="action-btn is-orange" onclick="document.getElementById('bug11-reveal').classList.toggle('is-shown')">🔍 Reveal Bug Fixes</button>
+          </div>
+
+          <div class="card is-teal">
+            <div class="card-title"><span class="icon-badge">💡</span> Capital Letter Check</div>
+            <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:10px; font-size:0.96rem;">
+              <li>Look closely at the end of <span class="code-term">getElementByID</span> — should the <span class="code-term">d</span> be lowercase?</li>
+              <li>Look at <span class="code-term">.innerhtml</span> — HTML is an acronym, so JS writes it in ALL CAPS!</li>
+            </ul>
+            <div id="bug11-reveal" class="reveal-box">
+              ✅ <span lang="ar" dir="rtl">ممتاز!</span> Correct spelling: <span class="code-term">document.getElementById("hero").innerHTML = "Go Ali!";</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 11 • Warm-Up</span>
+        <span>Remember: Id (capital I, small d) and HTML (ALL CAPS)!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: MINI-LESSON PART 1 (PYTHON VS JS LOGIC, INPUTS & ARRAYS) -->
+    <section class="slide" aria-label="Python vs JS Logic and Arrays">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">📘 Core Concept</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">من بايثون لجافاسكريبت!</span> 🔀</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Python Decisions &amp; Lists → JavaScript! 🔀</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <span class="lang-pill is-py">🐍 Python</span>
+            <pre class="code-box"><span class="tok-cmt"># Read input + check if/else</span>
+guess = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span class="tok-str">"Number: "</span>))
+<span class="tok-kw">if</span> guess == <span class="tok-num">7</span>:
+    score += <span class="tok-num">1</span>
+<span class="tok-kw">else</span>:
+    <span class="tok-fn">print</span>(<span class="tok-str">"Try again!"</span>)
+
+<span class="tok-cmt"># List starts at 0</span>
+qs = [<span class="tok-str">"2+2?"</span>, <span class="tok-str">"Mars color?"</span>]</pre>
+          </div>
+
+          <div class="card is-orange">
+            <span class="lang-pill is-js">⚡ JavaScript</span>
+            <pre class="code-box"><span class="tok-cmt">// Read &lt;input id="box"&gt;.value</span>
+<span class="tok-kw">let</span> guess = <span class="tok-fn">Number</span>(document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"box"</span>).value);
+<span class="tok-kw">if</span> (guess === <span class="tok-num">7</span>) {
+  score++;
+} <span class="tok-kw">else</span> {
+  msg.innerHTML = <span class="tok-str">"Try again!"</span>;
+}
+<span class="tok-cmt">// Array starts at 0!</span>
+<span class="tok-kw">let</span> qs = [<span class="tok-str">"2+2?"</span>, <span class="tok-str">"Mars color?"</span>];</pre>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 11 • Logic, Inputs &amp; Arrays</span>
+        <span>Use === to compare values, ( ) around conditions, and { } around blocks!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: MINI-LESSON PART 2 (LIVE GUESS THE NUMBER & ARRAY CHECKER) -->
+    <section class="slide" aria-label="Interactive Guess and Trivia Demo">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-purple">🎮 Mini-Lesson Part 2: Live Tester</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> 🎯</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Play Both Mini-Demos Right Here! ⚡</h2>
+        <div class="grid-2">
+          <div class="card is-sky" style="align-items:center; text-align:center;">
+            <div class="card-title"><span class="icon-badge">🔢</span> Guess the Number (1–20)</div>
+            <p style="font-size:0.92rem;">Secret number chosen with <span class="code-term">Math.random()</span>! Type a number:</p>
+            <div style="display:flex; gap:10px; align-items:center; justify-content:center;">
+              <input id="demo-guess-input" class="game-input" type="number" min="1" max="20" placeholder="1-20">
+              <button type="button" class="action-btn is-orange" onclick="checkDemoGuess()">Check!</button>
+              <button type="button" class="action-btn" onclick="resetDemoGuess()">🔄 New</button>
+            </div>
+            <div id="demo-guess-msg" style="font-weight:800; font-size:1rem; min-height:28px; color:var(--th-cobalt-text);">Enter a number &amp; click Check!</div>
+            <div style="font-size:0.88rem; font-weight:700;">Tries: <span id="demo-tries" class="code-term">0</span></div>
+          </div>
+
+          <div class="card is-teal" style="align-items:center; text-align:center;">
+            <div class="card-title"><span class="icon-badge">📚</span> Array Trivia Tester</div>
+            <p id="demo-trivia-q" style="font-weight:800; font-size:1rem;">Q1: Which planet is called the Red Planet?</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button type="button" class="action-btn" onclick="answerDemoTrivia(0)">Venus</button>
+              <button type="button" class="action-btn" onclick="answerDemoTrivia(1)">Mars</button>
+              <button type="button" class="action-btn" onclick="answerDemoTrivia(2)">Jupiter</button>
+            </div>
+            <div id="demo-trivia-msg" style="font-weight:800; font-size:0.95rem; min-height:26px;">Pick an answer!</div>
+            <div style="font-size:0.88rem; font-weight:700;">Score: <span id="demo-trivia-score" class="code-term">0</span> • Index: <span id="demo-trivia-idx" class="code-term">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 11 • Live Input &amp; Array Demo</span>
+        <span>Arrays store lists of questions, and score++ adds 1 point!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: PREDICT BEFORE YOU RUN -->
+    <section class="slide" aria-label="Predict Before You Run">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">🔮 Predict Before You Run!</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">فكر وجرب</span> 🧠</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Trace the <span class="code-term">if / else</span> &amp; Array Index! 👀</h2>
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">📝</span> What Prints?</div>
+            <pre class="code-box"><span class="tok-kw">let</span> heroes = [<span class="tok-str">"Flash"</span>, <span class="tok-str">"Sonic"</span>, <span class="tok-str">"Mario"</span>];
+<span class="tok-kw">let</span> score = <span class="tok-num">8</span>;
+
+<span class="tok-kw">if</span> (score &gt;= <span class="tok-num">10</span>) {
+  console.<span class="tok-fn">log</span>(heroes[<span class="tok-num">0</span>]);
+} <span class="tok-kw">else</span> {
+  score++;
+  console.<span class="tok-fn">log</span>(heroes[<span class="tok-num">1</span>] + <span class="tok-str">" "</span> + score);
+}</pre>
+            <button type="button" class="action-btn is-mint" onclick="document.getElementById('predict11-reveal').classList.toggle('is-shown')">▶ Reveal Trace</button>
+          </div>
+
+          <div class="card is-purple">
+            <div class="card-title"><span class="icon-badge">🕵️</span> Think Step-by-Step</div>
+            <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:0.96rem;">
+              <li>Is <span class="code-term">8 &gt;= 10</span> true or false?</li>
+              <li>Which item is <span class="code-term">heroes[1]</span>? (Remember: arrays start at <span class="code-term">0</span>!)</li>
+              <li>What does <span class="code-term">score++</span> change <span class="code-term">8</span> into?</li>
+            </ul>
+            <div id="predict11-reveal" class="reveal-box">
+              ✅ Output: <span class="code-term">Sonic 9</span> — <span class="code-term">8 &gt;= 10</span> is false, so <span class="code-term">else</span> runs! <span class="code-term">score++</span> makes it <span class="code-term">9</span>, and <span class="code-term">heroes[1]</span> is <span class="code-term">"Sonic"</span>! <span lang="ar" dir="rtl">عاش يا بطل!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 11 • Logic Tracing</span>
+        <span>Arrays always start counting at index 0 — just like Python lists!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">🛠️ Hands-On Build</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">يلا نبني!</span> 💻</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Mini-Project: Interactive Trivia Quiz OR Number Guesser 🎯</h2>
+        <div class="grid-2">
+          <div class="card" style="gap:9px;">
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">1</span>
+              <div><strong>HTML Setup:</strong> Add a question <span class="code-term">&lt;h2 id="q"&gt;</span>, an <span class="code-term">&lt;input id="ans"&gt;</span>, a Submit button, and <span class="code-term">&lt;p id="score"&gt;</span>.</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">2</span>
+              <div><strong>Arrays:</strong> Make two matching arrays: <span class="code-term">questions</span> and <span class="code-term">answers</span> (4+ questions about Space, Football, or Games!).</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">3</span>
+              <div><strong>Check Function:</strong> Read <span class="code-term">ans.value</span>, use <span class="code-term">if / else</span> to check if it matches, and run <span class="code-term">score++</span>!</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="step-badge">4</span>
+              <div><strong>Next Question:</strong> Increase <span class="code-term">index++</span> and show <span class="code-term">questions[index]</span>!</div>
+            </div>
+          </div>
+
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">⚡</span> Starter Quiz Logic</div>
+            <pre class="code-box"><span class="tok-kw">let</span> qs = [<span class="tok-str">"Capital of Egypt?"</span>, <span class="tok-str">"5 * 6 = ?"</span>];
+<span class="tok-kw">let</span> ans = [<span class="tok-str">"cairo"</span>, <span class="tok-str">"30"</span>];
+<span class="tok-kw">let</span> i = <span class="tok-num">0</span>, score = <span class="tok-num">0</span>;
+
+<span class="tok-kw">function</span> <span class="tok-fn">check</span>() {
+  <span class="tok-kw">let</span> user = document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"ans"</span>).value.<span class="tok-fn">toLowerCase</span>();
+  <span class="tok-kw">if</span> (user === ans[i]) {
+    score++;
+    document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"msg"</span>).innerHTML = <span class="tok-str">"Correct! 🌟"</span>;
+  } <span class="tok-kw">else</span> {
+    document.<span class="tok-fn">getElementById</span>(<span class="tok-str">"msg"</span>).innerHTML = <span class="tok-str">"Oops! 😅"</span>;
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 11 • Hands-On Build</span>
+        <span>Pro tip: .toLowerCase() makes "Cairo" and "cairo" both count as correct!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: JAVASCRIPT CHEAT SHEET -->
+    <section class="slide" aria-label="Logic and Arrays Cheat Sheet">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill">📋 Cheat Sheet</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">مرجع سريع</span> 📚</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">Logic, Inputs &amp; Arrays Cheat Sheet ⚡</h2>
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <div class="cheat-row" style="background:var(--th-surface-sky); font-weight:800;">
+            <span>Concept</span>
+            <span>JavaScript Code</span>
+          </div>
+          <div class="cheat-row">
+            <span>Read text from an <span class="code-term">&lt;input&gt;</span></span>
+            <span><span class="code-term">document.getElementById("box").value</span></span>
+          </div>
+          <div class="cheat-row">
+            <span>Convert text input to a Number</span>
+            <span><span class="code-term">Number(box.value)</span></span>
+          </div>
+          <div class="cheat-row">
+            <span>Compare two values</span>
+            <span><span class="code-term">if (a === b) { ... } else { ... }</span></span>
+          </div>
+          <div class="cheat-row">
+            <span>Add 1 to a score counter</span>
+            <span><span class="code-term">score++;</span> (same as <span class="code-term">score = score + 1;</span>)</span>
+          </div>
+          <div class="cheat-row">
+            <span>Array &amp; first item &amp; length</span>
+            <span><span class="code-term">let arr = ["A", "B"]; arr[0]; arr.length;</span></span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 11 • Quick Reference</span>
+        <span>Careful: = sets a variable, === checks if two things are equal!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: INTERACTIVE QUICK QUIZ -->
+    <section class="slide" aria-label="Interactive Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-purple">🏆 Quick Quiz</span>
+          <span class="ar-badge"><span lang="ar" dir="rtl">اختبر نفسك يا بطل!</span> 🎯</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <h2 class="slide-title">2 Logic &amp; Array Challenges! 🧠</h2>
+        <div class="grid-2">
+          <div class="quiz-card">
+            <p style="font-weight:800; font-size:1.02rem;">1. How do we read what a player typed inside <span class="code-term">&lt;input id="name"&gt;</span>?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 .innerHTML is for tags like &lt;h1&gt; or &lt;p&gt;, not &lt;input&gt;.">document.getElementById("name").innerHTML</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 Inputs store what the user types inside .value!">document.getElementById("name").value</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 .src is for image file paths.">document.getElementById("name").src</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-card">
+            <p style="font-weight:800; font-size:1.02rem;">2. Given <span class="code-term">let games = ["FIFA", "Minecraft", "Roblox"];</span>, what is <span class="code-term">games[2]</span>?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 &quot;FIFA&quot; is at index 0.">FIFA</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 &quot;Minecraft&quot; is at index 1.">Minecraft</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 0 = FIFA, 1 = Minecraft, 2 = Roblox!">Roblox</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 11 • Quick Quiz</span>
+        <span>Click an answer to get instant feedback!</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 9: DEMO & OPTIONAL SPARK -->
+    <section class="slide" aria-label="Demo and Optional Spark">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div class="header-meta">
+          <span class="lesson-pill is-orange">🎉 Recap &amp; Bonus Spark</span>
+          <a href="../../index.html" class="back-hub-btn">🏠 Back to Hub</a>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-mascot is-solo">
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <h2 class="slide-title">Your Webpage Can Think Now! 🧠</h2>
+            <div class="card is-mint">
+              <div class="card-title"><span class="icon-badge">✨</span> Bonus Spark Challenge</div>
+              <p style="font-size:0.98rem;">Add a <strong>"💡 Hint"</strong> button to your quiz or game, or add 2 trickier bonus questions to your array!</p>
+            </div>
+            <div class="card is-sky">
+              <div class="card-title"><span class="icon-badge">➡️</span> Next Week: Session 12 (Module 3 Finale!)</div>
+              <p style="font-size:0.98rem;"><strong>Mini-Game Capstone:</strong> Use countdown timers (<span class="code-term">setInterval</span>), high scores, and win/lose screens to build a playable game 100% by hand! 🎮</p>
+            </div>
+            <div>
+              <a href="../../index.html" class="action-btn" style="text-decoration:none;">🏠 Back to Course Hub</a>
+            </div>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_11_logic_inputs_arrays">
+              <div class="student-checklist-head">
+                <span>✅ Session 11 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="input_read"><span>Read user text from an &lt;input&gt; box with .value</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="if_array"><span>Use if/else logic and an array in my page</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="quiz_spark"><span>Test winning &amp; retry messages in my app</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 11 Complete! • Tech Hero Academy</span>
+        <span>Get ready for the Session 12 Capstone Game! 🚀</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <nav class="deck-controls" aria-label="Slide controls">
+    <div class="ctrl-group">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous slide" data-tip="Previous (Left)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter" aria-live="polite">1 / 9</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next slide" data-tip="Next (Right)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <span class="ctrl-sep" aria-hidden="true"></span>
+    <div class="ctrl-group">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay slide animations" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All slides overview" data-tip="Overview (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle fullscreen" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Keyboard shortcuts" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-label="Keyboard shortcuts">
+    <div class="clip-dialog-head">
+      <h2 style="font-size:1.25rem;">⌨️ Keyboard Shortcuts</h2>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next / Previous Slide</span><span><kbd>→</kbd> <kbd>←</kbd></span></div>
+      <div class="shortcut-row"><span>Replay Animations</span><kbd>R</kbd></div>
+      <div class="shortcut-row"><span>All Slides Overview</span><kbd>G</kbd></div>
+      <div class="shortcut-row"><span>Fullscreen</span><kbd>F</kbd></div>
+      <div class="shortcut-row"><span>Close Dialog</span><kbd>Esc</kbd></div>
+    </div>
+  </dialog>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    let secretNum = Math.floor(Math.random() * 20) + 1;
+    let demoTries = 0;
+
+    function resetDemoGuess() {
+      secretNum = Math.floor(Math.random() * 20) + 1;
+      demoTries = 0;
+      document.getElementById('demo-tries').textContent = '0';
+      document.getElementById('demo-guess-input').value = '';
+      document.getElementById('demo-guess-msg').textContent = 'New secret number picked (1-20)!';
+      document.getElementById('demo-guess-msg').style.color = '#15499F';
+    }
+
+    function checkDemoGuess() {
+      const val = Number(document.getElementById('demo-guess-input').value);
+      const msg = document.getElementById('demo-guess-msg');
+      if (!val || val < 1 || val > 20) {
+        msg.textContent = 'Type a number from 1 to 20!';
+        return;
+      }
+      demoTries++;
+      document.getElementById('demo-tries').textContent = demoTries;
+      if (val === secretNum) {
+        msg.textContent = `🎉 ممتاز! You got ${secretNum} in ${demoTries} tries!`;
+        msg.style.color = '#065F46';
+      } else if (val < secretNum) {
+        msg.textContent = '⬆️ Too low! Try higher!';
+        msg.style.color = '#9A4800';
+      } else {
+        msg.textContent = '⬇️ Too high! Try lower!';
+        msg.style.color = '#9A4800';
+      }
+    }
+
+    const demoTrivia = [
+      { q: "Q1: Which planet is called the Red Planet?", opts: ["Venus", "Mars", "Jupiter"], ans: 1 },
+      { q: "Q2: In Python & JS, what is the first index of an array?", opts: ["1", "0", "-1"], ans: 1 },
+      { q: "Q3: How many players are on one football team on the pitch?", opts: ["9", "10", "11"], ans: 2 }
+    ];
+    let tIdx = 0;
+    let tScore = 0;
+
+    function answerDemoTrivia(choiceIdx) {
+      const currentQ = demoTrivia[tIdx];
+      const msg = document.getElementById('demo-trivia-msg');
+      if (choiceIdx === currentQ.ans) {
+        tScore++;
+        msg.textContent = '✅ ممتاز! +1 Point!';
+        msg.style.color = '#065F46';
+      } else {
+        msg.textContent = '💡 Good try! Next question...';
+        msg.style.color = '#9A4800';
+      }
+      tIdx = (tIdx + 1) % demoTrivia.length;
+      document.getElementById('demo-trivia-score').textContent = tScore;
+      document.getElementById('demo-trivia-idx').textContent = tIdx;
+      document.getElementById('demo-trivia-q').textContent = demoTrivia[tIdx].q;
+      const btns = document.querySelectorAll('#demo-trivia-q ~ div .action-btn');
+      btns.forEach((b, i) => { b.textContent = demoTrivia[tIdx].opts[i]; });
+    }
+  </script>
+</body>
+</html>

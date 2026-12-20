@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ali's Web Development &amp; Vibe Coding Hub | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="templates/tech_hero_slides.css">
+  <style>
+    html {
+      background: #E9F3FE;
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      display: block;
+      min-block-size: 100dvh;
+      padding: 0;
+      margin: 0;
+      background-color: var(--th-canvas);
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(14, 219, 239, 0.16) 0%, transparent 32%),
+        radial-gradient(circle at 90% 12%, rgba(255, 183, 3, 0.15) 0%, transparent 28%),
+        radial-gradient(circle at 82% 76%, rgba(124, 58, 237, 0.08) 0%, transparent 34%);
+      color: var(--th-navy);
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--th-font-en);
+    }
+
+    [lang="ar"] {
+      font-family: var(--th-font-ar);
+      unicode-bidi: isolate;
+    }
+
+    .ar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--th-font-ar);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: var(--th-radius-pill);
+      background: var(--th-surface-sky);
+      border: 1.5px solid var(--th-sky);
+      color: var(--th-cobalt-text);
+    }
+
+    .ar-inline {
+      font-family: var(--th-font-ar);
+      font-weight: 800;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: -100px;
+      inset-inline-start: 16px;
+      z-index: 100;
+      background: var(--th-navy);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--th-radius-pill);
+      font-weight: 800;
+      text-decoration: none;
+      transition: inset-block-start 0.15s ease;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 14px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .hub-shell {
+      inline-size: min(1280px, 100%);
+      margin-inline: auto;
+      padding-block: 18px 56px;
+      padding-inline: clamp(14px, 3vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Sticky Topbar */
+    .hub-topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-pill);
+      padding: 8px 16px;
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-chip img {
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid var(--th-border);
+    }
+
+    .brand-chip-title {
+      font-family: var(--th-font-en);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      color: var(--th-navy);
+    }
+
+    .hub-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--th-surface-sky);
+      border: 2px solid var(--th-sky);
+      color: var(--th-cobalt-text);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--th-surface-mint);
+      border: 2px solid var(--th-mint);
+      color: var(--th-mint-text);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .progress-mini-track {
+      inline-size: 68px;
+      block-size: 8px;
+      background: rgba(16, 185, 129, 0.22);
+      border-radius: var(--th-radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-mini-fill {
+      block-size: 100%;
+      inline-size: 0%;
+      background: var(--th-mint);
+      border-radius: var(--th-radius-pill);
+      transition: inline-size 0.28s ease;
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-block-size: 42px;
+      background: var(--th-surface);
+      border: 1.5px solid var(--th-border);
+      color: var(--th-muted);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--th-rose);
+      color: var(--th-rose-text);
+      background: #FFF1F2;
+    }
+
+    /* Hero Banner */
+    .hub-hero {
+      position: relative;
+      background-color: #FDFEFF;
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(255, 183, 3, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 14% 85%, rgba(14, 219, 239, 0.18) 0%, transparent 44%),
+        radial-gradient(rgba(29, 104, 212, 0.045) 1px, transparent 1px),
+        linear-gradient(135deg, #FFFFFF 0%, #EDF7FF 58%, #E6FAFC 100%);
+      background-size: auto, auto, 22px 22px, auto;
+      border: 1.5px solid rgba(186, 214, 247, 0.95);
+      border-radius: var(--th-radius-xl);
+      padding: clamp(22px, 3.2vw, 36px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 24px 60px rgba(1, 12, 42, 0.09),
+        0 4px 16px rgba(29, 104, 212, 0.06);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      justify-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      max-inline-size: 76ch;
+      inline-size: 100%;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--th-surface-orange);
+      border: 2px solid var(--th-amber);
+      color: var(--th-orange-text);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--th-navy);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+      max-inline-size: 66ch;
+      line-height: 1.55;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-block-start: 2px;
+    }
+
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--th-navy);
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .stat-badge.is-sky { border-color: var(--th-sky); background: var(--th-surface-sky); color: var(--th-cobalt-text); }
+    .stat-badge.is-orange { border-color: var(--th-amber); background: var(--th-surface-orange); color: var(--th-orange-text); }
+    .stat-badge.is-purple { border-color: #C4B5FD; background: var(--th-surface-purple); color: var(--th-purple-text); }
+    .stat-badge.is-teal { border-color: var(--th-teal); background: var(--th-surface-teal); color: var(--th-teal-text); }
+
+    .hero-progress-card {
+      inline-size: 100%;
+      max-inline-size: 620px;
+      text-align: start;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .hero-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--th-navy);
+    }
+
+    .hero-progress-track {
+      inline-size: 100%;
+      block-size: 12px;
+      background: #E2EEF9;
+      border-radius: var(--th-radius-pill);
+      overflow: hidden;
+      border: 1px solid var(--th-border);
+    }
+
+    .hero-progress-fill {
+      block-size: 100%;
+      inline-size: 0%;
+      background: linear-gradient(90deg, var(--th-teal) 0%, var(--th-cobalt) 55%, var(--th-mint) 100%);
+      border-radius: var(--th-radius-pill);
+      transition: inline-size 0.3s ease;
+    }
+
+
+    /* Section Headings */
+    .section-card {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-xl);
+      padding: clamp(18px, 2.5vw, 26px);
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-head-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1 1 280px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--th-navy);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--th-muted);
+    }
+
+    /* Collapse Controls & Smooth Disclosure Panels */
+    .collapse-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 12px 18px;
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .collapse-toolbar-label {
+      font-family: var(--th-font-en);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--th-navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .collapse-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .collapse-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-block-size: 40px;
+      padding: 6px 14px;
+      border-radius: var(--th-radius-pill);
+      border: 2px solid var(--th-border);
+      background: var(--th-canvas);
+      color: var(--th-navy);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .collapse-all-btn:hover {
+      background: var(--th-surface-sky);
+      border-color: var(--th-cobalt);
+      transform: translateY(-1px);
+    }
+
+    .section-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-block-size: 42px;
+      padding: 7px 14px;
+      border-radius: var(--th-radius-pill);
+      border: 2px solid var(--th-border);
+      background: var(--th-canvas);
+      color: var(--th-navy);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .section-toggle-btn:hover {
+      background: var(--th-surface-sky);
+      border-color: var(--th-cobalt);
+    }
+
+    .section-toggle-btn:focus-visible,
+    .collapse-all-btn:focus-visible,
+    .lesson-link-btn:focus-visible {
+      outline: 3px solid var(--th-orange);
+      outline-offset: 2px;
+    }
+
+    .toggle-chevron {
+      inline-size: 16px;
+      block-size: 16px;
+      transition: transform 0.24s ease;
+      flex-shrink: 0;
+    }
+
+    .section-toggle-btn[aria-expanded="false"] .toggle-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .collapsible-panel {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.28s ease, opacity 0.22s ease;
+    }
+
+    .collapsible-panel[data-collapsed="true"] {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-block-start: -10px;
+    }
+
+    .collapsible-inner {
+      overflow: hidden;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .collapsible-panel[data-collapsed="true"] > .collapsible-inner {
+      visibility: hidden;
+    }
+
+    /* How Each Session Works Strip */
+    .rhythm-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rhythm-step {
+      background: var(--th-canvas);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rhythm-step.is-orange { background: var(--th-surface-orange); border-color: var(--th-amber); }
+    .rhythm-step.is-sky { background: var(--th-surface-sky); border-color: var(--th-sky); }
+    .rhythm-step.is-teal { background: var(--th-surface-teal); border-color: var(--th-teal); }
+    .rhythm-step.is-mint { background: var(--th-surface-mint); border-color: var(--th-mint); }
+
+    .rhythm-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rhythm-num {
+      font-family: var(--th-font-en);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: var(--th-radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(1, 12, 42, 0.12);
+      color: var(--th-navy);
+    }
+
+    .rhythm-mins {
+      font-family: var(--th-font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--th-navy-2);
+    }
+
+    .rhythm-step h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--th-navy);
+    }
+
+    .rhythm-step p {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+      line-height: 1.45;
+    }
+
+    /* Search & Filter Controls */
+    .controls-panel {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-xl);
+      padding: 18px 20px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 320px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      inset-inline-start: 14px;
+      inline-size: 18px;
+      block-size: 18px;
+      color: var(--th-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      inline-size: 100%;
+      min-block-size: 44px;
+      padding: 10px 44px 10px 42px;
+      border-radius: var(--th-radius-pill);
+      border: 2px solid var(--th-border);
+      background: var(--th-canvas);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--th-navy);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--th-cobalt);
+      background: #FFFFFF;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      inset-inline-end: 8px;
+      inline-size: 32px;
+      block-size: 32px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--th-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .clear-search-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .results-count {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--th-muted);
+      white-space: nowrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-block-size: 42px;
+      padding: 7px 14px;
+      border-radius: var(--th-radius-pill);
+      border: 2px solid var(--th-border);
+      background: var(--th-canvas);
+      color: var(--th-navy-2);
+      font-weight: 800;
+      font-size: 0.87rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--th-cobalt);
+      background: var(--th-surface-sky);
+      transform: translateY(-1px);
+    }
+
+    .filter-tab[aria-pressed="true"] {
+      background: var(--th-navy);
+      border-color: var(--th-navy);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(1, 12, 42, 0.18);
+    }
+
+    /* Module Banner Banner Strip */
+    .module-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .module-mini {
+      border-radius: var(--th-radius-lg);
+      padding: 13px 15px;
+      border: 2px solid var(--th-border);
+      background: var(--th-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .module-mini.mod-1 { border-color: var(--th-teal); background: var(--th-surface-teal); }
+    .module-mini.mod-2 { border-color: var(--th-sky); background: var(--th-surface-sky); }
+    .module-mini.mod-3 { border-color: var(--th-amber); background: var(--th-surface-orange); }
+    .module-mini.mod-4 { border-color: #C4B5FD; background: var(--th-surface-purple); }
+
+    .module-mini-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--th-navy-2);
+    }
+
+    .module-mini-name {
+      font-family: var(--th-font-en);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--th-navy);
+    }
+
+    .module-mini-goal {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+      line-height: 1.4;
+    }
+
+    /* Sessions Grid */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .lesson-card {
+      position: relative;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-xl);
+      padding: 18px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--th-cobalt);
+      box-shadow: var(--th-shadow-card);
+    }
+
+    .lesson-card.is-completed {
+      border-color: var(--th-mint);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FCF8 100%);
+    }
+
+    .lesson-card[hidden] {
+      display: none !important;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .session-num {
+      font-family: var(--th-font-mono);
+      font-weight: 700;
+      font-size: 0.84rem;
+      background: var(--th-navy);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 4px 10px;
+    }
+
+    .module-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      border-radius: var(--th-radius-pill);
+      padding: 4px 11px;
+      border: 1.5px solid transparent;
+    }
+
+    .module-badge.mod-1 { background: var(--th-surface-teal); border-color: var(--th-teal); color: var(--th-teal-text); }
+    .module-badge.mod-2 { background: var(--th-surface-sky); border-color: var(--th-sky); color: var(--th-cobalt-text); }
+    .module-badge.mod-3 { background: var(--th-surface-orange); border-color: var(--th-amber); color: var(--th-orange-text); }
+    .module-badge.mod-4 { background: var(--th-surface-purple); border-color: #C4B5FD; color: var(--th-purple-text); }
+
+    .complete-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-block-size: 42px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--th-muted);
+      padding: 4px 10px;
+      border-radius: var(--th-radius-pill);
+      border: 1.5px solid var(--th-border);
+      background: var(--th-canvas);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .complete-toggle input {
+      position: absolute;
+      opacity: 0;
+      inline-size: 1px;
+      block-size: 1px;
+      pointer-events: none;
+    }
+
+    .complete-box {
+      inline-size: 20px;
+      block-size: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--th-border);
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .complete-toggle input:focus-visible + .complete-box {
+      outline: 3px solid var(--th-orange);
+      outline-offset: 2px;
+    }
+
+    .complete-toggle input:checked + .complete-box {
+      background: var(--th-mint);
+      border-color: var(--th-mint);
+      color: #FFFFFF;
+    }
+
+    .lesson-card.is-completed .complete-toggle {
+      background: var(--th-surface-mint);
+      border-color: var(--th-mint);
+      color: var(--th-mint-text);
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--th-navy);
+    }
+
+    .card-summary {
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+      line-height: 1.48;
+    }
+
+    .outcome-box {
+      background: var(--th-canvas);
+      border: 1.5px solid var(--th-border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--th-navy);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-block-start: 2px;
+    }
+
+    .tool-chip {
+      font-family: var(--th-font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--th-surface-sky);
+      color: var(--th-cobalt-text);
+      border: 1px solid var(--th-border);
+      border-radius: 8px;
+      padding: 2px 8px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-block-start: 10px;
+      border-block-start: 1.5px solid rgba(200, 221, 245, 0.7);
+    }
+
+    .card-action-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-tag {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--th-muted);
+    }
+
+    .lesson-card.is-completed .status-tag {
+      color: var(--th-mint-text);
+    }
+
+    .plan-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-block-size: 40px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      border: 2px solid var(--th-border);
+      background: var(--th-canvas);
+      color: var(--th-navy);
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .plan-btn:hover {
+      background: var(--th-surface-sky);
+      border-color: var(--th-cobalt);
+      transform: translateY(-1px);
+    }
+
+    .lesson-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-block-size: 40px;
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(29, 104, 212, 0.22);
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .lesson-link-btn:hover {
+      background: #1655B3;
+      transform: translateY(-1px);
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--th-surface);
+      border: 2px dashed var(--th-border);
+      border-radius: var(--th-radius-xl);
+      padding: 38px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-btn {
+      min-block-size: 42px;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--th-radius-pill);
+      padding: 9px 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Vibe Coding Rules & Interactive Blueprint Prompt Builder */
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rule-item {
+      background: var(--th-canvas);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 13px 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .rule-item.is-safety {
+      background: #FFF1F2;
+      border-color: #FECDD3;
+    }
+
+    .rule-num {
+      flex-shrink: 0;
+      inline-size: 30px;
+      block-size: 30px;
+      border-radius: 50%;
+      background: var(--th-purple);
+      color: #FFFFFF;
+      font-family: var(--th-font-en);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rule-item.is-safety .rule-num {
+      background: var(--th-rose);
+    }
+
+    .rule-item h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-block-end: 3px;
+    }
+
+    .rule-item p {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+      line-height: 1.45;
+    }
+
+    .builder-card {
+      background: linear-gradient(155deg, #FFFFFF 0%, #F3EEFF 100%);
+      border: 2px solid #C4B5FD;
+      border-radius: var(--th-radius-xl);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .preset-btn {
+      min-block-size: 36px;
+      padding: 5px 12px;
+      border-radius: var(--th-radius-pill);
+      border: 1.5px solid #C4B5FD;
+      background: #FFFFFF;
+      color: var(--th-purple-text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--th-surface-purple);
+      border-color: var(--th-purple);
+    }
+
+    .builder-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--th-purple-text);
+    }
+
+    .field-group input {
+      min-block-size: 40px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #C4B5FD;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--th-navy);
+    }
+
+    .prompt-output-box {
+      background: var(--th-navy);
+      color: #F8FAFC;
+      border-radius: var(--th-radius-lg);
+      padding: 14px;
+      font-family: var(--th-font-mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .builder-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      min-block-size: 42px;
+      padding: 8px 16px;
+      border-radius: var(--th-radius-pill);
+      border: none;
+      background: var(--th-purple);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .copy-btn:hover {
+      background: #6D28D9;
+    }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tool-card {
+      background: var(--th-canvas);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tool-stage {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--th-cobalt-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tool-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .tool-card p {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+      line-height: 1.48;
+    }
+
+    /* Native Dialog */
+    dialog.session-dialog {
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-xl);
+      padding: 0;
+      inline-size: min(680px, calc(100vw - 28px));
+      max-block-size: 88dvh;
+      background: #FFFFFF;
+      color: var(--th-navy);
+      box-shadow: 0 28px 70px rgba(1, 12, 42, 0.25);
+      overflow: hidden;
+    }
+
+    dialog.session-dialog::backdrop {
+      background: rgba(1, 12, 42, 0.52);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-shell {
+      display: flex;
+      flex-direction: column;
+      max-block-size: 88dvh;
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      background: var(--th-canvas);
+      border-block-end: 2px solid var(--th-border);
+    }
+
+    .dialog-close {
+      min-inline-size: 42px;
+      min-block-size: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--th-border);
+      background: #FFFFFF;
+      color: var(--th-navy);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dialog-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dialog-block {
+      background: var(--th-canvas);
+      border: 1.5px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dialog-block h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--th-cobalt-text);
+    }
+
+    .dialog-rhythm-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+    }
+
+    .dialog-foot {
+      padding: 14px 22px;
+      border-block-start: 2px solid var(--th-border);
+      background: var(--th-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    .hub-footer {
+      text-align: center;
+      padding: 18px 16px;
+      color: var(--th-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-block-start: 2px solid rgba(200, 221, 245, 0.75);
+    }
+
+    @media (max-width: 960px) {
+      .rhythm-grid,
+      .module-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .vibe-grid {
+        grid-template-columns: 1fr;
+      }
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hub-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-copy {
+        align-items: center;
+      }
+      .hero-stats {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .rhythm-grid,
+      .module-overview-grid,
+      .builder-fields,
+      .lessons-grid {
+        grid-template-columns: 1fr;
+      }
+      .hub-topbar {
+        border-radius: var(--th-radius-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lesson-card, .filter-tab, .plan-btn, .lesson-link-btn, .skip-link, .collapsible-panel, .toggle-chevron {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="hub-shell">
+    <header class="hub-topbar" aria-label="Course navigation bar">
+      <div class="brand-chip">
+        <img src="templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+        <span class="brand-chip-title">TECH HERO ACADEMY</span>
+      </div>
+
+      <div class="hub-topbar-right">
+        <span class="course-pill"><span lang="ar" dir="rtl">أهلاً يا علي!</span> • Web &amp; Vibe Coding (Age 10)</span>
+        <div class="progress-pill" aria-live="polite">
+          <span id="top-progress-text">1 / 16 Done</span>
+          <div class="progress-mini-track" aria-hidden="true">
+            <div class="progress-mini-fill" id="top-progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="reset-btn" id="reset-progress-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="flex flex-col gap-6">
+      <!-- Hero Banner -->
+      <section class="hub-hero" aria-labelledby="course-heading">
+        <div class="hero-copy">
+          <span class="hero-kicker">16-Session Interactive Course Hub • <span lang="ar" dir="rtl">يلا نبدأ!</span></span>
+          <h1 id="course-heading" class="hero-title">Ali's Web Development &amp; Vibe Coding Hub</h1>
+          <p class="hero-sub">
+            Your Learning Journey: build real webpages, style cool cards, code mini-games, and create with AI — all around games, sports, space, and your favorite shows. Building on your 10-session Python foundation — <span class="ar-inline" lang="ar" dir="rtl">ممتاز يا بطل!</span>
+          </p>
+
+          <div class="hero-stats">
+            <span class="stat-badge is-teal">Student: Ali (Age 10)</span>
+            <span class="stat-badge is-sky">Prereq: 10-Session Python</span>
+            <span class="stat-badge is-orange">Self-Paced Study Hub</span>
+            <span class="stat-badge is-purple">4 Months • 16 Sessions</span>
+          </div>
+
+          <div class="hero-progress-card">
+            <div class="hero-progress-head">
+              <span>Course Progress (Saved on this device)</span>
+              <span id="hero-progress-label">6% • 1 of 16 sessions completed</span>
+            </div>
+            <div class="hero-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="1" aria-label="Course completion progress" id="hero-progressbar">
+              <div class="hero-progress-fill" id="hero-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Expand / Collapse All Control -->
+      <div class="collapse-toolbar" role="region" aria-label="Expand or collapse course sections">
+        <span class="collapse-toolbar-label">
+          <span>Course Sections</span>
+          <span class="ar-pill" lang="ar" dir="rtl">أقسام الكورس</span>
+        </span>
+        <div class="collapse-toolbar-actions">
+          <button type="button" class="collapse-all-btn" id="expand-all-btn">
+            <span>Expand All</span>
+            <span class="ar-inline" lang="ar" dir="rtl">توسيع الكل</span>
+          </button>
+          <button type="button" class="collapse-all-btn" id="collapse-all-btn">
+            <span>Collapse All</span>
+            <span class="ar-inline" lang="ar" dir="rtl">طي الكل</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- How Each Session Works -->
+      <section class="section-card" aria-labelledby="rhythm-heading">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 id="rhythm-heading" class="section-title">
+              <span>How Each Session Works</span>
+              <span class="ar-pill" lang="ar" dir="rtl">كيف يعمل كل درس</span>
+            </h2>
+            <p class="section-subtitle">Your simple 4-step loop in every deck — warm up, learn the idea, build something awesome, and show it off!</p>
+          </div>
+          <button type="button" class="section-toggle-btn" data-collapse-toggle aria-expanded="true" aria-controls="rhythm-panel">
+            <span class="toggle-text">Collapse</span>
+            <svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div id="rhythm-panel" class="collapsible-panel" data-collapsed="false">
+          <div class="collapsible-inner">
+            <div class="rhythm-grid">
+              <article class="rhythm-step is-orange">
+                <div class="rhythm-top">
+                  <span class="rhythm-num">Part 1 • <span lang="ar" dir="rtl">صيد الأخطاء</span></span>
+                  <span class="rhythm-mins">Step 1</span>
+                </div>
+                <h3>Warm-Up &amp; Bug Hunt</h3>
+                <p>Fix one intentional bug in last week's code or answer 2 quick visual questions.</p>
+              </article>
+              <article class="rhythm-step is-sky">
+                <div class="rhythm-top">
+                  <span class="rhythm-num">Part 2 • <span lang="ar" dir="rtl">الدرس السريع</span></span>
+                  <span class="rhythm-mins">Step 2</span>
+                </div>
+                <h3>Core Concept</h3>
+                <p>Explore 1–2 new concepts live. Change a value and predict what happens before you run it!</p>
+              </article>
+              <article class="rhythm-step is-teal">
+                <div class="rhythm-top">
+                  <span class="rhythm-num">Part 3 • <span lang="ar" dir="rtl">وقت البناء</span></span>
+                  <span class="rhythm-mins">Step 3</span>
+                </div>
+                <h3>Hands-On Build</h3>
+                <p>You are in the driver's seat! Customize text, colors, and images to make every project your own.</p>
+              </article>
+              <article class="rhythm-step is-mint">
+                <div class="rhythm-top">
+                  <span class="rhythm-num">Part 4 • <span lang="ar" dir="rtl">عرض البطل</span></span>
+                  <span class="rhythm-mins">Step 4</span>
+                </div>
+                <h3>Recap &amp; Bonus Spark</h3>
+                <p>Test what works, celebrate your win, and try one optional bonus spark whenever you feel like it.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Modules At a Glance -->
+      <section class="section-card" aria-labelledby="modules-heading">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 id="modules-heading" class="section-title">
+              <span>4-Module Journey</span>
+              <span class="ar-pill" lang="ar" dir="rtl">رحلة الـ ٤ مراحل</span>
+            </h2>
+            <p class="section-subtitle">From HTML skeletons and CSS design to JavaScript games and thoughtful AI Vibe Coding.</p>
+          </div>
+          <button type="button" class="section-toggle-btn" data-collapse-toggle aria-expanded="true" aria-controls="modules-panel">
+            <span class="toggle-text">Collapse</span>
+            <svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div id="modules-panel" class="collapsible-panel" data-collapsed="false">
+          <div class="collapsible-inner">
+            <div class="module-overview-grid">
+              <div class="module-mini mod-1">
+                <span class="module-mini-tag">Module 1 • Sessions 01–04 • <span lang="ar" dir="rtl">أساسيات الويب</span></span>
+                <h3 class="module-mini-name">Web &amp; HTML</h3>
+                <p class="module-mini-goal">Demystify how the web works and build a real 3-page personal mini-wiki from scratch.</p>
+              </div>
+              <div class="module-mini mod-2">
+                <span class="module-mini-tag">Module 2 • Sessions 05–08 • <span lang="ar" dir="rtl">تصميم الألوان</span></span>
+                <h3 class="module-mini-name">CSS Design</h3>
+                <p class="module-mini-goal">Turn plain HTML skeletons into colorful trading cards, Flexbox galleries, and animated showcases.</p>
+              </div>
+              <div class="module-mini mod-3">
+                <span class="module-mini-tag">Module 3 • Sessions 09–12 • <span lang="ar" dir="rtl">سحر الجافاسكريبت</span></span>
+                <h3 class="module-mini-name">JavaScript</h3>
+                <p class="module-mini-goal">Bridge Ali's Python logic to the browser to build interactive quizzes and arcade games by hand.</p>
+              </div>
+              <div class="module-mini mod-4">
+                <span class="module-mini-tag">Module 4 • Sessions 13–16 • <span lang="ar" dir="rtl">البرمجة الذكية</span></span>
+                <h3 class="module-mini-name">AI Vibe Coding</h3>
+                <p class="module-mini-goal">Graduate from coder to creator-director—prompting, debugging, remixing, and publishing live.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16 Course Sessions (Search, Filter & Cards) -->
+      <section class="section-card" aria-labelledby="sessions-heading">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 id="sessions-heading" class="section-title">
+              <span>16 Course Sessions</span>
+              <span class="ar-pill" lang="ar" dir="rtl">الدروس الـ ١٦ • افتح الدرس</span>
+            </h2>
+            <p class="section-subtitle">Search, filter, track progress, read the session plan (<span class="ar-inline" lang="ar" dir="rtl">خطة الحصة</span>), or launch any interactive lesson deck (<span class="ar-inline" lang="ar" dir="rtl">افتح الدرس</span>).</p>
+          </div>
+          <button type="button" class="section-toggle-btn" data-collapse-toggle aria-expanded="true" aria-controls="sessions-panel">
+            <span class="toggle-text">Collapse</span>
+            <svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div id="sessions-panel" class="collapsible-panel" data-collapsed="false">
+          <div class="collapsible-inner">
+            <div class="controls-panel" aria-label="Search and filter sessions">
+              <div class="search-row">
+                <div class="search-box">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                  </svg>
+                  <label for="lesson-search" class="visually-hidden">Search sessions by title, concept, or mini-project</label>
+                  <input
+                    id="lesson-search"
+                    class="search-input"
+                    type="search"
+                    placeholder="Search sessions by topic, tag, or mini-project (e.g., Flexbox, DNS, Python, Blueprint)..."
+                    autocomplete="off"
+                  >
+                  <button type="button" class="clear-search-btn" id="clear-search-btn" aria-label="Clear search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="results-count" id="results-count" aria-live="polite">Showing 16 of 16 sessions</div>
+              </div>
+
+              <div class="filter-tabs" role="group" aria-label="Filter by module or status">
+                <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All Sessions (16)</button>
+                <button type="button" class="filter-tab" data-filter="1" aria-pressed="false">Module 1: Web &amp; HTML</button>
+                <button type="button" class="filter-tab" data-filter="2" aria-pressed="false">Module 2: CSS Design</button>
+                <button type="button" class="filter-tab" data-filter="3" aria-pressed="false">Module 3: JavaScript</button>
+                <button type="button" class="filter-tab" data-filter="4" aria-pressed="false">Module 4: Vibe Coding</button>
+                <button type="button" class="filter-tab" data-filter="completed" aria-pressed="false">Completed</button>
+                <button type="button" class="filter-tab" data-filter="pending" aria-pressed="false">Up Next</button>
+              </div>
+            </div>
+
+            <div class="lessons-grid" id="lessons-grid"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <p class="font-display" style="font-size: 1.25rem; font-weight: 700;">No matching sessions found</p>
+              <p style="color: var(--th-muted); font-weight: 600;">Try clearing your search or switching back to All Sessions.</p>
+              <button type="button" class="empty-btn" id="empty-reset-btn">Show All 16 Sessions</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vibe Coding Rules & Interactive Blueprint Prompt Builder -->
+      <section class="section-card" aria-labelledby="vibe-heading">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 id="vibe-heading" class="section-title">
+              <span>Vibe Coding Rules &amp; 4-Part Blueprint Builder</span>
+              <span class="ar-pill" lang="ar" dir="rtl">قواعد الـ Vibe Coding</span>
+            </h2>
+            <p class="section-subtitle">Practice the 4 golden rules and build clean, safe AI prompts right here (<span class="ar-inline" lang="ar" dir="rtl">مهندس الأوامر الذكية</span>).</p>
+          </div>
+          <button type="button" class="section-toggle-btn" data-collapse-toggle aria-expanded="true" aria-controls="vibe-panel">
+            <span class="toggle-text">Collapse</span>
+            <svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div id="vibe-panel" class="collapsible-panel" data-collapsed="false">
+          <div class="collapsible-inner">
+            <div class="vibe-grid">
+              <ol class="rules-list">
+                <li class="rule-item">
+                  <span class="rule-num">1</span>
+                  <div>
+                    <h3>Prompt Like a Blueprint (4-Part Formula)</h3>
+                    <p>Specify <strong>What</strong> (exact app/game), <strong>Look</strong> (colors &amp; vibe), <strong>Rules</strong> (controls, lives, scoring), and <strong>Level</strong> (one simple HTML file with short beginner-friendly comments).</p>
+                  </div>
+                </li>
+                <li class="rule-item">
+                  <span class="rule-num">2</span>
+                  <div>
+                    <h3>One Change at a Time</h3>
+                    <p>Request one small upgrade per prompt and test it before asking for the next feature.</p>
+                  </div>
+                </li>
+                <li class="rule-item">
+                  <span class="rule-num">3</span>
+                  <div>
+                    <h3>The 5-Second Manual Fix Rule</h3>
+                    <p>For simple tweaks (titles, colors, text, game speed), find the line in the code and change it by hand instead of re-prompting.</p>
+                  </div>
+                </li>
+                <li class="rule-item is-safety">
+                  <span class="rule-num">4</span>
+                  <div>
+                    <h3>Online Safety First • <span class="ar-inline" lang="ar" dir="rtl">الأمان أولاً</span></h3>
+                    <p>Never type real full names, school names, phone numbers, home addresses, or personal photos into AI tools or public websites.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="builder-card" aria-label="Interactive 4-Part Blueprint Prompt Builder">
+                <div class="preset-row">
+                  <span style="font-weight: 800; font-size: 0.85rem; color: var(--th-purple-text);">Try a Preset (<span class="ar-inline" lang="ar" dir="rtl">جرب مثال</span>):</span>
+                  <button type="button" class="preset-btn" data-preset="space">Space Asteroid Dodge</button>
+                  <button type="button" class="preset-btn" data-preset="soccer">Penalty Shootout</button>
+                  <button type="button" class="preset-btn" data-preset="quiz">Space Trivia Showdown</button>
+                </div>
+
+                <div class="builder-fields">
+                  <div class="field-group">
+                    <label for="bp-what">1. What (Exact app or game)</label>
+                    <input id="bp-what" type="text" value="a space asteroid dodge game">
+                  </div>
+                  <div class="field-group">
+                    <label for="bp-look">2. Look (Colors, theme, vibe)</label>
+                    <input id="bp-look" type="text" value="dark neon space background with glowing stars">
+                  </div>
+                  <div class="field-group">
+                    <label for="bp-rules">3. Rules (Controls, lives, scoring)</label>
+                    <input id="bp-rules" type="text" value="arrow keys to move, 3 lives, score goes up every second">
+                  </div>
+                  <div class="field-group">
+                    <label for="bp-level">4. Level (Code format)</label>
+                    <input id="bp-level" type="text" value="one simple HTML file with short beginner-friendly comments">
+                  </div>
+                </div>
+
+                <div class="prompt-output-box" id="bp-output" aria-live="polite"></div>
+
+                <div class="builder-footer">
+                  <span style="font-size: 0.82rem; font-weight: 700; color: var(--th-purple-text);">Safety check: No personal info inside your prompt!</span>
+                  <button type="button" class="copy-btn" id="bp-copy-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                    </svg>
+                    <span id="bp-copy-label">Copy Blueprint Prompt • <span lang="ar" dir="rtl">نسخ الأمر</span></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recommended Kid-Friendly Tools -->
+      <section class="section-card" aria-labelledby="tools-heading">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 id="tools-heading" class="section-title">
+              <span>Recommended Kid-Friendly Tools</span>
+              <span class="ar-pill" lang="ar" dir="rtl">أدواتنا الذكية</span>
+            </h2>
+            <p class="section-subtitle">Lightweight, visual-first tools that make building fun and fast.</p>
+          </div>
+          <button type="button" class="section-toggle-btn" data-collapse-toggle aria-expanded="true" aria-controls="tools-panel">
+            <span class="toggle-text">Collapse</span>
+            <svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div id="tools-panel" class="collapsible-panel" data-collapsed="false">
+          <div class="collapsible-inner">
+            <div class="tools-grid">
+              <article class="tool-card">
+                <span class="tool-stage">HTML / CSS / JS Practice</span>
+                <h3>CodePen or VS Code + Live Server</h3>
+                <p>Instant live preview beside the code with minimal setup friction so you see every edit immediately.</p>
+              </article>
+              <article class="tool-card">
+                <span class="tool-stage">AI Vibe Coding</span>
+                <h3>Gemini Canvas</h3>
+                <p>Generates single-file interactive HTML/CSS/JS with a live preview right next to the code for easy reading and 5-second tweaks.</p>
+              </article>
+              <article class="tool-card">
+                <span class="tool-stage">Free Live Publishing</span>
+                <h3>Netlify Drop or GitHub Pages</h3>
+                <p>Drag-and-drop folder publishing in seconds to get a real shareable URL for family Demo Day.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="hub-footer">
+      Tech Hero Academy • Ali's Web Development &amp; Vibe Coding Roadmap (16 Sessions) • <span class="ar-inline" lang="ar" dir="rtl">بالتوفيق يا بطل!</span>
+    </footer>
+  </div>
+
+  <!-- Native Session Detail Dialog -->
+  <dialog class="session-dialog" id="session-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <div id="dialog-badges" style="display: flex; gap: 8px; flex-wrap: wrap; margin-block-end: 6px;"></div>
+          <h2 id="dialog-title" class="font-display" style="font-size: 1.4rem; font-weight: 700;"></h2>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close-btn" aria-label="Close session plan">✕</button>
+      </div>
+      <div class="dialog-body" id="dialog-body"></div>
+      <div class="dialog-foot">
+        <label class="complete-toggle" id="dialog-complete-wrap">
+          <input type="checkbox" id="dialog-complete-checkbox">
+          <span class="complete-box" aria-hidden="true">✓</span>
+          <span id="dialog-complete-text">Mark Session Completed</span>
+        </label>
+        <div class="card-action-btns">
+          <a class="lesson-link-btn" id="dialog-open-lesson-link" href="lessons/session_01_how_the_web_works/slides.html">
+            Open Lesson • <span lang="ar" dir="rtl">افتح الدرس</span>
+          </a>
+          <button type="button" class="plan-btn" id="dialog-done-btn">Close Plan</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ali_web_vibe_progress_v1';
+
+      const SESSIONS = [
+        {
+          id: '01',
+          lessonHref: 'lessons/session_01_how_the_web_works/slides.html',
+          module: 1,
+          moduleName: 'Module 1: Web & HTML',
+          title: 'How the Web Works (Theory + DevTools)',
+          shortFocus: 'Web theory (Client/Server, DNS) + DevTools "Hacker Mode"',
+          outcome: 'First 3-line HTML page (index.html)',
+          details: 'Internet vs. Web, Client & Server (Restaurant Analogy), DNS (Phonebook Analogy), HTML/CSS/JS (Human Body Analogy), DevTools "Hacker Mode" + stripping CSS, and creating index.html.',
+          chips: ['Client/Server', 'DNS', 'DevTools', 'index.html'],
+          defaultDone: true,
+          warmup: 'Look at 2 favorite websites and guess what happens when you press Enter on a URL.',
+          miniLesson: 'Explore the Restaurant (Client/Server), Phonebook (DNS), and Human Body (HTML/CSS/JS) analogies, then toggle CSS off in DevTools.',
+          build: 'Use DevTools "Hacker Mode" to edit headlines live, then write your very first 3-line index.html file.',
+          spark: 'Change the page title and add one fun emoji headline before next week.'
+        },
+        {
+          id: '02',
+          lessonHref: 'lessons/session_02_html_building_blocks/slides.html',
+          module: 1,
+          moduleName: 'Module 1: Web & HTML',
+          title: 'HTML Building Blocks',
+          shortFocus: 'Headings, paragraphs, lists, links',
+          outcome: '"All About Me" starter page',
+          details: 'Document structure, <h1>–<h3>, <p>, ordered/unordered lists (<ol>, <ul>, <li>), and clickable links (<a>). Build an "All About Me" page.',
+          chips: ['<h1>–<h3>', '<p>', '<ol>/<ul>', '<a href>'],
+          defaultDone: false,
+          warmup: 'Fix one missing closing tag in last week\'s 3-line index.html.',
+          miniLesson: 'Compare heading levels <h1>–<h3> and predict how <ol> vs <ul> renders in the browser.',
+          build: 'Create an "All About Me" starter page with Ali\'s favorite hobbies, ranked top-3 list, and a safe external link.',
+          spark: 'Add one extra fun fact paragraph about a favorite sport or space topic.'
+        },
+        {
+          id: '03',
+          lessonHref: 'lessons/session_03_media_and_embeds/slides.html',
+          module: 1,
+          moduleName: 'Module 1: Web & HTML',
+          title: 'Media & Embeds',
+          shortFocus: 'Images, buttons, audio/video, YouTube embeds',
+          outcome: 'Top 5 favorite games/shows page',
+          details: 'Adding images (<img>, src, alt), buttons, and YouTube embeds (\x3ciframe>). Build a "Top 5 Favorite Games/Shows" page.',
+          chips: ['<img>', 'alt', '<button>', '\x3ciframe>'],
+          defaultDone: false,
+          warmup: 'Spot why an image tag with a typo in src shows broken alt text instead.',
+          miniLesson: 'Demonstrate <img> attributes (src, alt) and how \x3ciframe> embeds a YouTube clip safely.',
+          build: 'Build Ali\'s "Top 5 Favorite Games/Shows" page with images, captions, and an embedded trailer.',
+          spark: 'Swap one thumbnail image or add a #1 trophy badge next to the top pick.'
+        },
+        {
+          id: '04',
+          lessonHref: 'lessons/session_04_multi_page_site/slides.html',
+          module: 1,
+          moduleName: 'Module 1: Web & HTML',
+          title: 'Multi-Page Site & Module 1 Showcase',
+          shortFocus: 'Linking local pages + simple input fields',
+          outcome: '3-page personal mini-wiki',
+          details: 'Linking local .html files together (index.html, favorites.html, contact.html) and adding simple <input> fields. Present the 3-page mini-wiki.',
+          chips: ['index.html', 'favorites.html', 'contact.html', '<input>'],
+          defaultDone: false,
+          warmup: 'Trace why a relative link works locally and fix a broken filename link.',
+          miniLesson: 'Connect multiple .html pages with shared nav links and preview basic <input> controls.',
+          build: 'Combine Sessions 02 & 03 into a 3-page personal mini-wiki and present a quick showcase.',
+          spark: 'Add a fun "Question of the Week" input box on contact.html.'
+        },
+        {
+          id: '05',
+          lessonHref: 'lessons/session_05_colors_fonts_backgrounds/slides.html',
+          module: 2,
+          moduleName: 'Module 2: CSS Design',
+          title: 'Colors, Fonts & Backgrounds',
+          shortFocus: 'Selectors, colors, backgrounds, Google Fonts',
+          outcome: 'Style the mini-wiki into a poster',
+          details: 'Connecting style.css, element and class selectors, hex/named colors, gradients, and Google Fonts. Restyle the Module 1 mini-wiki into a vibrant poster.',
+          chips: ['style.css', '.class', 'linear-gradient', 'Google Fonts'],
+          defaultDone: false,
+          warmup: 'Spot why a <link rel="stylesheet"> path fails when the filename doesn\'t match.',
+          miniLesson: 'Test element vs .class selectors and linear-gradient() live—predict color changes before saving.',
+          build: 'Connect style.css to Ali\'s mini-wiki and restyle it into a bold poster with Google Fonts.',
+          spark: 'Experiment with a new accent color palette matching Ali\'s favorite game.'
+        },
+        {
+          id: '06',
+          lessonHref: 'lessons/session_06_box_model_cards/slides.html',
+          module: 2,
+          moduleName: 'Module 2: CSS Design',
+          title: 'The Box Model & Cards',
+          shortFocus: 'Box model (borders, padding, margins, rounded corners)',
+          outcome: 'Hero or player trading card',
+          details: 'border, padding, margin, border-radius, and box-shadow. Build a collectible Hero or Football Player trading card.',
+          chips: ['padding', 'margin', 'border-radius', 'box-shadow'],
+          defaultDone: false,
+          warmup: 'Predict whether padding or margin adds space inside a button\'s border.',
+          miniLesson: 'Inspect the CSS Box Model in DevTools and tweak border-radius + box-shadow live.',
+          build: 'Design a collectible Hero or Football Player trading card with stats, photo, and glowing border.',
+          spark: 'Add a "Legendary" golden badge pill in the corner of the card.'
+        },
+        {
+          id: '07',
+          lessonHref: 'lessons/session_07_flexbox_layouts/slides.html',
+          module: 2,
+          moduleName: 'Module 2: CSS Design',
+          title: 'Layouts with Flexbox',
+          shortFocus: 'Basic Flexbox (rows, centering) + simple navbar',
+          outcome: '3-card character gallery',
+          details: 'display: flex, horizontal rows, justify-content, align-items, gap, and a clean navigation bar. Build a 3-card character gallery.',
+          chips: ['display: flex', 'justify-content', 'align-items', 'gap'],
+          defaultDone: false,
+          warmup: 'Fix a stacked column of cards missing display: flex on its parent wrapper.',
+          miniLesson: 'Switch justify-content between center, space-between, and space-around live.',
+          build: 'Build a clean navbar and a 3-card character gallery using Session 06\'s trading card style.',
+          spark: 'Add a 4th secret character card with flex-wrap enabled.'
+        },
+        {
+          id: '08',
+          lessonHref: 'lessons/session_08_motion_showcase/slides.html',
+          module: 2,
+          moduleName: 'Module 2: CSS Design',
+          title: 'Motion & Module 2 Showcase',
+          shortFocus: 'Hover effects, transitions, simple animations',
+          outcome: 'Animated portfolio showcase',
+          details: ':hover effects, transition, transform: scale(), and simple @keyframes animations. Polish and demo an animated portfolio showcase.',
+          chips: [':hover', 'transition', 'transform', '@keyframes'],
+          defaultDone: false,
+          warmup: 'Explain why a hover zoom snaps instantly when transition is missing.',
+          miniLesson: 'Combine :hover + transform: scale() with a smooth transition and a floating @keyframes badge.',
+          build: 'Polish the 3-card gallery into an animated portfolio showcase and demo every effect.',
+          spark: 'Customize the @keyframes bounce speed to feel snappy.'
+        },
+        {
+          id: '09',
+          lessonHref: 'lessons/session_09_python_to_js_bridge/slides.html',
+          module: 3,
+          moduleName: 'Module 3: JavaScript',
+          title: 'Python-to-JS Bridge',
+          shortFocus: 'Python-to-JS bridge (let, alert, onclick)',
+          outcome: 'Magic 8-Ball or random joke generator',
+          details: 'Side-by-side comparison (x = 5 vs. let x = 5;, print() vs. console.log()/alert()), functions, and button onclick events. Build a Magic 8-Ball or Random Joke generator.',
+          chips: ['let', 'function', 'alert()', 'onclick'],
+          defaultDone: false,
+          warmup: 'Translate 2 short Python variables/print lines into JavaScript equivalents.',
+          miniLesson: 'Side-by-side Python-to-JS bridge: let, console.log(), function, and wiring a button with onclick.',
+          build: 'Build a Magic 8-Ball or Random Joke generator that picks a fun answer on every click.',
+          spark: 'Add 3 custom funny answers written by Ali.'
+        },
+        {
+          id: '10',
+          lessonHref: 'lessons/session_10_controlling_the_page/slides.html',
+          module: 3,
+          moduleName: 'Module 3: JavaScript',
+          title: 'Controlling the Page',
+          shortFocus: 'getElementById, changing text, images, and CSS',
+          outcome: 'Light/Dark mode + pet mood changer',
+          details: 'document.getElementById(), .innerHTML, changing image src, and toggling .style properties. Build a Light/Dark mode switch and an interactive Pet Mood Changer.',
+          chips: ['getElementById', '.innerHTML', '.src', '.style'],
+          defaultDone: false,
+          warmup: 'Spot a mismatched ID string inside document.getElementById().',
+          miniLesson: 'Show how JS grabs an element by ID and updates its text, image src, and background color.',
+          build: 'Build a Light/Dark mode toggle plus an interactive Pet Mood Changer (Happy / Sleepy / Hungry).',
+          spark: 'Add a "Turbo Mode" button that turns the page neon cyan.'
+        },
+        {
+          id: '11',
+          lessonHref: 'lessons/session_11_logic_inputs_arrays/slides.html',
+          module: 3,
+          moduleName: 'Module 3: JavaScript',
+          title: 'Logic, Inputs & Arrays',
+          shortFocus: 'if/else, counters, reading text inputs, simple arrays',
+          outcome: 'Interactive trivia quiz or number guesser',
+          details: 'if / else with {} syntax, score counters, reading <input>.value, and storing questions in arrays. Build an interactive trivia quiz or "Guess the Number" game.',
+          chips: ['if / else', 'arrays', '.value', 'counters'],
+          defaultDone: false,
+          warmup: 'Convert a Python if/elif block into JS if / else { } curly-brace syntax.',
+          miniLesson: 'Read text from <input>.value, check conditions with if/else, and increment a score counter.',
+          build: 'Build an interactive trivia quiz (with array questions) or a "Guess the Number" game.',
+          spark: 'Add a bonus round question about Ali\'s favorite show or sport.'
+        },
+        {
+          id: '12',
+          lessonHref: 'lessons/session_12_minigame_capstone/slides.html',
+          module: 3,
+          moduleName: 'Module 3: JavaScript',
+          title: 'Mini-Game Capstone (Built 100% by Hand)',
+          shortFocus: 'Timers (setInterval), scoreboards, win/lose logic',
+          outcome: 'Reaction-speed or clicker game by hand',
+          details: 'Using setInterval timers, tracking high scores, and win/lose screens. Build a playable Clicker or Reaction-Speed game.',
+          chips: ['setInterval', 'scoreboard', 'high score', 'win/lose'],
+          defaultDone: false,
+          warmup: 'Fix a score counter that forgets to reset when the game restarts.',
+          miniLesson: 'Show how setInterval runs a countdown every 1000ms and stops cleanly at zero.',
+          build: 'Build a playable Clicker or Reaction-Speed game 100% by hand with high-score tracking.',
+          spark: 'Try beating your own high score and adjust target speed by 100ms.'
+        },
+        {
+          id: '13',
+          lessonHref: 'lessons/session_13_intro_vibe_coding/slides.html',
+          module: 4,
+          moduleName: 'Module 4: Vibe Coding',
+          title: 'Intro to Vibe Coding',
+          shortFocus: '4-part Blueprint Prompt + reading AI-generated code',
+          outcome: 'First AI-generated single-file arcade game',
+          details: 'Learn the 4-part Blueprint Prompt formula, generate a single-file HTML arcade game, and practice reading where the HTML, CSS, and JS sections live inside AI output.',
+          chips: ['Blueprint Prompt', 'Gemini Canvas', 'HTML/CSS/JS Map'],
+          defaultDone: false,
+          warmup: 'Spot which parts of a single-file game belong to HTML, <style>, and <script>.',
+          miniLesson: 'Walk through the 4-part Blueprint Prompt formula (What, Look, Rules, Level).',
+          build: 'Use the Blueprint Prompt in Gemini Canvas to generate Ali\'s first single-file HTML arcade game and map its sections.',
+          spark: 'Change the game title in the <h1> tag using the 5-Second Manual Fix Rule.'
+        },
+        {
+          id: '14',
+          lessonHref: 'lessons/session_14_vibe_debugging_remixing/slides.html',
+          module: 4,
+          moduleName: 'Module 4: Vibe Coding',
+          title: 'Vibe Debugging & Remixing',
+          shortFocus: 'One-change-at-a-time prompting + manual code tweaks',
+          outcome: 'Remix the game with levels and sound effects',
+          details: 'Practice the one-change-at-a-time rule, ask AI to explain broken code, and apply the "5-second manual fix" rule to tweak speeds, colors, and scores directly. Add levels and sound effects to the game.',
+          chips: ['1-Change Rule', '5-Sec Manual Fix', 'Levels', 'SFX'],
+          defaultDone: false,
+          warmup: 'Use the 5-Second Manual Fix Rule to change asteroid speed and background color directly in code.',
+          miniLesson: 'Compare asking for 5 features at once vs. the One-Change-at-a-Time upgrade rule.',
+          build: 'Remix Ali\'s arcade game by adding levels and Web Audio sound effects one prompt at a time.',
+          spark: 'Tweak the bonus points value manually to create an Easy vs. Pro mode.'
+        },
+        {
+          id: '15',
+          lessonHref: 'lessons/session_15_dream_project_build/slides.html',
+          module: 4,
+          moduleName: 'Module 4: Vibe Coding',
+          title: 'Dream Project Build',
+          shortFocus: 'Scoping and building Ali\'s dream project iteratively',
+          outcome: 'Custom capstone app, game, or fan site',
+          details: 'Plan a 2–3 feature dream app, game, or fan website, then build it step by step combining AI generation with Ali\'s own manual edits.',
+          chips: ['Scoping', '2–3 Features', 'AI + Manual Edits'],
+          defaultDone: false,
+          warmup: 'Pick Ali\'s #1 project theme and narrow it to 2–3 awesome must-have features.',
+          miniLesson: 'Write a clean Blueprint Prompt for the core version first before adding extras.',
+          build: 'Build Ali\'s dream project iteratively—testing after every single feature and applying manual polish.',
+          spark: 'Add a custom favicon emoji or start-screen welcome message.'
+        },
+        {
+          id: '16',
+          lessonHref: 'lessons/session_16_safety_publishing_demo/slides.html',
+          module: 4,
+          moduleName: 'Module 4: Vibe Coding',
+          title: 'Safety Check, Publishing & Demo Day',
+          shortFocus: 'Privacy check, publishing (Netlify Drop / GitHub Pages)',
+          outcome: 'Live public website + family Demo Day',
+          details: 'Run a privacy check (no personal info), publish the site live for free on Netlify Drop or GitHub Pages, and celebrate with a family Demo Day.',
+          chips: ['Privacy Check', 'Netlify Drop', 'GitHub Pages', 'Demo Day'],
+          defaultDone: false,
+          warmup: 'Run the Online Safety Checklist: zero real full names, school names, phones, addresses, or personal photos.',
+          miniLesson: 'Walk through dragging the project folder onto Netlify Drop (or GitHub Pages) to get a live URL.',
+          build: 'Publish Ali\'s capstone live on the web, test it on a second screen, and celebrate with a family Demo Day!',
+          spark: 'Share the live link with family and brainstorm what you want to build next.'
+        }
+      ];
+
+      function buildDefaultState() {
+        const state = {};
+        SESSIONS.forEach(function (s) {
+          state[s.id] = Boolean(s.defaultDone);
+        });
+        return state;
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const seed = buildDefaultState();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+            return seed;
+          }
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : buildDefaultState();
+        } catch (err) {
+          return buildDefaultState();
+        }
+      }
+
+      function saveProgress(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      let progressState = loadProgress();
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let activeDialogId = null;
+
+      const gridEl = document.getElementById('lessons-grid');
+      const emptyStateEl = document.getElementById('empty-state');
+      const resultsCountEl = document.getElementById('results-count');
+      const searchInput = document.getElementById('lesson-search');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const filterTabs = Array.from(document.querySelectorAll('.filter-tab'));
+
+      const topProgressText = document.getElementById('top-progress-text');
+      const topProgressFill = document.getElementById('top-progress-fill');
+      const heroProgressLabel = document.getElementById('hero-progress-label');
+      const heroProgressFill = document.getElementById('hero-progress-fill');
+      const heroProgressBar = document.getElementById('hero-progressbar');
+      const resetProgressBtn = document.getElementById('reset-progress-btn');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+
+      const dialog = document.getElementById('session-dialog');
+      const dialogTitle = document.getElementById('dialog-title');
+      const dialogBadges = document.getElementById('dialog-badges');
+      const dialogBody = document.getElementById('dialog-body');
+      const dialogCloseBtn = document.getElementById('dialog-close-btn');
+      const dialogDoneBtn = document.getElementById('dialog-done-btn');
+      const dialogCompleteCheckbox = document.getElementById('dialog-complete-checkbox');
+      const dialogCompleteText = document.getElementById('dialog-complete-text');
+      const dialogOpenLessonLink = document.getElementById('dialog-open-lesson-link');
+
+      function updateProgressUI() {
+        const total = SESSIONS.length;
+        const doneCount = SESSIONS.filter(function (s) {
+          return Boolean(progressState[s.id]);
+        }).length;
+        const pct = Math.round((doneCount / total) * 100);
+
+        topProgressText.textContent = doneCount + ' / ' + total + ' Done';
+        topProgressFill.style.inlineSize = pct + '%';
+
+        heroProgressLabel.innerHTML = pct + '% • ' + doneCount + ' of ' + total + ' sessions completed' + (doneCount > 0 ? ' • <span class="ar-inline" lang="ar" dir="rtl">ممتاز يا بطل!</span>' : '');
+        heroProgressFill.style.inlineSize = pct + '%';
+        heroProgressBar.setAttribute('aria-valuenow', String(doneCount));
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderCards() {
+        const q = searchQuery.trim().toLowerCase();
+        let visibleCount = 0;
+
+        gridEl.innerHTML = '';
+
+        SESSIONS.forEach(function (session) {
+          const isDone = Boolean(progressState[session.id]);
+          const matchesFilter =
+            activeFilter === 'all' ||
+            (activeFilter === 'completed' && isDone) ||
+            (activeFilter === 'pending' && !isDone) ||
+            String(session.module) === activeFilter;
+
+          const haystack = [
+            session.id,
+            session.moduleName,
+            session.title,
+            session.shortFocus,
+            session.outcome,
+            session.details,
+            session.chips.join(' ')
+          ].join(' ').toLowerCase();
+
+          const matchesSearch = !q || haystack.includes(q);
+          const show = matchesFilter && matchesSearch;
+
+          if (show) visibleCount += 1;
+
+          const card = document.createElement('article');
+          card.className = 'lesson-card' + (isDone ? ' is-completed' : '');
+          card.hidden = !show;
+
+          const chipsHtml = session.chips
+            .map(function (c) { return '<span class="tool-chip">' + escapeHtml(c) + '</span>'; })
+            .join('');
+
+          card.innerHTML =
+            '<div class="card-top">' +
+              '<div class="card-badges">' +
+                '<span class="session-num">Session ' + escapeHtml(session.id) + '</span>' +
+                '<span class="module-badge mod-' + session.module + '">' + escapeHtml(session.moduleName) + '</span>' +
+              '</div>' +
+              '<label class="complete-toggle">' +
+                '<input type="checkbox" data-session-toggle="' + escapeHtml(session.id) + '"' + (isDone ? ' checked' : '') + '>' +
+                '<span class="complete-box" aria-hidden="true">✓</span>' +
+                '<span>' + (isDone ? 'Completed' : 'Mark Done') + '</span>' +
+              '</label>' +
+            '</div>' +
+            '<div class="card-content">' +
+              '<h3 class="card-title">' + escapeHtml(session.title) + '</h3>' +
+              '<p class="card-summary">' + escapeHtml(session.shortFocus) + '</p>' +
+              '<div class="outcome-box"><span>🎯</span><span><strong>Mini-Project:</strong> ' + escapeHtml(session.outcome) + '</span></div>' +
+              '<div class="tools-row">' + chipsHtml + '</div>' +
+            '</div>' +
+            '<div class="card-actions">' +
+              '<span class="status-tag">' + (isDone ? '✅ <span lang="ar" dir="rtl">ممتاز يا بطل!</span>' : '🕒 Planned • <span lang="ar" dir="rtl">قادم</span>') + '</span>' +
+              '<div class="card-action-btns">' +
+                '<a class="lesson-link-btn" href="' + escapeHtml(session.lessonHref) + '">Open Lesson • <span lang="ar" dir="rtl">افتح الدرس</span></a>' +
+                '<button type="button" class="plan-btn" data-open-plan="' + escapeHtml(session.id) + '">Session Plan • <span lang="ar" dir="rtl">خطة الحصة</span></button>' +
+              '</div>' +
+            '</div>';
+
+          gridEl.appendChild(card);
+        });
+
+        resultsCountEl.textContent = 'Showing ' + visibleCount + ' of ' + SESSIONS.length + ' sessions';
+        emptyStateEl.hidden = visibleCount > 0;
+        updateProgressUI();
+      }
+
+      function toggleSession(id, checked) {
+        progressState[id] = checked;
+        saveProgress(progressState);
+        renderCards();
+        if (activeDialogId === id && dialog.open) {
+          syncDialogCompletion(id);
+        }
+      }
+
+      function syncDialogCompletion(id) {
+        const done = Boolean(progressState[id]);
+        dialogCompleteCheckbox.checked = done;
+        dialogCompleteText.textContent = done ? 'Completed' : 'Mark Session Completed';
+      }
+
+      function openSessionDialog(id) {
+        const session = SESSIONS.find(function (s) { return s.id === id; });
+        if (!session) return;
+        activeDialogId = id;
+
+        dialogBadges.innerHTML =
+          '<span class="session-num">Session ' + escapeHtml(session.id) + '</span>' +
+          '<span class="module-badge mod-' + session.module + '">' + escapeHtml(session.moduleName) + '</span>';
+        dialogTitle.textContent = session.title;
+        dialogOpenLessonLink.setAttribute('href', session.lessonHref);
+
+        dialogBody.innerHTML =
+          '<div class="dialog-block">' +
+            '<h3>What You Will Learn</h3>' +
+            '<p style="font-size:0.93rem;font-weight:600;color:var(--th-navy-2);line-height:1.5;">' + escapeHtml(session.details) + '</p>' +
+          '</div>' +
+          '<div class="dialog-block" style="background:var(--th-surface-teal);border-color:var(--th-teal);">' +
+            '<h3 style="color:var(--th-teal-text);">Mini-Project / Outcome</h3>' +
+            '<p style="font-size:0.95rem;font-weight:700;color:var(--th-navy);">🎯 ' + escapeHtml(session.outcome) + '</p>' +
+          '</div>' +
+          '<div class="dialog-block">' +
+            '<h3>How This Session Flows</h3>' +
+            '<ol class="dialog-rhythm-list">' +
+              '<li><strong>Warm-Up &amp; Bug Hunt:</strong> ' + escapeHtml(session.warmup) + '</li>' +
+              '<li><strong>Core Concept:</strong> ' + escapeHtml(session.miniLesson) + '</li>' +
+              '<li><strong>Hands-On Build:</strong> ' + escapeHtml(session.build) + '</li>' +
+              '<li><strong>Recap &amp; Bonus Spark:</strong> ' + escapeHtml(session.spark) + '</li>' +
+            '</ol>' +
+          '</div>';
+
+        syncDialogCompletion(id);
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+      }
+
+      function closeSessionDialog() {
+        if (typeof dialog.close === 'function') {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      }
+
+      gridEl.addEventListener('change', function (e) {
+        const target = e.target;
+        if (target && target.matches('[data-session-toggle]')) {
+          toggleSession(target.getAttribute('data-session-toggle'), target.checked);
+        }
+      });
+
+      gridEl.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-open-plan]');
+        if (btn) {
+          openSessionDialog(btn.getAttribute('data-open-plan'));
+        }
+      });
+
+      dialogCompleteCheckbox.addEventListener('change', function () {
+        if (activeDialogId) {
+          toggleSession(activeDialogId, dialogCompleteCheckbox.checked);
+        }
+      });
+
+      dialogCloseBtn.addEventListener('click', closeSessionDialog);
+      dialogDoneBtn.addEventListener('click', closeSessionDialog);
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) {
+          closeSessionDialog();
+        }
+      });
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter');
+          filterTabs.forEach(function (t) {
+            t.setAttribute('aria-pressed', String(t === tab));
+          });
+          renderCards();
+        });
+      });
+
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value;
+        clearSearchBtn.classList.toggle('is-visible', searchQuery.length > 0);
+        renderCards();
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.remove('is-visible');
+        searchInput.focus();
+        renderCards();
+      });
+
+      emptyResetBtn.addEventListener('click', function () {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.remove('is-visible');
+        activeFilter = 'all';
+        filterTabs.forEach(function (t) {
+          t.setAttribute('aria-pressed', String(t.getAttribute('data-filter') === 'all'));
+        });
+        renderCards();
+      });
+
+      resetProgressBtn.addEventListener('click', function () {
+        progressState = buildDefaultState();
+        saveProgress(progressState);
+        renderCards();
+      });
+
+      // 4-Part Blueprint Prompt Builder
+      const bpWhat = document.getElementById('bp-what');
+      const bpLook = document.getElementById('bp-look');
+      const bpRules = document.getElementById('bp-rules');
+      const bpLevel = document.getElementById('bp-level');
+      const bpOutput = document.getElementById('bp-output');
+      const bpCopyBtn = document.getElementById('bp-copy-btn');
+      const bpCopyLabel = document.getElementById('bp-copy-label');
+
+      const PRESETS = {
+        space: {
+          what: 'a space asteroid dodge game',
+          look: 'dark neon space background with glowing stars',
+          rules: 'arrow keys to move, 3 lives, score goes up every second',
+          level: 'one simple HTML file with short beginner-friendly comments'
+        },
+        soccer: {
+          what: 'a penalty kick shootout mini-game',
+          look: 'bright stadium turf green with scoreboard lights',
+          rules: 'click left, center, or right to shoot, 5 kicks per round, track goals vs saves',
+          level: 'one simple HTML file with short beginner-friendly comments'
+        },
+        quiz: {
+          what: 'a space explorer trivia quiz',
+          look: 'cosmic purple and electric cyan cards with big buttons',
+          rules: '5 multiple-choice questions, instant right/wrong feedback, final score rank',
+          level: 'one simple HTML file with short beginner-friendly comments'
+        }
+      };
+
+      function updateBlueprint() {
+        const what = bpWhat.value.trim() || 'a mini-game';
+        const look = bpLook.value.trim() || 'bright, fun arcade colors';
+        const rules = bpRules.value.trim() || 'clear controls and a scoreboard';
+        const level = bpLevel.value.trim() || 'one simple HTML file with short beginner-friendly comments';
+
+        bpOutput.textContent =
+          'Build ' + what + '.\n' +
+          'Look & Vibe: ' + look + '.\n' +
+          'Game Rules: ' + rules + '.\n' +
+          'Code Format: Please put everything in ' + level + '.';
+      }
+
+      [bpWhat, bpLook, bpRules, bpLevel].forEach(function (inp) {
+        inp.addEventListener('input', updateBlueprint);
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const p = PRESETS[btn.getAttribute('data-preset')];
+          if (!p) return;
+          bpWhat.value = p.what;
+          bpLook.value = p.look;
+          bpRules.value = p.rules;
+          bpLevel.value = p.level;
+          updateBlueprint();
+        });
+      });
+
+      bpCopyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(bpOutput.textContent).then(function () {
+            bpCopyLabel.innerHTML = 'Copied! • <span lang="ar" dir="rtl">تم النسخ!</span>';
+            setTimeout(function () {
+              bpCopyLabel.innerHTML = 'Copy Blueprint Prompt • <span lang="ar" dir="rtl">نسخ الأمر</span>';
+            }, 1600);
+          });
+        }
+      });
+
+      // Accessible Collapsible Sections + Expand All / Collapse All
+      const collapseToggles = Array.from(document.querySelectorAll('[data-collapse-toggle]'));
+      function setSectionExpanded(btn, expanded) {
+        const panelId = btn.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        btn.setAttribute('aria-expanded', String(expanded));
+        const labelEl = btn.querySelector('.toggle-text');
+        if (labelEl) {
+          labelEl.textContent = expanded ? 'Collapse' : 'Expand';
+        }
+        if (panel) {
+          panel.setAttribute('data-collapsed', String(!expanded));
+          panel.inert = !expanded;
+        }
+      }
+
+      collapseToggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+          setSectionExpanded(btn, !isExpanded);
+        });
+      });
+
+      const expandAllBtn = document.getElementById('expand-all-btn');
+      const collapseAllBtn = document.getElementById('collapse-all-btn');
+      if (expandAllBtn) {
+        expandAllBtn.addEventListener('click', function () {
+          collapseToggles.forEach(function (btn) { setSectionExpanded(btn, true); });
+        });
+      }
+      if (collapseAllBtn) {
+        collapseAllBtn.addEventListener('click', function () {
+          collapseToggles.forEach(function (btn) { setSectionExpanded(btn, false); });
+        });
+      }
+
+      updateBlueprint();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 06: The Box Model &amp; Cards | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/tech_hero_slides.css">
+  <style>
+    [lang="ar"] { font-family: var(--th-font-ar); }
+
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: var(--th-radius-pill);
+      background: linear-gradient(135deg, #FFFFFF 0%, #E6F5FF 100%);
+      border: 2px solid var(--th-cobalt);
+      color: var(--th-cobalt-text);
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .hub-link:hover {
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .hub-link.is-primary {
+      background: linear-gradient(135deg, var(--th-cobalt) 0%, #0E4DA4 100%);
+      color: #FFFFFF;
+      border-color: var(--th-navy);
+    }
+
+    .hub-link.is-primary:hover {
+      background: linear-gradient(135deg, var(--th-orange) 0%, #D97706 100%);
+      border-color: var(--th-orange);
+    }
+
+    .ar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #FFF4E3 0%, #FFE8C2 100%);
+      border: 2px solid var(--th-orange);
+      color: var(--th-orange-text);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 16px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .code-panel {
+      background: #010C2A;
+      color: #E2E8F0;
+      border: 2px solid #1E3A8A;
+      border-radius: var(--th-radius-md);
+      padding: 12px 15px;
+      font-family: var(--th-font-mono);
+      font-size: 0.82rem;
+      line-height: 1.46;
+      direction: ltr;
+      text-align: left;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(1, 12, 42, 0.14);
+    }
+
+    .code-panel pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: inherit;
+    }
+
+    .tk-sel { color: #0EDBEF; font-weight: 700; }
+    .tk-prop { color: #8ACDF8; }
+    .tk-val { color: #FFB703; font-weight: 700; }
+    .tk-str { color: #34D399; }
+    .tk-com { color: #94A3B8; font-style: italic; }
+    .tk-err { color: #FB7185; text-decoration: wavy underline #FB7185; font-weight: 700; }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--th-radius-pill);
+      border: 2px solid var(--th-cobalt);
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .action-btn:hover { transform: translateY(-1px); background: #15499F; }
+    .action-btn.is-ghost { background: var(--th-surface); color: var(--th-cobalt-text); }
+    .action-btn.is-ghost:hover { background: var(--th-surface-sky); }
+    .action-btn[aria-pressed="true"] { background: var(--th-orange); border-color: var(--th-orange); color: #FFFFFF; }
+
+    .reveal-box {
+      border-radius: var(--th-radius-md);
+      padding: 12px 15px;
+      border: 2px solid var(--th-mint);
+      background: var(--th-surface-mint);
+      color: var(--th-navy);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+    }
+    .reveal-box.is-shown { display: block; }
+    .reveal-box.is-hint { border-color: var(--th-amber); background: var(--th-surface-orange); color: var(--th-orange-text); }
+
+    .compact-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      font-family: var(--th-font-mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      flex: none;
+    }
+
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--th-muted);
+      min-inline-size: 95px;
+    }
+
+    .chip-opt {
+      padding: 4px 10px;
+      border-radius: var(--th-radius-pill);
+      border: 1.5px solid var(--th-border);
+      background: #FFFFFF;
+      color: var(--th-navy);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip-opt[aria-pressed="true"] {
+      background: var(--th-cobalt);
+      border-color: var(--th-cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Slide 4 Interactive Trading Card Stage */
+    .margin-stage {
+      background: repeating-linear-gradient(45deg, #FFF4E3, #FFF4E3 8px, #FFE8C2 8px, #FFE8C2 16px);
+      border: 2px dashed var(--th-orange);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 265px;
+      position: relative;
+    }
+
+    .margin-tag {
+      position: absolute;
+      top: 6px;
+      left: 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--th-orange-text);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .live-trading-card {
+      background: linear-gradient(155deg, #010C2A 0%, #1D68D4 100%);
+      color: #FFFFFF;
+      inline-size: 270px;
+      transition: all 0.25s ease;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(138, 205, 248, 0.45);
+      border-radius: 10px;
+      padding: 5px 4px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    /* Slide 6 Visual Box Model Diagram */
+    .bm-margin {
+      background: #FFF4E3;
+      border: 2.5px dashed #FC8700;
+      border-radius: 22px;
+      padding: 14px 18px 18px;
+      text-align: center;
+    }
+
+    .bm-border {
+      background: #1D68D4;
+      border-radius: 18px;
+      padding: 12px 18px 16px;
+      color: #FFFFFF;
+    }
+
+    .bm-padding {
+      background: #D1FAE5;
+      border: 2px dashed #10B981;
+      border-radius: 14px;
+      padding: 14px 18px 16px;
+      color: #065F46;
+    }
+
+    .bm-content {
+      background: #FFFFFF;
+      border: 2px solid #010C2A;
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #010C2A;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .bm-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .radius-demo {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      text-align: center;
+    }
+
+    .r-box {
+      background: var(--th-surface-sky);
+      border: 3px solid var(--th-cobalt);
+      block-size: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--th-font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--th-navy);
+    }
+
+    .quiz-card .quiz-btn { padding: 7px 11px; font-size: 0.86rem; min-block-size: 36px; }
+    .quiz-card .quiz-feedback { font-size: 0.83rem; padding: 6px 10px; }
+  </style>
+</head>
+<body>
+  <main class="deck-stage" aria-label="Session 06 Slide Deck">
+
+    <!-- SLIDE 1: HERO TITLE -->
+    <section class="slide is-active" aria-label="Hero Title">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;" dir="ltr">
+          <a href="../../index.html" class="hub-link">← Back to Hub</a>
+          <span class="lesson-pill is-orange" dir="ltr">Module 2 • Session 06</span>
+        </div>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-hero is-solo">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <span class="ar-pill"><span lang="ar" dir="rtl">أهلاً يا علي!</span> • <span lang="ar" dir="rtl">يلا نبدأ!</span></span>
+              <span class="glow-pill is-sky">🃏 CSS Box Model</span>
+            </div>
+            <h1 class="slide-title-hero">The Box Model &amp; <span class="highlight-amber">Trading Cards</span></h1>
+            <p class="slide-subtitle">
+              Secret pro rule: <strong>every HTML element is a box!</strong> Today you'll master borders, padding, margins, and shadows to craft your own Hero or Football Player Trading Card!
+            </p>
+            <div class="pills-row" style="justify-content:flex-start;">
+              <span class="glow-pill">🔍 10m Bug Hunt</span>
+              <span class="glow-pill is-sky">📦 15m Box Model</span>
+              <span class="glow-pill is-orange">🃏 30m Card Build</span>
+              <span class="glow-pill is-mint">🚀 5m Demo</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Ali's Web &amp; AI Coding • Module 2: CSS Design</span>
+        <span>Session 06 • <span lang="ar" dir="rtl">أهلاً يا بطل!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 2: WARM-UP & BUG HUNT -->
+    <section class="slide" aria-label="Warm-Up and Bug Hunt">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-orange" dir="ltr">⏱️ Warm-Up &amp; Bug Hunt</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Session 05 Throwback Bug Hunt! 🐞</h2>
+            <p class="slide-subtitle">Ali styled <span class="code-term">&lt;div class="hero-card"&gt;</span>, but the background and color aren't working! <span lang="ar" dir="rtl">فكر وجرب</span></p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">فكر وجرب يا علي!</span></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🐛</span> Broken CSS Snippet</div>
+            <div class="code-panel">
+<pre><span class="tk-com">/* HTML: &lt;div class="hero-card"&gt;...&lt;/div&gt; */</span>
+
+<span class="tk-err">hero-card</span> {
+  <span class="tk-prop">background-color</span>: <span class="tk-err">010C2A</span>;
+  <span class="tk-prop">color</span>: <span class="tk-val">#FFFFFF</span>;
+}</pre>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="action-btn is-ghost" id="s6-hint-btn">💡 Show Hint</button>
+              <button type="button" class="action-btn" id="s6-reveal-btn">🔍 Reveal Bugs &amp; Fix</button>
+            </div>
+            <div id="s6-hint-box" class="reveal-box is-hint">
+              💡 Hint: Look at the selector name (it's a <strong>class</strong>!) and check what symbol every Hex color needs in front of it!
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="icon-badge">🔧</span> Debug Station</div>
+            <p style="font-weight:700;color:var(--th-navy-2);font-size:0.94rem;">
+              Catch both bugs before running the code—just like spotting missing quotes or colons in Python!
+            </p>
+            <div id="s6-fix-box" class="reveal-box">
+              <div style="margin-bottom:8px;">
+                <span lang="ar" dir="rtl">ممتاز يا علي!</span> 🌟 Both fixes:
+              </div>
+              <div class="code-panel" style="font-size:0.8rem;padding:10px 12px;">
+<pre><span class="tk-com">/* 1. Add a dot (.) for class selectors! */</span>
+<span class="tk-sel">.hero-card</span> {
+  <span class="tk-com">/* 2. Add # before hex colors! */</span>
+  <span class="tk-prop">background-color</span>: <span class="tk-val">#010C2A</span>;
+  <span class="tk-prop">color</span>: <span class="tk-val">#FFFFFF</span>;
+}</pre>
+              </div>
+            </div>
+            <div class="card is-teal" style="padding:12px 14px;margin-top:auto;">
+              <strong style="font-size:0.9rem;">🧠 Remember:</strong>
+              <span style="font-size:0.86rem;font-weight:600;"><span class="code-term">.name</span> = class &nbsp;|&nbsp; <span class="code-term">#010C2A</span> = hex color!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Warm-Up • Selector &amp; Hex Check</span>
+        <span>Slide 2 • <span lang="ar" dir="rtl">فكر وجرب</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 3: MINI-LESSON PART 1 -->
+    <section class="slide" aria-label="Mini-Lesson Part 1">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill" dir="ltr">📦 Core Concept</span>
+      </header>
+
+      <div class="slide-body">
+        <div>
+          <h2 class="slide-title">The 4 Layers of a Trading Card Box 🃏</h2>
+          <p class="slide-subtitle">Think of a collectible card inside a protective sleeve on your desk:</p>
+        </div>
+
+        <div class="grid-2">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="card is-mint" style="padding:12px 15px;">
+              <div class="card-title"><span class="icon-badge">🧸</span> 1. Padding (Inside Cushion)</div>
+              <p style="font-size:0.9rem;font-weight:600;">Space <strong>inside</strong> the card so text never crashes into the border: <span class="code-term">padding: 20px;</span></p>
+            </div>
+            <div class="card is-sky" style="padding:12px 15px;">
+              <div class="card-title"><span class="icon-badge">🖼️</span> 2. Border + Rounded Corners</div>
+              <p style="font-size:0.9rem;font-weight:600;">The frame around your card: <span class="code-term">border: 4px solid #FFB703;</span> + <span class="code-term">border-radius: 20px;</span></p>
+            </div>
+            <div class="card is-orange" style="padding:12px 15px;">
+              <div class="card-title"><span class="icon-badge">↔️</span> 3. Margin &amp; Box Shadow</div>
+              <p style="font-size:0.9rem;font-weight:600;">Space <strong>outside</strong> the card (<span class="code-term">margin: 24px;</span>) + floating 3D glow (<span class="code-term">box-shadow</span>)!</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="icon-badge">💻</span> Hero Card CSS</div>
+            <div class="code-panel" style="flex:1;">
+<pre><span class="tk-sel">.player-card</span> {
+  <span class="tk-prop">width</span>: <span class="tk-val">280px</span>;
+  <span class="tk-prop">background</span>: <span class="tk-val">linear-gradient(145deg, #010C2A, #1D68D4)</span>;
+  <span class="tk-prop">color</span>: <span class="tk-val">#FFFFFF</span>;
+
+  <span class="tk-com">/* Box Model Magic */</span>
+  <span class="tk-prop">padding</span>: <span class="tk-val">20px</span>;
+  <span class="tk-prop">margin</span>: <span class="tk-val">20px auto</span>;
+  <span class="tk-prop">border</span>: <span class="tk-val">4px solid #FFB703</span>;
+  <span class="tk-prop">border-radius</span>: <span class="tk-val">22px</span>;
+  <span class="tk-prop">box-shadow</span>: <span class="tk-val">0 14px 30px rgba(1, 12, 42, 0.25)</span>;
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Lesson Part 1 • Padding, Border, Margin &amp; Shadow</span>
+        <span>Slide 3 • <span lang="ar" dir="rtl">يلا نبدأ!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 4: MINI-LESSON PART 2 (INTERACTIVE BOX MODEL TUNER) -->
+    <section class="slide" aria-label="Interactive Box Model Card Tuner">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-purple" dir="ltr">🧪 Mini-Lesson Part 2 • Predict &amp; Tune!</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Interactive Trading Card Lab ⚡</h2>
+            <p class="slide-subtitle">Predict what happens to the card <em>before</em> you click each setting!</p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">فكر وجرب!</span></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="gap:8px;">
+            <div class="ctrl-row">
+              <span class="ctrl-label">padding:</span>
+              <button type="button" class="chip-opt s6-pad" data-val="6px" aria-pressed="false">6px (Tight)</button>
+              <button type="button" class="chip-opt s6-pad" data-val="16px" aria-pressed="true">16px (Clean)</button>
+              <button type="button" class="chip-opt s6-pad" data-val="26px" aria-pressed="false">26px (Roomy)</button>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-label">margin:</span>
+              <button type="button" class="chip-opt s6-mar" data-val="4px" aria-pressed="false">4px</button>
+              <button type="button" class="chip-opt s6-mar" data-val="14px" aria-pressed="true">14px</button>
+              <button type="button" class="chip-opt s6-mar" data-val="26px" aria-pressed="false">26px</button>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-label">border:</span>
+              <button type="button" class="chip-opt s6-brd" data-val="2px solid #0EDBEF" aria-pressed="false">2px Cyan</button>
+              <button type="button" class="chip-opt s6-brd" data-val="5px solid #FFB703" aria-pressed="true">5px Gold</button>
+              <button type="button" class="chip-opt s6-brd" data-val="4px dashed #FC8700" aria-pressed="false">4px Dashed</button>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-label">border-radius:</span>
+              <button type="button" class="chip-opt s6-rad" data-val="0px" aria-pressed="false">0px (Square)</button>
+              <button type="button" class="chip-opt s6-rad" data-val="20px" aria-pressed="true">20px (Card)</button>
+              <button type="button" class="chip-opt s6-rad" data-val="38px" aria-pressed="false">38px (Super Round)</button>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-label">box-shadow:</span>
+              <button type="button" class="chip-opt s6-shd" data-val="none" aria-pressed="false">none</button>
+              <button type="button" class="chip-opt s6-shd" data-val="0 16px 32px rgba(1, 12, 42, 0.35)" aria-pressed="true">3D Float</button>
+              <button type="button" class="chip-opt s6-shd" data-val="0 0 24px rgba(14, 219, 239, 0.75)" aria-pressed="false">Neon Glow</button>
+            </div>
+
+            <div class="code-panel" style="margin-top:2px;flex:1;">
+<pre id="s6-live-code"><span class="tk-sel">.player-card</span> {
+  <span class="tk-prop">padding</span>: <span class="tk-val">16px</span>;
+  <span class="tk-prop">margin</span>: <span class="tk-val">14px</span>;
+  <span class="tk-prop">border</span>: <span class="tk-val">5px solid #FFB703</span>;
+  <span class="tk-prop">border-radius</span>: <span class="tk-val">20px</span>;
+  <span class="tk-prop">box-shadow</span>: <span class="tk-val">0 16px 32px rgba(1, 12, 42, 0.35)</span>;
+}</pre>
+            </div>
+          </div>
+
+          <div class="card is-sky" style="justify-content:center;">
+            <div class="margin-stage">
+              <span class="margin-tag">ORANGE STRIPES = MARGIN (OUTSIDE SPACE)</span>
+              <div id="s6-live-card" class="live-trading-card" style="padding:16px; margin:14px; border:5px solid #FFB703; border-radius:20px; box-shadow:0 16px 32px rgba(1, 12, 42, 0.35);">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span style="font-size:0.75rem;font-weight:800;color:#0EDBEF;">⚡ LEGENDARY</span>
+                  <span style="background:#FC8700;color:#010C2A;padding:2px 8px;border-radius:999px;font-size:0.75rem;font-weight:900;">OVR 99</span>
+                </div>
+                <div style="font-family:'Fredoka',sans-serif;font-size:1.3rem;font-weight:700;margin-top:6px;">STRIKER ALI #10</div>
+                <div style="font-size:0.8rem;color:#CBD5E1;">Python &amp; Web Hero</div>
+                <div class="stat-row">
+                  <div class="stat-pill">SPD 96</div>
+                  <div class="stat-pill">PWR 94</div>
+                  <div class="stat-pill">IQ 99</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Mini-Lesson Part 2 • Live Box Model Lab</span>
+        <span>Slide 4 • <span lang="ar" dir="rtl">فكر وجرب</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 5: Hands-On Build -->
+    <section class="slide" aria-label="Guided Hands-On Build">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-orange" dir="ltr">🛠️ Hands-On Build</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Build: Hero or Player Trading Card! 🃏</h2>
+            <p class="slide-subtitle">Pick your favorite football player, superhero, or game character and craft their card!</p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">يلا نبدأ!</span> • <span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span class="icon-badge">📋</span> 4-Step Card Blueprint</div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">1</span>
+                <div style="font-size:0.9rem;font-weight:700;">In HTML, create <span class="code-term">&lt;div class="card"&gt;</span> with an <span class="code-term">&lt;img&gt;</span>, <span class="code-term">&lt;h2&gt;</span> name, <span class="code-term">&lt;p&gt;</span> superpower, and 3 stats.</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">2</span>
+                <div style="font-size:0.9rem;font-weight:700;">Give <span class="code-term">.card</span> a card width (<span class="code-term">width: 290px</span>), <span class="code-term">padding: 20px</span>, and <span class="code-term">margin: 24px auto</span> to center it!</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">3</span>
+                <div style="font-size:0.9rem;font-weight:700;">Add a bold metallic <span class="code-term">border</span>, <span class="code-term">border-radius: 22px</span>, and a dramatic <span class="code-term">box-shadow</span>.</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="step-badge">4</span>
+                <div style="font-size:0.9rem;font-weight:700;">Style the avatar image with <span class="code-term">border-radius: 50%</span> and a matching border!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card is-teal" style="align-items:center;justify-content:center;">
+            <div style="background:linear-gradient(155deg,#010C2A,#1E3A8A);color:#fff;width:270px;padding:18px;border-radius:22px;border:4px solid #0EDBEF;box-shadow:0 16px 32px rgba(1,12,42,0.28);text-align:center;">
+              <div style="width:74px;height:74px;margin:0 auto 10px;border-radius:50%;background:#E6F5FF;border:3px solid #FFB703;display:flex;align-items:center;justify-content:center;font-size:2.1rem;">🚀</div>
+              <div style="font-family:'Fredoka',sans-serif;font-size:1.28rem;font-weight:700;color:#0EDBEF;">COSMO STRIKER</div>
+              <div style="font-size:0.82rem;color:#CBD5E1;margin-top:2px;">Special Move: Turbo Kick</div>
+              <div class="stat-row" style="margin-top:12px;">
+                <div class="stat-pill">⚡ 98</div>
+                <div class="stat-pill">🛡️ 90</div>
+                <div class="stat-pill">🎯 95</div>
+              </div>
+            </div>
+            <p style="font-size:0.85rem;font-weight:700;color:var(--th-teal-text);text-align:center;">
+              Pro tip: Keep your card HTML clean—we'll put 3 of them side-by-side next week!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Guided Hands-On Build • Collectible Trading Card</span>
+        <span>Slide 5 • <span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 6: VISUAL DIAGRAM -->
+    <section class="slide" aria-label="Box Model Visual Diagram">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill" dir="ltr">📐 Visual Diagram • Box Model Layers</span>
+      </header>
+
+      <div class="slide-body">
+        <div>
+          <h2 class="slide-title">Inside-Out Map of the CSS Box Model 📦</h2>
+          <p class="slide-subtitle">Look at the 4 nested layers from outside to inside—memorize this order!</p>
+        </div>
+
+        <div class="grid-2" style="align-items:center;">
+          <div class="bm-margin">
+            <span class="bm-label" style="color:#9A4800;">4. Margin — Outside Space (pushes neighbors away)</span>
+            <div class="bm-border">
+              <span class="bm-label" style="color:#E0F9FB;">3. Border — The Card Frame</span>
+              <div class="bm-padding">
+                <span class="bm-label" style="color:#065F46;">2. Padding — Inside Cushion</span>
+                <div class="bm-content">1. Content (Text, Title &amp; Image)</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card is-sky">
+              <div class="card-title"><span class="icon-badge">🔘</span> How <span class="code-term">border-radius</span> Shapes Boxes</div>
+              <div class="radius-demo">
+                <div>
+                  <div class="r-box" style="border-radius:0px;">0px</div>
+                  <div style="font-size:0.78rem;font-weight:700;margin-top:4px;">Sharp Box</div>
+                </div>
+                <div>
+                  <div class="r-box" style="border-radius:18px;">18px</div>
+                  <div style="font-size:0.78rem;font-weight:700;margin-top:4px;">Trading Card</div>
+                </div>
+                <div>
+                  <div class="r-box" style="border-radius:50%;width:62px;margin:0 auto;">50%</div>
+                  <div style="font-size:0.78rem;font-weight:700;margin-top:4px;">Avatar Circle</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card is-mint" style="padding:12px 15px;">
+              <strong style="font-size:0.94rem;">💡 Pro Rule: <span class="code-term">box-sizing: border-box;</span></strong>
+              <p style="font-size:0.86rem;font-weight:600;">Add this so padding &amp; border stay <em>inside</em> your card's <span class="code-term">width</span> instead of making it wider!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Visual Diagram • Content, Padding, Border, Margin</span>
+        <span>Slide 6 • <span lang="ar" dir="rtl">ممتاز!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 7: CSS CHEAT SHEET -->
+    <section class="slide" aria-label="Session 06 CSS Cheat Sheet">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-purple" dir="ltr">📘 CSS Cheat Sheet • Session 06</span>
+      </header>
+
+      <div class="slide-body">
+        <div>
+          <h2 class="slide-title">Session 06 Box Model Cheat Sheet ⚡</h2>
+          <p class="slide-subtitle">Copy-ready properties for building cards, badges, and avatars!</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card is-mint">
+            <div class="card-title"><span class="icon-badge">🧸</span> Padding &amp; Margin</div>
+            <div class="code-panel">
+<pre><span class="tk-prop">padding</span>: <span class="tk-val">20px</span>;          <span class="tk-com">/* all 4 sides */</span>
+<span class="tk-prop">margin</span>: <span class="tk-val">24px auto</span>;     <span class="tk-com">/* center horizontally! */</span>
+<span class="tk-prop">box-sizing</span>: <span class="tk-val">border-box</span>; <span class="tk-com">/* neat fixed width */</span></pre>
+            </div>
+          </div>
+
+          <div class="card is-sky">
+            <div class="card-title"><span class="icon-badge">🖼️</span> Borders</div>
+            <div class="code-panel">
+<pre><span class="tk-prop">border</span>: <span class="tk-val">3px solid #0EDBEF</span>;
+<span class="tk-prop">border</span>: <span class="tk-val">4px dashed #FC8700</span>;
+<span class="tk-prop">border-top</span>: <span class="tk-val">6px solid #FFB703</span>;</pre>
+            </div>
+          </div>
+
+          <div class="card is-orange">
+            <div class="card-title"><span class="icon-badge">⚪</span> Rounded Corners</div>
+            <div class="code-panel">
+<pre><span class="tk-prop">border-radius</span>: <span class="tk-val">20px</span>;   <span class="tk-com">/* card corners */</span>
+<span class="tk-prop">border-radius</span>: <span class="tk-val">999px</span>;  <span class="tk-com">/* pill badge */</span>
+<span class="tk-prop">border-radius</span>: <span class="tk-val">50%</span>;    <span class="tk-com">/* circle avatar */</span></pre>
+            </div>
+          </div>
+
+          <div class="card is-purple">
+            <div class="card-title"><span class="icon-badge">✨</span> Box Shadow</div>
+            <div class="code-panel">
+<pre><span class="tk-com">/* x-offset  y-offset  blur  color */</span>
+<span class="tk-prop">box-shadow</span>: <span class="tk-val">0 14px 28px rgba(1, 12, 42, 0.25)</span>;
+<span class="tk-prop">box-shadow</span>: <span class="tk-val">0 0 20px #0EDBEF</span>; <span class="tk-com">/* neon glow! */</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Cheat Sheet • Box Model &amp; Card Styling</span>
+        <span>Slide 7 • <span lang="ar" dir="rtl">عاش يا بطل!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 8: INTERACTIVE QUICK QUIZ -->
+    <section class="slide" aria-label="Interactive Quick Quiz">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill is-orange" dir="ltr">🏆 Interactive Quick Quiz</span>
+      </header>
+
+      <div class="slide-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 class="slide-title">Quick Check! Box Model Boss 🧠</h2>
+            <p class="slide-subtitle">Click an answer for each questionto see instant feedback!</p>
+          </div>
+          <span class="ar-pill"><span lang="ar" dir="rtl">فكر وجرب!</span></span>
+        </div>
+
+        <div class="grid-3">
+          <article class="quiz-card">
+            <h3 style="font-size:1rem;">1. Which property adds space <strong>inside</strong> the border around text?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 Padding is the soft cushion INSIDE the card!">padding</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 Margin is the space OUTSIDE the border.">margin</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 box-shadow draws a shadow behind the card.">box-shadow</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card">
+            <h3 style="font-size:1rem;">2. Which property pushes <strong>other cards</strong> away from outside?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 border draws the frame around the card.">border</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 Margin creates personal space OUTSIDE the box!">margin</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 padding pushes content inward, not neighbors.">padding</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="quiz-card">
+            <h3 style="font-size:1rem;">3. Which value turns a square <span class="code-term">100×100</span> image into a circle?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 0px keeps sharp 90-degree square corners.">border-radius: 0px;</button>
+              <button type="button" class="quiz-btn" data-correct="false" data-feedback="جرب تاني يا بطل! 💪 12px just slightly rounds the corners.">border-radius: 12px;</button>
+              <button type="button" class="quiz-btn" data-correct="true" data-feedback="ممتاز يا علي! 🌟 50% turns any square into a perfect circle!">border-radius: 50%;</button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Interactive Quiz • Click to check your answers</span>
+        <span>Slide 8 • <span lang="ar" dir="rtl">ممتاز يا علي!</span></span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 9: DEMO, SPARK & NEXT SESSION -->
+    <section class="slide" aria-label="Demo and Optional Spark">
+      <header class="slide-header">
+        <div class="brand-chip">
+          <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy logo">
+          <span class="brand-chip-title">Tech Hero Academy</span>
+        </div>
+        <span class="lesson-pill" dir="ltr">🎉 Recap &amp; Bonus Spark</span>
+      </header>
+
+      <div class="slide-body">
+        <div class="split-mascot is-solo">
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <h2 class="slide-title">Demo Your Collectible Card! 🃏✨</h2>
+
+            <div class="card is-mint" style="padding:14px 16px;">
+              <div class="card-title"><span class="icon-badge">🎤</span> Self-Check &amp; Demo Ideas</div>
+              <ul class="compact-list">
+                <li>Show your Hero or Player Trading Card in the browser.</li>
+                <li>Explain where your <span class="code-term">padding</span>, <span class="code-term">border</span>, and <span class="code-term">margin</span> are!</li>
+              </ul>
+            </div>
+
+            <div class="card is-orange" style="padding:14px 16px;">
+              <div class="card-title"><span class="icon-badge">⚡</span> Bonus Spark Challenge (Zero Pressure)</div>
+              <p style="font-size:0.93rem;font-weight:700;">
+                Duplicate your HTML card 2 more times to make <strong>3 different characters</strong>—don't worry if they stack vertically yet, next week we fix that in seconds!
+              </p>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <span class="glow-pill is-sky">Next Week (Session 07): 3-Card Row with Flexbox! 🧩</span>
+              <a href="../../index.html" class="hub-link is-primary">🏠 Back to Course Hub</a>
+            </div>
+          </div>
+        </div>
+      
+            <div class="student-checklist" data-student-checklist="ali_checklist_session_06_box_model_cards">
+              <div class="student-checklist-head">
+                <span>✅ Session 06 Self-Check (Saved on your device)</span>
+                <span class="checklist-progress" data-checklist-progress>0 / 3 done</span>
+              </div>
+              <div class="checklist-items">
+              <label class="checklist-item"><input type="checkbox" data-item-key="box_layers"><span>Use padding, border &amp; margin on a card</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="trading_card"><span>Finish my rounded Collectible Trading Card</span></label>
+              <label class="checklist-item"><input type="checkbox" data-item-key="shadow_spark"><span>Add box-shadow or tune card border-radius</span></label>
+              </div>
+            </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Session 06 Complete • See you in Session 07!</span>
+        <span>Slide 9 • <span lang="ar" dir="rtl">ممتاز!</span></span>
+      </footer>
+    </section>
+
+  </main>
+
+  <div id="slide-live-status" class="sr-only" aria-live="polite"></div>
+
+  <nav class="deck-controls" aria-label="Slide navigation controls">
+    <div class="ctrl-group">
+      <button id="prev-slide" class="ctrl-btn" type="button" aria-label="Previous slide" data-tip="Previous (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span id="slide-counter" class="ctrl-counter">1 / 9</span>
+      <button id="next-slide" class="ctrl-btn" type="button" aria-label="Next slide" data-tip="Next (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <span class="ctrl-sep" aria-hidden="true"></span>
+    <div class="ctrl-group">
+      <button id="replay-slide" class="ctrl-btn" type="button" aria-label="Replay slide animations" data-tip="Replay (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="toggle-overview" class="ctrl-btn" type="button" aria-pressed="false" aria-label="All slides overview" data-tip="Overview (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button id="toggle-fullscreen" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle fullscreen" data-tip="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="open-shortcuts" class="ctrl-btn" type="button" aria-label="Keyboard shortcuts" data-tip="Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <dialog id="shortcuts-dialog" class="clip-dialog" aria-labelledby="shortcuts-title">
+    <div class="clip-dialog-head">
+      <h2 id="shortcuts-title" style="font-size:1.3rem;">Keyboard Shortcuts ⌨️</h2>
+      <button id="close-shortcuts-dialog" class="ctrl-btn" type="button" aria-label="Close shortcuts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><span>Next / Previous Slide</span><span><kbd>→</kbd> <kbd>←</kbd></span></div>
+      <div class="shortcut-row"><span>First / Last Slide</span><span><kbd>Home</kbd> <kbd>End</kbd></span></div>
+      <div class="shortcut-row"><span>Replay Animations</span><kbd>R</kbd></div>
+      <div class="shortcut-row"><span>All Slides Overview</span><kbd>G</kbd></div>
+      <div class="shortcut-row"><span>Fullscreen Mode</span><kbd>F</kbd></div>
+    </div>
+  </dialog>
+
+  <script src="../../templates/tech_hero_slides.js"></script>
+  <script>
+    (() => {
+      // Slide 2 Bug Hunt
+      const hintBtn = document.getElementById('s6-hint-btn');
+      const hintBox = document.getElementById('s6-hint-box');
+      const revealBtn = document.getElementById('s6-reveal-btn');
+      const fixBox = document.getElementById('s6-fix-box');
+
+      hintBtn?.addEventListener('click', () => {
+        const shown = hintBox.classList.toggle('is-shown');
+        hintBtn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+      });
+
+      revealBtn?.addEventListener('click', () => {
+        const shown = fixBox.classList.toggle('is-shown');
+        revealBtn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+        revealBtn.textContent = shown ? '✅ Fixed! Hide Answer' : '🔍 Reveal Bugs & Fix';
+      });
+
+      // Slide 4 Box Model Lab
+      const card = document.getElementById('s6-live-card');
+      const codeEl = document.getElementById('s6-live-code');
+
+      const st = {
+        padding: '16px',
+        margin: '14px',
+        border: '5px solid #FFB703',
+        radius: '20px',
+        shadow: '0 16px 32px rgba(1, 12, 42, 0.35)'
+      };
+
+      function renderCard() {
+        if (!card || !codeEl) return;
+        card.style.padding = st.padding;
+        card.style.margin = st.margin;
+        card.style.border = st.border;
+        card.style.borderRadius = st.radius;
+        card.style.boxShadow = st.shadow;
+        codeEl.innerHTML =
+`<span class="tk-sel">.player-card</span> {
+  <span class="tk-prop">padding</span>: <span class="tk-val">${st.padding}</span>;
+  <span class="tk-prop">margin</span>: <span class="tk-val">${st.margin}</span>;
+  <span class="tk-prop">border</span>: <span class="tk-val">${st.border}</span>;
+  <span class="tk-prop">border-radius</span>: <span class="tk-val">${st.radius}</span>;
+  <span class="tk-prop">box-shadow</span>: <span class="tk-val">${st.shadow}</span>;
+}`;
+      }
+
+      function bindGroup(selector, key) {
+        document.querySelectorAll(selector).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll(selector).forEach((b) => b.setAttribute('aria-pressed', 'false'));
+            btn.setAttribute('aria-pressed', 'true');
+            st[key] = btn.dataset.val;
+            renderCard();
+          });
+        });
+      }
+
+      bindGroup('.s6-pad', 'padding');
+      bindGroup('.s6-mar', 'margin');
+      bindGroup('.s6-brd', 'border');
+      bindGroup('.s6-rad', 'radius');
+      bindGroup('.s6-shd', 'shadow');
+    })();
+  </script>
+</body>
+</html>
